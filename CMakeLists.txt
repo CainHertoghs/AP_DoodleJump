@@ -3,6 +3,9 @@ project(DoodleJump)
 
 set(CMAKE_CXX_STANDARD 17)
 
+# Look for SFML >= 2.0, with the specific subcomponents listed below
+FIND_PACKAGE(SFML 2 COMPONENTS system window graphics)
+
 set(SOURCES
         src/main.cpp
         src/Entities/EntityModel.cpp
@@ -33,8 +36,15 @@ set(SOURCES
         src/Sfml/Sfml.h
 )
 
+# Add include dirs for SFML
+INCLUDE_DIRECTORIES(${SFML_INCLUDE_DIR})
+
 add_executable(DoodleJump
         ${SOURCES})
+
+# Link target to SFML libs
+TARGET_LINK_LIBRARIES(DoodleJump sfml-system sfml-graphics sfml-window)
+
 
 install(TARGETS DoodleJump
         RUNTIME DESTINATION bin)

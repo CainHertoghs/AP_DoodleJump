@@ -5,9 +5,26 @@
 #ifndef DOODLEJUMP_GAME_H
 #define DOODLEJUMP_GAME_H
 
-
+/**
+ * @file Game.h
+ * @brief Singleton class for the game
+ */
 class Game {
+private:
+    Game() = default;
+    ~Game() = default;
 
+public:
+    /**
+     * @brief Get the instance of the Game class
+     * @return The instance of the Game class
+     */
+    static Game& getInstance();
+
+    Game(const Game&) = delete;
+    Game& operator=(const Game&) = delete;
+
+    void run();
 };
 
 

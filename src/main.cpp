@@ -3,16 +3,10 @@
 //
 
 #include <iostream>
-#include "Toolbox/Random.h"
-#include "Toolbox/Stopwatch.h"
+#include "Game/Game.h"
 
 int main(int argc, char *argv[])
 {
-    Random& rand = Random::getInstance();
-    Stopwatch& watch = Stopwatch::getInstance();
-    std::cout << rand.randNumber<int>(0, 10) << std::endl;
-    std::cout << watch.getDuration<std::chrono::microseconds>().count() << std::endl;
-    watch.reset();
-    std::cout << watch.getDuration<std::chrono::nanoseconds>().count() << std::endl;
+    Game::getInstance().run();
     return 0;
 }
