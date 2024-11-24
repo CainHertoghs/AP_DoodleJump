@@ -3,8 +3,38 @@ project(DoodleJump)
 
 set(CMAKE_CXX_STANDARD 17)
 
+set(SOURCES
+        src/main.cpp
+        src/Entities/EntityModel.cpp
+        src/Entities/EntityModel.h
+        src/Entities/Bonus.cpp
+        src/Entities/Bonus.h
+        src/Entities/BGTile.cpp
+        src/Entities/BGTile.h
+        src/Entities/Platform.cpp
+        src/Entities/Platform.h
+        src/Entities/Player.cpp
+        src/Entities/Player.h
+        src/Entities/Subject.cpp
+        src/Entities/Subject.h
+        src/Game/Game.cpp
+        src/Game/Game.h
+        src/Toolbox/Random.cpp
+        src/Toolbox/Random.h
+        src/Toolbox/Stopwatch.cpp
+        src/Toolbox/Stopwatch.h
+        src/World/Camera.cpp
+        src/World/Camera.h
+        src/World/World.cpp
+        src/World/World.h
+        src/Score/Score.cpp
+        src/Score/Score.h
+        src/Sfml/Sfml.cpp
+        src/Sfml/Sfml.h
+)
+
 add_executable(DoodleJump
-        main.cpp)
+        ${SOURCES})
 
 install(TARGETS DoodleJump
         RUNTIME DESTINATION bin)
