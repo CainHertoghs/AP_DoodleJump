@@ -63,6 +63,9 @@ public:
      */
     void setScore(int i);
 
+    /**
+     * @brief Reset the high score
+     */
     void resetHighScore();
 };
 
