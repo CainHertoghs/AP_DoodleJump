@@ -32,6 +32,9 @@ int Score::getHighScore() const {
 
 void Score::setScore(int i) {
     this->score = i;
+    if (score > highScore) {
+        highScore = score;
+    }
 }
 
 Score::Score() : score(0), highScore(0) {
