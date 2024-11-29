@@ -20,8 +20,9 @@ private:
 
     int highScore;
 
-    Score() : score(0) {}
+    Score();
 
+    ~Score();
 public:
     /**
      * @brief Get the instance of the Score
@@ -50,6 +51,19 @@ public:
      */
     void reset();
 
+    /**
+     * @brief Get the high score
+     * @return The high score
+     */
+    [[nodiscard]] int getHighScore() const;
+
+    /**
+     * @brief Set the score
+     * @param i The score to set
+     */
+    void setScore(int i);
+
+    void resetHighScore();
 };
 
 

@@ -24,7 +24,7 @@ public:
     Game(const Game&) = delete;
     Game& operator=(const Game&) = delete;
 
-    void run();
+    static void run();
 };
 
 

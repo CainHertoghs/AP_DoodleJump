@@ -10,5 +10,23 @@ Sfml &Sfml::getInstance() {
 }
 
 void Sfml::createWindow(int width, int height) {
-    window.create(sf::VideoMode(width, height), "Doodle Jump", sf::Style::Titlebar);
+    window.create(sf::VideoMode(width, height), "Doodle Jump", sf::Style::Titlebar | sf::Style::Close);
+}
+
+void Sfml::renderScore(const std::string& score, float score_x, float score_y) {
+    if (!fontLoaded) {
+        if (!font.loadFromFile("../assets/arial.ttf")) {
+            throw std::runtime_error("Could not load font");
+        }
+        fontLoaded = true;
+    }
+
+    sf::Text text;
+    text.setFont(font);
+    text.setString(score);
+    text.setCharacterSize(24);
+    text.setFillColor(sf::Color::White);
+    text.setPosition(score_x, score_y);
+
+    window.draw(text);
 }

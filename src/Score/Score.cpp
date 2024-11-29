@@ -3,6 +3,8 @@
 //
 
 #include "Score.h"
+#include <fstream>
+#include <iostream>
 
 Score &Score::getInstance() {
     static Score instance;
@@ -22,4 +24,39 @@ void Score::increaseScore(int amount) {
 
 void Score::reset() {
     score = 0;
+}
+
+int Score::getHighScore() const {
+    return highScore;
+}
+
+void Score::setScore(int i) {
+    this->score = i;
+}
+
+Score::Score() : score(0), highScore(0) {
+    if (std::ifstream file{"../saveFiles/highscore.txt"}; file) {
+        file >> highScore;
+    }
+}
+
+Score::~Score() {
+    std::ofstream file{"../saveFiles/highscore.txt", std::ios::app};
+
+    if (file.is_open()) {
+        file << highScore;
+    } else {
+        std::cerr << "Could not save high score" << std::endl;
+    }
+}
+
+void Score::resetHighScore() {
+    highScore = 0;
+
+    std::ofstream file{"../saveFiles/highscore.txt"};
+    if (file.is_open()) {
+        file << highScore;
+    } else {
+        std::cerr << "Could not save high score" << std::endl;
+    }
 }
