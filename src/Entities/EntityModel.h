@@ -6,6 +6,7 @@
 #define DOODLEJUMP_ENTITYMODEL_H
 
 #include "Subject.h"
+#include <utility>
 #include <string>
 
 class EntityModel {

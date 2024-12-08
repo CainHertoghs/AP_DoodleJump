@@ -5,33 +5,38 @@
 #ifndef DOODLEJUMP_UTILS_H
 #define DOODLEJUMP_UTILS_H
 
-#endif //DOODLEJUMP_UTILS_H
+#include <string>
 
 namespace Utils {
-    int windowHeight = 1000;
-    int windowWidth = 600;
-    float score_y = 10;
-    float score_x = 10;
-    float highScore_x = 10;
-    float highScore_y = 40;
-    int font_size = 20;
+    const int windowHeight = 1000;
+    const int windowWidth = 600;
+    const float score_y = 10;
+    const float score_x = 10;
+    const float highScore_x = 10;
+    const float highScore_y = 40;
+    const int font_size = 20;
 
-    float platformSpeed = 0.5;
-    float platformwidth = 100;
-    float platformheight = 20;
-    std::string greenPlatformImage = "green-tile.png";
-    std::string bluePlatformImage = "blue-tile.png";
-    std::string yellowPlatformImage = "yellow-tile.png";
-    std::string redPlatformImage = "red-tile.png";
+    const float platformSpeed = 0.5;
+    const float platformwidth = 100;
+    const float platformheight = 20;
+    const std::string greenPlatformImage = "green-tile.png";
+    const std::string bluePlatformImage = "blue-tile.png";
+    const std::string yellowPlatformImage = "yellow-tile.png";
+    const std::string redPlatformImage = "red-tile.png";
 
-    float playerAcceleration = 0.5;
-    float playerJumpSpeed = 10;
-    float playerwidth = 50;
-    float playerheight = 50;
-    float playerStartX = 100;
-    float playerStartY = 100;
-    std::string playerImageLeft = "blue-lik-left.png";
-    std::string playerImageRight = "blue-lik-right.png";
-    std::string playerJumpLeft = "blue-lik-left-odskok.png";
-    std::string playerJumpRight = "blue-lik-right-odskok.png";
+    const float playerAcceleration = 0.5;
+    const float playerJumpSpeed = 10;
+    const float playerwidth = 50;
+    const float playerheight = 50;
+    const float playerStartX = 100;
+    const float playerStartY = 100;
+    const std::string playerImageLeft = "blue-lik-left.png";
+    const std::string playerImageRight = "blue-lik-right.png";
+    const std::string playerJumpLeft = "blue-lik-left-odskok.png";
+    const std::string playerJumpRight = "blue-lik-right-odskok.png";
 }
+
+#endif // DOODLEJUMP_UTILS_H
+
+
+

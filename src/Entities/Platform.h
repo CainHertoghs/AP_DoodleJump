@@ -6,7 +6,6 @@
 #define DOODLEJUMP_PLATFORM_H
 
 #include "EntityModel.h"
-#include "../utils.h"
 #include <memory>
 
 class Bonus;
@@ -22,9 +21,9 @@ public:
 
     [[nodiscard]] bool hasBonusOnPlatform() const;
 
-    void setBonus(Bonus *bonus);
+    void setBonus(std::shared_ptr<Bonus> bonus);
 
-    [[nodiscard]] Bonus *getBonus() const;
+    [[nodiscard]] std::shared_ptr<Bonus> getBonus() const;
 
     virtual ~Platform() = default;
 };
@@ -38,7 +37,7 @@ public:
 
 class horizontalPlatform : public Platform {
 private:
-    double speed = Utils::platformSpeed;
+    double speed = 0;
 public:
     horizontalPlatform(double width, double height, double x, double y, const std::string& imagePath);
 
@@ -47,7 +46,7 @@ public:
 
 class verticalPlatform : public Platform {
 private:
-    double speed = Utils::platformSpeed;
+    double speed = 0;
 public:
     verticalPlatform(double width, double height, double x, double y, const std::string& imagePath);
 

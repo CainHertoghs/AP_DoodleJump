@@ -38,14 +38,14 @@ void Score::setScore(int i) {
 }
 
 Score::Score() : score(0), highScore(0) {
-    if (std::ifstream file{"../saveFiles/highscore.txt"}; file) {
+    if (std::ifstream file{"../saveFiles/highscore.txt"}) {
         file >> highScore;
     }
 }
 
 Score::~Score() {
-    std::ofstream file{"../saveFiles/highscore.txt", std::ios::app};
-
+    std::ofstream file{"../saveFiles/highscore.txt"};
+    file.clear();
     if (file.is_open()) {
         file << highScore;
     } else {
@@ -57,6 +57,7 @@ void Score::resetHighScore() {
     highScore = 0;
 
     std::ofstream file{"../saveFiles/highscore.txt"};
+    file.clear();
     if (file.is_open()) {
         file << highScore;
     } else {

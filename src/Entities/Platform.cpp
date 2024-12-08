@@ -3,8 +3,9 @@
 //
 
 #include "Platform.h"
+#include "Bonus.h"
+#include "../utils.h"
 
-#include <utility>
 
 Platform::Platform(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height,
                                                                                                          x, y,
@@ -16,12 +17,12 @@ bool Platform::hasBonusOnPlatform() const {
     return hasBonus;
 }
 
-void Platform::setBonus(Bonus *bonus) {
+void Platform::setBonus(std::shared_ptr<Bonus> bonus) {
     this->bonus = bonus;
     hasBonus = true;
 }
 
-Bonus *Platform::getBonus() const {
+std::shared_ptr<Bonus> Platform::getBonus() const {
     return bonus;
 }
 
@@ -32,12 +33,12 @@ staticPlatform::staticPlatform(double width, double height, double x, double y, 
 
 horizontalPlatform::horizontalPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
         width, height, x, y, imagePath) {
-
+    speed = Utils::platformSpeed;
 }
 
 verticalPlatform::verticalPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
         width, height, x, y, imagePath) {
-
+    speed = Utils::platformSpeed;
 }
 
 temporaryPlatform::temporaryPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(

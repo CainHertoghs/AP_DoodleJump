@@ -7,6 +7,7 @@
 #include "../Entities/Platform.h"
 #include "../Entities/BGTile.h"
 #include "../Entities/Bonus.h"
+#include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
     return std::make_shared<Player>(Utils::playerwidth, Utils::platformheight, Utils::playerStartX, Utils::playerStartY, Utils::playerImageLeft);

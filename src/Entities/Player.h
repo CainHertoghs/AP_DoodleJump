@@ -7,12 +7,11 @@
 
 
 #include "EntityModel.h"
-#include "../utils.h"
 
 class Player : public EntityModel {
 private:
-    float jumpSpeed = Utils::playerJumpSpeed;
-    float acceleration = Utils::playerAcceleration;
+    float jumpSpeed = 0;
+    float acceleration = 0;
     float velocity = 0;
 public:
     Player(double width, double height, double x, double y, std::string imagePath);

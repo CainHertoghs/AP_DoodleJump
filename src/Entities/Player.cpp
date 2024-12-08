@@ -3,10 +3,10 @@
 //
 
 #include "Player.h"
-
-#include <utility>
+#include "../utils.h"
 
 Player::Player(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height, x,
                                                                                                      y, std::move(imagePath)) {
-
+    jumpSpeed = Utils::playerJumpSpeed;
+    acceleration = Utils::playerAcceleration;
 }

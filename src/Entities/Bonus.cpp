@@ -4,7 +4,6 @@
 
 #include "Bonus.h"
 
-#include <utility>
 
 Bonus::Bonus(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height, x, y,
                                                                                                    std::move(
