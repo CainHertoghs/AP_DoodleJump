@@ -64,3 +64,7 @@ void Score::resetHighScore() {
         std::cerr << "Could not save high score" << std::endl;
     }
 }
+
+void Score::update(int scoreChange) {
+    increaseScore(scoreChange);
+}

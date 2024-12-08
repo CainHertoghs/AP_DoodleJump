@@ -23,6 +23,8 @@ std::shared_ptr<Platform> ConcreteEntityFactory::createPlatform(PlatformType pla
             return std::make_shared<verticalPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0, Utils::yellowPlatformImage);
         case TEMPORARY:
             return std::make_shared<temporaryPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0, Utils::redPlatformImage);
+        default:
+            return nullptr;
     }
 }
 
@@ -36,5 +38,7 @@ std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(BonusType bonusType) {
             return std::make_shared<Spring>(Utils::platformwidth, Utils::platformheight, 0, 0, "spring.png");
         case JETPACK:
             return std::make_shared<Jetpack>(Utils::platformwidth, Utils::platformheight, 0, 0, "jetpack.png");
+        default:
+            return nullptr;
     }
 }

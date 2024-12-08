@@ -5,7 +5,7 @@
 #ifndef DOODLEJUMP_SUBJECT_H
 #define DOODLEJUMP_SUBJECT_H
 
-#include "../Observers/Observer.h"
+#include "../Score/Observer.h"
 #include <vector>
 
 

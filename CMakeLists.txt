@@ -34,10 +34,12 @@ set(SOURCES
         src/Score/Score.h
         src/Sfml/Sfml.cpp
         src/Sfml/Sfml.h
-        src/Observers/Observer.h
+        src/Score/Observer.h
         src/Factories/EntityFactory.h
         src/Factories/ConcreteEntityFactory.cpp
         src/Factories/ConcreteEntityFactory.h
+        src/Views/EntityView.cpp
+        src/Views/EntityView.h
 )
 
 # Add include dirs for SFML

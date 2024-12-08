@@ -10,11 +10,13 @@
  * @brief Score for the game
  */
 
+#include "Observer.h"
+
 /**
  * @class Score
  * @brief Singleton that serves as score for the game
  */
-class Score {
+class Score : public Observer {
 private:
     int score;
 
@@ -22,7 +24,7 @@ private:
 
     Score();
 
-    ~Score();
+    ~Score() override;
 public:
     /**
      * @brief Get the instance of the Score
@@ -67,6 +69,8 @@ public:
      * @brief Reset the high score
      */
     void resetHighScore();
+
+    void update(int scoreChange) override;
 };
 
 
