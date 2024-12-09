@@ -16,6 +16,7 @@ set(SOURCES
         src/Entities/BGTile.h
         src/Entities/Platform.cpp
         src/Entities/Platform.h
+        src/Entities/Player.cpp
         src/Entities/Player.h
         src/Entities/Subject.cpp
         src/Entities/Subject.h
