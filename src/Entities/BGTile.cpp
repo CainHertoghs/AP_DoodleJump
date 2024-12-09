@@ -9,3 +9,7 @@ BGTile::BGTile(double width, double height, double x, double y, std::string imag
                                                                                                      y, std::move(imagePath)) {
 
 }
+
+void BGTile::update(double elapsedTime) {
+    setCoordinates(getX(), getY() + 1);
+}

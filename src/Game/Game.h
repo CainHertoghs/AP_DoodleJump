@@ -9,10 +9,20 @@
  * @file Game.h
  * @brief Singleton class for the game
  */
+
+#include <memory>
+
+class PlayerView;
+
+/**
+ * @class Game
+ * @brief Singleton class for the game
+ */
 class Game {
 private:
     Game() = default;
     ~Game() = default;
+    std::shared_ptr<PlayerView> player = nullptr;
 
 public:
     /**
@@ -25,6 +35,8 @@ public:
     Game& operator=(const Game&) = delete;
 
     void run();
+
+    void setPlayerView(const std::shared_ptr<PlayerView>& playerView);
 };
 
 

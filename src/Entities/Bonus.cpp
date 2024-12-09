@@ -9,6 +9,10 @@ Bonus::Bonus(double width, double height, double x, double y, std::string imageP
                                                                                                    std::move(
                                                                                                            imagePath)) {}
 
+void Bonus::update(double elapsedTime) {
+    setCoordinates(getX(), getY() + 1);
+}
+
 Spring::Spring(double width, double height, double x, double y, std::string imagePath) : Bonus(width, height, x, y,
                                                                                                std::move(imagePath)) {}
 

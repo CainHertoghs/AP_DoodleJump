@@ -7,10 +7,16 @@
 #include "../Entities/Platform.h"
 #include "../Entities/BGTile.h"
 #include "../Entities/Bonus.h"
+#include "../Views/PlayerView.h"
+#include "../Game/Game.h"
 #include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
-    return std::make_shared<Player>(Utils::playerwidth, Utils::platformheight, Utils::playerStartX, Utils::playerStartY, Utils::playerImageLeft);
+    std::shared_ptr<Player> player = std::make_shared<Player>(Utils::playerWidth, Utils::platformheight, Utils::playerStartX, Utils::playerStartY, Utils::playerImageLeft);
+    std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
+    Game::getInstance().setPlayerView(playerView);
+    player->addView(playerView);
+    return player;
 }
 
 std::shared_ptr<Platform> ConcreteEntityFactory::createPlatform(PlatformType platformType) {

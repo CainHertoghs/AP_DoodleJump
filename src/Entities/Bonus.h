@@ -11,6 +11,8 @@ class Bonus : public EntityModel {
 public:
     Bonus(double width, double height, double x, double y, std::string imagePath);
 
+    void update(double elapsedTime) override;
+
     virtual ~Bonus() = default;
 };
 

@@ -6,11 +6,15 @@
 #define DOODLEJUMP_ENTITYMODEL_H
 
 #include "Subject.h"
+#include "../Views/EntityView.h"
 #include <utility>
+#include <vector>
+#include <memory>
 #include <string>
 
-class EntityModel {
+class EntityModel : public Subject {
 private:
+    std::vector<std::shared_ptr<EntityView>> views;
     double width;
     double height;
     double x;
@@ -32,6 +36,16 @@ public:
     [[nodiscard]] double getX() const;
 
     [[nodiscard]] double getY() const;
+
+    void addView(const std::shared_ptr<EntityView>& view);
+
+    void removeView(const std::shared_ptr<EntityView>& view);
+
+    void updateViews();
+
+    virtual void update(double elapsedTime) = 0;
+
+    virtual ~EntityModel() = default;
 };
 
 

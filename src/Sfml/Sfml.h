@@ -44,6 +44,9 @@ public:
     void renderScore(const std::string& score, float score_x, float score_y);
 
     sf::RenderWindow window;
+
+    void renderPlayer(float x, float y);
+
 private:
     Sfml() = default;
 

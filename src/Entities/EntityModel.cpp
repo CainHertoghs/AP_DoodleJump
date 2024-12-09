@@ -3,6 +3,7 @@
 //
 
 #include "EntityModel.h"
+#include <algorithm>
 
 void EntityModel::setWidth(double width) {
     this->width = width;
@@ -36,4 +37,18 @@ double EntityModel::getWidth() const {
 
 double EntityModel::getHeight() const {
     return height;
+}
+
+void EntityModel::addView(const std::shared_ptr<EntityView>& view) {
+    views.push_back(view);
+}
+
+void EntityModel::removeView(const std::shared_ptr<EntityView>& view) {
+    views.erase(std::remove(views.begin(), views.end(), view), views.end());
+}
+
+void EntityModel::updateViews() {
+    for (const auto& view : views) {
+        view->update({x, y});
+    }
 }

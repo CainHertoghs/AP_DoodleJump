@@ -26,6 +26,10 @@ std::shared_ptr<Bonus> Platform::getBonus() const {
     return bonus;
 }
 
+void Platform::update(double elapsedTime) {
+    setCoordinates(getX(), getY() + Utils::platformSpeed * static_cast<float>(elapsedTime));
+}
+
 staticPlatform::staticPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
         width, height, x, y, imagePath) {
 

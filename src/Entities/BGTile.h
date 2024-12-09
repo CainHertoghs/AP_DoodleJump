@@ -11,6 +11,8 @@ class BGTile : public EntityModel {
 public:
     BGTile(double width, double height, double x, double y, std::string imagePath);
 
+    void update(double elapsedTime) override;
+
     virtual ~BGTile() = default;
 };
 

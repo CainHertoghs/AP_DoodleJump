@@ -14,6 +14,8 @@ class Platform : public EntityModel {
 private:
     std::shared_ptr<Bonus> bonus = nullptr;
 
+    void update(double elapsedTime) override;
+
     bool hasBonus = false;
 
 public:

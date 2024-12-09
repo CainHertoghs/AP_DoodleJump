@@ -16,7 +16,6 @@ set(SOURCES
         src/Entities/BGTile.h
         src/Entities/Platform.cpp
         src/Entities/Platform.h
-        src/Entities/Player.cpp
         src/Entities/Player.h
         src/Entities/Subject.cpp
         src/Entities/Subject.h
@@ -40,6 +39,14 @@ set(SOURCES
         src/Factories/ConcreteEntityFactory.h
         src/Views/EntityView.cpp
         src/Views/EntityView.h
+        src/Views/PlayerView.cpp
+        src/Views/PlayerView.h
+        src/Views/PlatformView.cpp
+        src/Views/PlatformView.h
+        src/Views/BonusView.cpp
+        src/Views/BonusView.h
+        src/Views/BGTileView.cpp
+        src/Views/BGTileView.h
 )
 
 # Add include dirs for SFML

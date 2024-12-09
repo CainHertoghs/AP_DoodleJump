@@ -3,6 +3,7 @@
 //
 
 #include "Sfml.h"
+#include "../utils.h"
 
 Sfml &Sfml::getInstance() {
     static Sfml instance;
@@ -29,4 +30,17 @@ void Sfml::renderScore(const std::string& score, float score_x, float score_y) {
     text.setPosition(score_x, score_y);
 
     window.draw(text);
+}
+
+void Sfml::renderPlayer(float x, float y) {
+    std::string playerImage = "../assets/" + Utils::playerImageLeft;
+
+    auto sprite = sf::Sprite();
+    sf::Texture texture;
+    if (!texture.loadFromFile(playerImage)) {
+        throw std::runtime_error("Could not load player image");
+    }
+    sprite.setTexture(texture);
+    sprite.setPosition(x, y);
+    window.draw(sprite);
 }
