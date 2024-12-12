@@ -14,7 +14,7 @@
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
   std::shared_ptr<Player> player =
-      std::make_shared<Player>(Utils::playerWidth, Utils::platformheight,
+      std::make_shared<Player>(Utils::playerWidth, Utils::playerHeight,
                                Utils::playerStartX, Utils::playerStartY);
   std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
   Game::getInstance().setPlayerView(playerView);

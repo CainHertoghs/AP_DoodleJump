@@ -28,4 +28,18 @@ World::World() {
   player = factory.createPlayer();
 }
 
-void World::update(double elapsedTime) { player->update(elapsedTime); }
+void World::update(double elapsedTime) {
+    for (const auto &platform : platforms) {
+        if (player->getHitBox().isColliding(platform->getHitBox()) && player->isFalling()) {
+            player->jump();
+            // cout position of both items
+            std::cout << "Player: " << player->getX() << " " << player->getY() << std::endl;
+            std::cout << "Platform: " << platform->getX() << " " << platform->getY() << std::endl;
+
+        }
+        platform->update(elapsedTime);
+    }
+    player->update(elapsedTime);
+
+
+}

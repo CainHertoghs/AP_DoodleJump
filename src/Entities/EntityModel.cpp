@@ -38,3 +38,12 @@ void EntityModel::updateViews() {
     view->update({x, y});
   }
 }
+
+void EntityModel::updateHitBox() {
+    hitBox.top = y;
+    hitBox.bottom = y + height;
+    hitBox.left = x;
+    hitBox.right = x + width;
+}
+
+const EntityHitBox &EntityModel::getHitBox() const { return hitBox; }

@@ -21,6 +21,7 @@ std::shared_ptr<Bonus> Platform::getBonus() const { return bonus; }
 void Platform::update(double elapsedTime) {
   setCoordinates(getX(), getY());
   updateViews();
+  updateHitBox();
 }
 
 staticPlatform::staticPlatform(double width, double height, double x, double y)

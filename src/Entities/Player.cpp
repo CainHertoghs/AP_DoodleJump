@@ -15,9 +15,19 @@ Player::Player(double width, double height, double x, double y)
 void Player::update(double elapsedTime) {
   setCoordinates(getX() + velocityX * elapsedTime,
                  getY() + velocityY * elapsedTime);
-  if (getY() > Utils::windowHeight - Utils::playerHeight * 1.5) {
+  if (isJumping) {
     velocityY = jumpSpeed;
+    isJumping = false;
   } else
     velocityY += accelerationY * static_cast<float>(elapsedTime);
   updateViews();
+  updateHitBox();
+}
+
+void Player::jump() {
+    isJumping = true;
+}
+
+bool Player::isFalling() const {
+    return velocityY >= 0;
 }

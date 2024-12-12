@@ -14,11 +14,11 @@ class Platform : public EntityModel {
 private:
   std::shared_ptr<Bonus> bonus = nullptr;
 
-  void update(double elapsedTime) override;
-
   bool hasBonus = false;
 
 public:
+    void update(double elapsedTime) override;
+
   Platform(double width, double height, double x, double y);
 
   [[nodiscard]] bool hasBonusOnPlatform() const;

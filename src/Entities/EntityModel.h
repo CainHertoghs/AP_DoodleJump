@@ -11,6 +11,20 @@
 #include <string>
 #include <utility>
 #include <vector>
+#include <iostream>
+
+struct EntityHitBox {
+    EntityHitBox(double top, double bottom, double left, double right)
+        : top(top), bottom(bottom), left(left), right(right) {}
+    double top;
+    double bottom;
+    double left;
+    double right;
+    [[nodiscard]] bool isColliding(const EntityHitBox &other) const {
+        return top < other.bottom && bottom > other.top && left < other.right &&
+               right > other.left;
+    }
+};
 
 class EntityModel : public Subject {
 private:
@@ -20,7 +34,7 @@ private:
   double x;
   double y;
   std::string imagePath;
-
+  EntityHitBox hitBox{y,y+height,x,x + width};
 public:
   EntityModel(double width, double height, double x, double y);
 
@@ -45,6 +59,10 @@ public:
   void updateViews();
 
   virtual void update(double elapsedTime) = 0;
+
+  void updateHitBox();
+
+  [[nodiscard]] const EntityHitBox &getHitBox() const;
 
   virtual ~EntityModel() = default;
 };

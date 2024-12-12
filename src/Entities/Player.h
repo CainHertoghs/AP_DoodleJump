@@ -14,6 +14,7 @@ private:
   float accelerationX = 0;
   float velocityY = 0;
   float velocityX = 0;
+  bool isJumping = false;
 
 public:
   Player(double width, double height, double x, double y);
@@ -21,6 +22,10 @@ public:
   virtual ~Player() = default;
 
   void update(double elapsedTime) override;
+
+  void jump();
+
+  bool isFalling() const;
 };
 
 #endif // DOODLEJUMP_PLAYER_H
