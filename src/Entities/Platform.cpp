@@ -24,6 +24,10 @@ void Platform::update(double elapsedTime) {
   updateHitBox();
 }
 
+bool Platform::isUnderScreen() const {
+    return getY() > Utils::windowHeight;
+}
+
 staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
 

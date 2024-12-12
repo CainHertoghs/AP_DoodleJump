@@ -10,6 +10,8 @@
 #include <utility>
 
 class EntityView {
+private:
+    bool noPurpose = false;
 protected:
   float x;
 
@@ -26,6 +28,10 @@ public:
   float getX() const;
 
   float getY() const;
+
+    void remove();
+
+    bool hasNoPurpose() const;
 };
 
 #endif // DOODLEJUMP_ENTITYVIEW_H

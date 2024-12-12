@@ -3,6 +3,7 @@
 //
 
 #include "World.h"
+#include "../Game/Game.h"
 #include "../Entities/BGTile.h"
 #include "../Entities/Bonus.h"
 #include "../Entities/Platform.h"
@@ -13,6 +14,7 @@
 #include "../utils.h"
 #include "Camera.h"
 #include <thread>
+#include <algorithm>
 
 World &World::getInstance() {
   static World instance;
@@ -48,14 +50,20 @@ void World::update(double elapsedTime) {
   if (deltaY > 0) {
     platformDelta += deltaY;
     if (platformDelta > 90) {
-      std::thread(&World::makePlatforms, this, height - platformDelta, height)
-          .detach();
+        makePlatforms(height - platformDelta);
+        height += platformDelta;
       platformDelta = 0;
     }
     score->update((int)deltaY);
-    for (auto &platform : platforms) {
-      platform->setCoordinates(platform->getX(), platform->getY() + deltaY);
-    }
+      for (size_t i = 0; i < platforms.size(); ) {
+          platforms[i]->setCoordinates(platforms[i]->getX(), platforms[i]->getY() + deltaY);
+          if (platforms[i]->isUnderScreen()) {
+              platforms[i]->removeViews();
+              platforms.erase(platforms.begin() + i);
+          } else {
+              ++i;
+          }
+      }
     player->setCoordinates(player->getX(), player->getY() + deltaY);
   }
 }
@@ -88,7 +96,7 @@ void World::makePlatforms(float end, float start) {
         break;
       }
     }
-    repeat = (!platformCreated && (height - end > Utils::playerJumpHeight)) ||
+    repeat = (!platformCreated && (std::abs(height - end) > Utils::playerJumpHeight)) ||
              (platformCreated && height > end);
   }
 }

@@ -28,6 +28,8 @@ public:
   [[nodiscard]] std::shared_ptr<Bonus> getBonus() const;
 
   virtual ~Platform() = default;
+
+  bool isUnderScreen() const;
 };
 
 class staticPlatform : public Platform {

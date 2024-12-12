@@ -21,6 +21,8 @@ class BonusView;
 
 class BGTileView;
 
+class EntityView;
+
 /**
  * @class Game
  * @brief Singleton class for the game
@@ -53,15 +55,12 @@ public:
 
   void addPlatformView(const std::shared_ptr<PlatformView> &platformView);
 
-  void removePlatformView(const std::shared_ptr<PlatformView> &platformView);
-
   void addBonusView(const std::shared_ptr<BonusView> &bonusView);
-
-  void removeBonusView(const std::shared_ptr<BonusView> &bonusView);
 
   void addBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
 
-  void removeBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
+  void removeObsoleteViews();
+
 };
 
 #endif // DOODLEJUMP_GAME_H

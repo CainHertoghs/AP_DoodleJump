@@ -55,7 +55,9 @@ public:
 
   void addView(const std::shared_ptr<EntityView> &view);
 
-  void removeView(const std::shared_ptr<EntityView> &view);
+  void removeViews();
+
+  [[nodiscard]] virtual std::shared_ptr<EntityView> getView() const;
 
   void updateViews();
 

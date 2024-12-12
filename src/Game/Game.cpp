@@ -10,6 +10,7 @@
 #include "../Views/BonusView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
+#include "../Views/EntityView.h"
 #include "../World/World.h"
 #include "../utils.h"
 #include <iostream>
@@ -96,12 +97,12 @@ void Game::run() {
 
     world.update(static_cast<double>(elapsedTime.count()) / 1000000000.0);
 
+    removeObsoleteViews();
+
     sfml.window.clear();
 
-    if (player) {
-      sfml.renderPlayer(player->getX(), player->getY());
-    } else {
-      std::cout << "Player is not set" << std::endl;
+    if (platforms.size() > 100) {
+        std::cout << "Number of platforms: " << platforms.size() << std::endl;
     }
 
     for (const auto &platform : platforms) {
@@ -117,6 +118,12 @@ void Game::run() {
     sfml.renderScore("Highscore: " + std::to_string(score->getHighScore()),
                      Utils::highScore_x, Utils::highScore_y);
 
+      if (player) {
+          sfml.renderPlayer(player->getX(), player->getY());
+      } else {
+          std::cout << "Player is not set" << std::endl;
+      }
+
     sfml.window.display();
   }
 }
@@ -129,26 +136,24 @@ void Game::addPlatformView(const std::shared_ptr<PlatformView> &platformView) {
   platforms.push_back(platformView);
 }
 
-void Game::removePlatformView(
-    const std::shared_ptr<PlatformView> &platformView) {
-  platforms.erase(std::remove(platforms.begin(), platforms.end(), platformView),
-                  platforms.end());
-}
-
 void Game::addBonusView(const std::shared_ptr<BonusView> &bonusView) {
   bonuses.push_back(bonusView);
-}
-
-void Game::removeBonusView(const std::shared_ptr<BonusView> &bonusView) {
-  bonuses.erase(std::remove(bonuses.begin(), bonuses.end(), bonusView),
-                bonuses.end());
 }
 
 void Game::addBGTileView(const std::shared_ptr<BGTileView> &bgTileView) {
   bgTiles.push_back(bgTileView);
 }
 
-void Game::removeBGTileView(const std::shared_ptr<BGTileView> &bgTileView) {
-  bgTiles.erase(std::remove(bgTiles.begin(), bgTiles.end(), bgTileView),
-                bgTiles.end());
+void Game::removeObsoleteViews() {
+    // Iterate through the platforms vector using an iterator
+    for (auto it = platforms.begin(); it != platforms.end(); ) {
+        if (*it == nullptr) {
+            it = platforms.erase(it); // Erase the view from the vector and update the iterator
+        } else
+        if ((*it)->hasNoPurpose()) {
+            it = platforms.erase(it); // Erase the view from the vector and update the iterator
+        } else {
+            ++it;  // Continue to the next platform if it's not obsolete
+        }
+    }
 }
