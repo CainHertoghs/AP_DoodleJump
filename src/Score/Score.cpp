@@ -6,7 +6,6 @@
 #include <fstream>
 #include <iostream>
 
-
 int Score::getScore() const { return score; }
 
 void Score::increaseScore(int amount) {

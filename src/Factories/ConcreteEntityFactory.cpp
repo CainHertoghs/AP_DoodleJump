@@ -25,7 +25,8 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
 }
 
 std::shared_ptr<Platform>
-ConcreteEntityFactory::createPlatform(float x, float y, PlatformType platformType) {
+ConcreteEntityFactory::createPlatform(float x, float y,
+                                      PlatformType platformType) {
   std::shared_ptr<Platform> platform;
   std::shared_ptr<PlatformView> platformView =
       std::make_shared<PlatformView>(platformType);

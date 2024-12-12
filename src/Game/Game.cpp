@@ -37,10 +37,10 @@ void Game::run() {
   world.createWorld();
   world.attachScore(score);
 
-    bool right = false;
-    bool left = false;
-    bool rightReleased = true;
-    bool leftReleased = true;
+  bool right = false;
+  bool left = false;
+  bool rightReleased = true;
+  bool leftReleased = true;
   while (sfml.window.isOpen()) {
     if (static_cast<double>(Stopwatch::getInstance()
                                 .getDuration<std::chrono::nanoseconds>()
@@ -57,11 +57,11 @@ void Game::run() {
       }
       if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Left) {
-            leftReleased = false;
+          leftReleased = false;
           left = true;
           right = false;
         } else if (event.key.code == sf::Keyboard::Right) {
-            rightReleased = false;
+          rightReleased = false;
           right = true;
           left = false;
         }
@@ -69,29 +69,29 @@ void Game::run() {
 
       if (event.type == sf::Event::KeyReleased) {
         if (event.key.code == sf::Keyboard::Left) {
-            leftReleased = true;
-            left = false;
-            if (rightReleased) {
-                world.stopHorizontalMovement();
-            } else {
-                right = true;
-            }
+          leftReleased = true;
+          left = false;
+          if (rightReleased) {
+            world.stopHorizontalMovement();
+          } else {
+            right = true;
+          }
         } else if (event.key.code == sf::Keyboard::Right) {
-            rightReleased = true;
-            right = false;
-            if (leftReleased) {
-                world.stopHorizontalMovement();
-            } else {
-                left = true;
-            }
+          rightReleased = true;
+          right = false;
+          if (leftReleased) {
+            world.stopHorizontalMovement();
+          } else {
+            left = true;
+          }
         }
       }
 
-        if (left) {
-            world.movePlayerLeft();
-        } else if (right) {
-            world.movePlayerRight();
-        }
+      if (left) {
+        world.movePlayerLeft();
+      } else if (right) {
+        world.movePlayerRight();
+      }
     }
 
     world.update(static_cast<double>(elapsedTime.count()) / 1000000000.0);
@@ -109,13 +109,13 @@ void Game::run() {
                           platform->getType());
     }
 
-      // Render the score
-      sfml.renderScore("Score: " + std::to_string(score->getScore()),
-                       Utils::score_x, Utils::score_y);
+    // Render the score
+    sfml.renderScore("Score: " + std::to_string(score->getScore()),
+                     Utils::score_x, Utils::score_y);
 
-      // Render the high score
-      sfml.renderScore("Highscore: " + std::to_string(score->getHighScore()),
-                       Utils::highScore_x, Utils::highScore_y);
+    // Render the high score
+    sfml.renderScore("Highscore: " + std::to_string(score->getHighScore()),
+                     Utils::highScore_x, Utils::highScore_y);
 
     sfml.window.display();
   }

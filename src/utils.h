@@ -35,7 +35,9 @@ const float playerWidth = 56;
 const float playerHeight = 60;
 const float playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
 const float playerStartY = 700;
-const float playerJumpHeight = playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) - 2.5*playerHeight;
+const float playerJumpHeight =
+    playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) -
+    2.5 * playerHeight;
 const std::string playerImageLeft = "blue-lik-left.png";
 const std::string playerImageRight = "blue-lik-right.png";
 const std::string playerJumpLeft = "blue-lik-left-odskok.png";

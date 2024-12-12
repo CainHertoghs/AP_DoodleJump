@@ -36,10 +36,9 @@ private:
   std::vector<std::shared_ptr<BGTile>> bgTiles;
   std::unique_ptr<Camera> camera;
   std::unique_ptr<ConcreteEntityFactory> factory;
-    std::shared_ptr<Score> score;
+  std::shared_ptr<Score> score;
   float height = 0;
   float platformDelta = 0;
-
 
 public:
   /**
@@ -63,7 +62,7 @@ public:
 
   void makePlatforms(float end, float start = 0);
 
-    void attachScore(const std::shared_ptr<Score> &score);
+  void attachScore(const std::shared_ptr<Score> &score);
 };
 
 #endif // DOODLEJUMP_WORLD_H

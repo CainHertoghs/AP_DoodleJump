@@ -8,17 +8,15 @@
 #include "../utils.h"
 #include <memory>
 
-
 class Camera {
 private:
-    float height = Utils::windowHeight/2.0;
+  float height = Utils::windowHeight / 2.0;
+
 public:
-    Camera() = default;
-    ~Camera() = default;
+  Camera() = default;
+  ~Camera() = default;
 
-    [[nodiscard]] float getDeltaY(float playerY) const;
-
+  [[nodiscard]] float getDeltaY(float playerY) const;
 };
-
 
 #endif // DOODLEJUMP_CAMERA_H

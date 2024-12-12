@@ -11,7 +11,8 @@ class ConcreteEntityFactory : public EntityFactory {
 public:
   std::shared_ptr<Player> createPlayer() override;
 
-  std::shared_ptr<Platform> createPlatform(float x, float y, PlatformType platformType) override;
+  std::shared_ptr<Platform> createPlatform(float x, float y,
+                                           PlatformType platformType) override;
 
   std::shared_ptr<BGTile> createBGTile() override;
 

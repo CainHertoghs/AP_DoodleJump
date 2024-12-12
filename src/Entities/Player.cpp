@@ -20,7 +20,7 @@ void Player::update(double elapsedTime) {
     velocityY = jumpSpeed;
     isJumping = false;
   } else {
-      velocityY += accelerationY * static_cast<float>(elapsedTime);
+    velocityY += accelerationY * static_cast<float>(elapsedTime);
   }
 
   if (!horizontalMovement) {

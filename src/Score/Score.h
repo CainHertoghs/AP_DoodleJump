@@ -23,9 +23,9 @@ private:
   int highScore;
 
 public:
-    Score();
+  Score();
 
-    ~Score() override;
+  ~Score() override;
 
   /**
    * @brief Get the current score
