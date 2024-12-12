@@ -3,3 +3,12 @@
 //
 
 #include "Camera.h"
+#include "../Views/PlayerView.h"
+
+float Camera::getDeltaY(float playerY) const {
+    float delta = height - playerY;
+    if (delta > 0) {
+        return delta;
+    }
+    return 0;
+}

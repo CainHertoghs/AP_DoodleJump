@@ -18,7 +18,7 @@ public:
   virtual std::shared_ptr<Player> createPlayer() = 0;
 
   virtual std::shared_ptr<Platform>
-  createPlatform(PlatformType platformType) = 0;
+  createPlatform(float x, float y, PlatformType platformType) = 0;
 
   virtual std::shared_ptr<BGTile> createBGTile() = 0;
 

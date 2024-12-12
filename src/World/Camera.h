@@ -5,6 +5,20 @@
 #ifndef DOODLEJUMP_CAMERA_H
 #define DOODLEJUMP_CAMERA_H
 
-class Camera {};
+#include "../utils.h"
+#include <memory>
+
+
+class Camera {
+private:
+    float height = Utils::windowHeight/2.0;
+public:
+    Camera() = default;
+    ~Camera() = default;
+
+    [[nodiscard]] float getDeltaY(float playerY) const;
+
+};
+
 
 #endif // DOODLEJUMP_CAMERA_H

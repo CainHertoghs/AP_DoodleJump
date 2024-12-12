@@ -19,11 +19,13 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
   std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
   Game::getInstance().setPlayerView(playerView);
   player->addView(playerView);
+  player->updateViews();
+  player->updateHitBox();
   return player;
 }
 
 std::shared_ptr<Platform>
-ConcreteEntityFactory::createPlatform(PlatformType platformType) {
+ConcreteEntityFactory::createPlatform(float x, float y, PlatformType platformType) {
   std::shared_ptr<Platform> platform;
   std::shared_ptr<PlatformView> platformView =
       std::make_shared<PlatformView>(platformType);
@@ -31,23 +33,27 @@ ConcreteEntityFactory::createPlatform(PlatformType platformType) {
   switch (platformType) {
   case STATIC:
     platform = std::make_shared<staticPlatform>(Utils::platformwidth,
-                                                Utils::platformheight, 0, 0);
+                                                Utils::platformheight, x, y);
     platform->addView(platformView);
+    platform->updateViews();
     return platform;
   case HORIZONTAL:
     platform = std::make_shared<horizontalPlatform>(
-        Utils::platformwidth, Utils::platformheight, 0, 0);
+        Utils::platformwidth, Utils::platformheight, x, y);
     platform->addView(platformView);
+    platform->updateViews();
     return platform;
   case VERTICAL:
     platform = std::make_shared<verticalPlatform>(Utils::platformwidth,
-                                                  Utils::platformheight, 0, 0);
+                                                  Utils::platformheight, x, y);
     platform->addView(platformView);
+    platform->updateViews();
     return platform;
   case TEMPORARY:
     platform = std::make_shared<temporaryPlatform>(Utils::platformwidth,
-                                                   Utils::platformheight, 0, 0);
+                                                   Utils::platformheight, x, y);
     platform->addView(platformView);
+    platform->updateViews();
     return platform;
   default:
     return nullptr;

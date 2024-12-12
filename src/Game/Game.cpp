@@ -29,12 +29,13 @@ void Game::run() {
   sfml.createWindow(Utils::windowWidth, Utils::windowHeight);
 
   // Set up the score
-  Score &score = Score::getInstance();
-  score.reset();
+  std::shared_ptr<Score> score = std::make_shared<Score>();
+  score->reset();
 
   // Set up the world
   World &world = World::getInstance();
   world.createWorld();
+  world.attachScore(score);
 
     bool right = false;
     bool left = false;
@@ -97,14 +98,6 @@ void Game::run() {
 
     sfml.window.clear();
 
-    // Render the score
-    sfml.renderScore("Score: " + std::to_string(score.getScore()),
-                     Utils::score_x, Utils::score_y);
-
-    // Render the high score
-    sfml.renderScore("Highscore: " + std::to_string(score.getHighScore()),
-                     Utils::highScore_x, Utils::highScore_y);
-
     if (player) {
       sfml.renderPlayer(player->getX(), player->getY());
     } else {
@@ -115,6 +108,14 @@ void Game::run() {
       sfml.renderPlatform(platform->getX(), platform->getY(),
                           platform->getType());
     }
+
+      // Render the score
+      sfml.renderScore("Score: " + std::to_string(score->getScore()),
+                       Utils::score_x, Utils::score_y);
+
+      // Render the high score
+      sfml.renderScore("Highscore: " + std::to_string(score->getHighScore()),
+                       Utils::highScore_x, Utils::highScore_y);
 
     sfml.window.display();
   }

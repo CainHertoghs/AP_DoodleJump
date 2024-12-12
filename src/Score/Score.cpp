@@ -6,10 +6,6 @@
 #include <fstream>
 #include <iostream>
 
-Score &Score::getInstance() {
-  static Score instance;
-  return instance;
-}
 
 int Score::getScore() const { return score; }
 

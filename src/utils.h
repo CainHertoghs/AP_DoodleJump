@@ -9,7 +9,7 @@
 
 namespace Utils {
 const int windowHeight = 800;
-const int windowWidth = 600;
+const int windowWidth = 450;
 const float score_y = 10;
 const float score_x = 10;
 const float highScore_x = 10;
@@ -26,14 +26,16 @@ const std::string greenPlatformImage = "green-tile.png";
 const std::string bluePlatformImage = "blue-tile.png";
 const std::string yellowPlatformImage = "yellow-tile.png";
 const std::string redPlatformImage = "red-tile.png";
+const int platformChance = 10;
 
-const float playerAcceleration = 250;
+const float playerAcceleration = 500;
 const float playerJumpSpeed = 400;
-const float playerHorizontalSpeed = 150;
+const float playerHorizontalSpeed = 200;
 const float playerWidth = 56;
 const float playerHeight = 60;
 const float playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
-const float playerStartY = 500;
+const float playerStartY = 700;
+const float playerJumpHeight = playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) - 2.5*playerHeight;
 const std::string playerImageLeft = "blue-lik-left.png";
 const std::string playerImageRight = "blue-lik-right.png";
 const std::string playerJumpLeft = "blue-lik-left-odskok.png";

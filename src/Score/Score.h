@@ -14,7 +14,7 @@
 
 /**
  * @class Score
- * @brief Singleton that serves as score for the game
+ * @brief class that serves as score for the game
  */
 class Score : public Observer {
 private:
@@ -22,20 +22,10 @@ private:
 
   int highScore;
 
-  Score();
-
-  ~Score() override;
-
 public:
-  /**
-   * @brief Get the instance of the Score
-   * @return The instance of the Score
-   */
-  static Score &getInstance();
+    Score();
 
-  Score(Score const &) = delete;
-
-  Score &operator=(Score const &) = delete;
+    ~Score() override;
 
   /**
    * @brief Get the current score
