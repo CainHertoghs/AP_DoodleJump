@@ -5,8 +5,8 @@
 #include "Player.h"
 #include "../utils.h"
 
-Player::Player(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height, x,
-                                                                                                     y, std::move(imagePath)) {
+Player::Player(double width, double height, double x, double y) : EntityModel(width, height, x,
+                                                                                                     y) {
     jumpSpeed = -Utils::playerJumpSpeed;
     accelerationY = Utils::playerAcceleration;
     accelerationX = Utils::playerAcceleration;

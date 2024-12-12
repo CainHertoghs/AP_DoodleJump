@@ -3,3 +3,11 @@
 //
 
 #include "EntityView.h"
+
+float EntityView::getX() const {
+    return x;
+}
+
+float EntityView::getY() const {
+    return y;
+}

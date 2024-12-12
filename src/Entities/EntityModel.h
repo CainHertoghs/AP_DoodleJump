@@ -21,7 +21,7 @@ private:
     double y;
     std::string imagePath;
 public:
-    EntityModel(double width, double height, double x, double y, std::string imagePath);
+    EntityModel(double width, double height, double x, double y);
 
     [[nodiscard]] double getWidth() const;
 

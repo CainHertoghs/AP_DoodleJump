@@ -7,9 +7,7 @@
 #include "../utils.h"
 
 
-Platform::Platform(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height,
-                                                                                                         x, y,
-                                                                                                         std::move(imagePath)) {
+Platform::Platform(double width, double height, double x, double y) : EntityModel(width, height, x, y) {
 
 }
 
@@ -27,25 +25,26 @@ std::shared_ptr<Bonus> Platform::getBonus() const {
 }
 
 void Platform::update(double elapsedTime) {
-    setCoordinates(getX(), getY() + Utils::platformSpeed * static_cast<float>(elapsedTime));
+    setCoordinates(getX(), getY());
+    updateViews();
 }
 
-staticPlatform::staticPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
-        width, height, x, y, imagePath) {
+staticPlatform::staticPlatform(double width, double height, double x, double y)
+        : Platform(width, height, x, y) {
 
 }
 
-horizontalPlatform::horizontalPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
-        width, height, x, y, imagePath) {
+horizontalPlatform::horizontalPlatform(double width, double height, double x, double y)
+        : Platform(width, height, x, y) {
     speed = Utils::platformSpeed;
 }
 
-verticalPlatform::verticalPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
-        width, height, x, y, imagePath) {
+verticalPlatform::verticalPlatform(double width, double height, double x, double y)
+        : Platform(width, height, x, y) {
     speed = Utils::platformSpeed;
 }
 
-temporaryPlatform::temporaryPlatform(double width, double height, double x, double y, const std::string& imagePath) : Platform(
-        width, height, x, y, imagePath) {
+temporaryPlatform::temporaryPlatform(double width, double height, double x, double y)
+        : Platform(width, height, x, y) {
 
 }

@@ -5,8 +5,8 @@
 #include "BGTile.h"
 
 
-BGTile::BGTile(double width, double height, double x, double y, std::string imagePath) : EntityModel(width, height, x,
-                                                                                                     y, std::move(imagePath)) {
+BGTile::BGTile(double width, double height, double x, double y) : EntityModel(width, height, x,
+                                                                                                     y) {
 
 }
 

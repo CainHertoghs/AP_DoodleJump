@@ -26,10 +26,9 @@ double EntityModel::getY() const {
     return y;
 }
 
-EntityModel::EntityModel(double width, double height, double x, double y, std::string imagePath) : width(width),
+EntityModel::EntityModel(double width, double height, double x, double y) : width(width),
                                                                                                    height(height), x(x),
-                                                                                                   y(y), imagePath(
-                std::move(imagePath)) {}
+                                                                                                   y(y) {}
 
 double EntityModel::getWidth() const {
     return width;

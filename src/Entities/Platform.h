@@ -19,7 +19,7 @@ private:
     bool hasBonus = false;
 
 public:
-    Platform(double width, double height, double x, double y, std::string imagePath);
+    Platform(double width, double height, double x, double y);
 
     [[nodiscard]] bool hasBonusOnPlatform() const;
 
@@ -32,7 +32,7 @@ public:
 
 class staticPlatform : public Platform {
 public:
-    staticPlatform(double width, double height, double x, double y, const std::string& imagePath);
+    staticPlatform(double width, double height, double x, double y);
 
     ~staticPlatform() override = default;
 };
@@ -41,7 +41,7 @@ class horizontalPlatform : public Platform {
 private:
     double speed = 0;
 public:
-    horizontalPlatform(double width, double height, double x, double y, const std::string& imagePath);
+    horizontalPlatform(double width, double height, double x, double y);
 
     ~horizontalPlatform() override = default;
 };
@@ -50,14 +50,14 @@ class verticalPlatform : public Platform {
 private:
     double speed = 0;
 public:
-    verticalPlatform(double width, double height, double x, double y, const std::string& imagePath);
+    verticalPlatform(double width, double height, double x, double y);
 
     ~verticalPlatform() override = default;
 };
 
 class temporaryPlatform : public Platform {
 public:
-    temporaryPlatform(double width, double height, double x, double y, const std::string& imagePath);
+    temporaryPlatform(double width, double height, double x, double y);
 
     ~temporaryPlatform() override = default;
 };

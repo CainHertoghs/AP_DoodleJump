@@ -9,7 +9,7 @@
 
 class Bonus : public EntityModel {
 public:
-    Bonus(double width, double height, double x, double y, std::string imagePath);
+    Bonus(double width, double height, double x, double y);
 
     void update(double elapsedTime) override;
 
@@ -18,7 +18,7 @@ public:
 
 class Spring : public Bonus {
 public:
-    Spring(double width, double height, double x, double y, std::string imagePath);
+    Spring(double width, double height, double x, double y);
 
     ~Spring() override = default;
 
@@ -26,7 +26,7 @@ public:
 
 class Jetpack : public Bonus {
 public:
-    Jetpack(double width, double height, double x, double y, std::string imagePath);
+    Jetpack(double width, double height, double x, double y);
 
     ~Jetpack() override = default;
 

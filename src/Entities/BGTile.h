@@ -9,7 +9,7 @@
 
 class BGTile : public EntityModel {
 public:
-    BGTile(double width, double height, double x, double y, std::string imagePath);
+    BGTile(double width, double height, double x, double y);
 
     void update(double elapsedTime) override;
 

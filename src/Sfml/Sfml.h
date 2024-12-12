@@ -11,6 +11,7 @@
  */
 
 #include <SFML/Graphics.hpp>
+#include "../Enums/Enums.h"
 
 /**
  * @class Sfml
@@ -46,6 +47,8 @@ public:
     sf::RenderWindow window;
 
     void renderPlayer(float x, float y);
+
+    void renderPlatform(float x, float y, PlatformType type);
 
 private:
     Sfml() = default;

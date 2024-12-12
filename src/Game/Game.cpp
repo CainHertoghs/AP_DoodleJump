@@ -10,6 +10,9 @@
 #include "../World/World.h"
 #include "../Toolbox/Stopwatch.h"
 #include "../Views/PlayerView.h"
+#include "../Views/PlatformView.h"
+#include "../Views/BonusView.h"
+#include "../Views/BGTileView.h"
 
 Game &Game::getInstance() {
     static Game instance;
@@ -70,10 +73,38 @@ void Game::run() {
             std::cout << "Player is not set" << std::endl;
         }
 
+        for (const auto& platform : platforms) {
+            sfml.renderPlatform(platform->getX(), platform->getY(), platform->getType());
+        }
+
         sfml.window.display();
     }
 }
 
 void Game::setPlayerView(const std::shared_ptr<PlayerView> &playerView) {
     player = playerView;
+}
+
+void Game::addPlatformView(const std::shared_ptr<PlatformView> &platformView) {
+    platforms.push_back(platformView);
+}
+
+void Game::removePlatformView(const std::shared_ptr<PlatformView> &platformView) {
+    platforms.erase(std::remove(platforms.begin(), platforms.end(), platformView), platforms.end());
+}
+
+void Game::addBonusView(const std::shared_ptr<BonusView> &bonusView) {
+    bonuses.push_back(bonusView);
+}
+
+void Game::removeBonusView(const std::shared_ptr<BonusView> &bonusView) {
+    bonuses.erase(std::remove(bonuses.begin(), bonuses.end(), bonusView), bonuses.end());
+}
+
+void Game::addBGTileView(const std::shared_ptr<BGTileView> &bgTileView) {
+    bgTiles.push_back(bgTileView);
+}
+
+void Game::removeBGTileView(const std::shared_ptr<BGTileView> &bgTileView) {
+    bgTiles.erase(std::remove(bgTiles.begin(), bgTiles.end(), bgTileView), bgTiles.end());
 }

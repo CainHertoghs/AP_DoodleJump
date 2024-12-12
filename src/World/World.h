@@ -12,8 +12,12 @@
 
 #include <memory>
 #include <chrono>
+#include <vector>
 
 class Player;
+class Platform;
+class Bonus;
+class BGTile;
 
 /**
  * @class World
@@ -24,6 +28,9 @@ private:
     World();
     ~World() = default;
     std::shared_ptr<Player> player;
+    std::vector<std::shared_ptr<Platform>> platforms;
+    std::vector<std::shared_ptr<Bonus>> bonuses;
+    std::vector<std::shared_ptr<BGTile>> bgTiles;
 public:
     /**
      * @brief Get the instance of the World class

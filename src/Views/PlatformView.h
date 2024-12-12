@@ -6,9 +6,16 @@
 #define DOODLEJUMP_PLATFORMVIEW_H
 
 #include "EntityView.h"
+#include "../Enums/Enums.h"
 
 class PlatformView : public EntityView {
-
+private:
+    PlatformType type;
+public:
+    explicit PlatformView(PlatformType type);
+    void update(std::pair<float, float> position) override;
+    virtual ~PlatformView() = default;
+    [[nodiscard]] PlatformType getType() const;
 };
 
 

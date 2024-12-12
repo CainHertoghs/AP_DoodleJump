@@ -16,7 +16,7 @@ private:
     float velocityY = 0;
     float velocityX = 0;
 public:
-    Player(double width, double height, double x, double y, std::string imagePath);
+    Player(double width, double height, double x, double y);
 
     virtual ~Player() = default;
 

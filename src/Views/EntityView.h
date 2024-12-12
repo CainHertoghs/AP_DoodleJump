@@ -11,13 +11,21 @@
 
 
 class EntityView{
+protected:
+    float x;
+
+    float y;
 public:
     /**
      * @brief Update the entity view
      * @param Elapsed time since last update
      */
-    virtual void update(std::pair<double, double> position) = 0;
+    virtual void update(std::pair<float, float> position) = 0;
     virtual ~EntityView() = default;
+
+    float getX() const;
+
+    float getY() const;
 
 };
 

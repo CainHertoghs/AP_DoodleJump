@@ -18,8 +18,10 @@ namespace Utils {
     const int fps = 60;
 
     const float platformSpeed = 0.5;
-    const float platformwidth = 100;
-    const float platformheight = 20;
+    const float platformwidth = 50;
+    const float platformheight = 17;
+    const float platformStartY = windowHeight - platformheight;
+    const float platformStartX = windowWidth/2.0 - platformwidth/2.0;
     const std::string greenPlatformImage = "green-tile.png";
     const std::string bluePlatformImage = "blue-tile.png";
     const std::string yellowPlatformImage = "yellow-tile.png";
@@ -27,10 +29,10 @@ namespace Utils {
 
     const float playerAcceleration = 200;
     const float playerJumpSpeed = 350;
-    const float playerWidth = 50;
-    const float playerHeight = 50;
+    const float playerWidth = 60;
+    const float playerHeight = 60;
     const float playerStartX = windowWidth/2.0 - playerWidth/2.0;
-    const float playerStartY = 100;
+    const float playerStartY = 500;
     const std::string playerImageLeft = "blue-lik-left.png";
     const std::string playerImageRight = "blue-lik-right.png";
     const std::string playerJumpLeft = "blue-lik-left-odskok.png";
