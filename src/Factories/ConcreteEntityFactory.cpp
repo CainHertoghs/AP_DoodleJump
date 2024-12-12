@@ -3,60 +3,71 @@
 //
 
 #include "ConcreteEntityFactory.h"
-#include "../Entities/Player.h"
-#include "../Entities/Platform.h"
 #include "../Entities/BGTile.h"
 #include "../Entities/Bonus.h"
-#include "../Views/PlayerView.h"
-#include "../Views/PlatformView.h"
+#include "../Entities/Platform.h"
+#include "../Entities/Player.h"
 #include "../Game/Game.h"
+#include "../Views/PlatformView.h"
+#include "../Views/PlayerView.h"
 #include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
-    std::shared_ptr<Player> player = std::make_shared<Player>(Utils::playerWidth, Utils::platformheight, Utils::playerStartX, Utils::playerStartY);
-    std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
-    Game::getInstance().setPlayerView(playerView);
-    player->addView(playerView);
-    return player;
+  std::shared_ptr<Player> player =
+      std::make_shared<Player>(Utils::playerWidth, Utils::platformheight,
+                               Utils::playerStartX, Utils::playerStartY);
+  std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
+  Game::getInstance().setPlayerView(playerView);
+  player->addView(playerView);
+  return player;
 }
 
-std::shared_ptr<Platform> ConcreteEntityFactory::createPlatform(PlatformType platformType) {
-    std::shared_ptr<Platform> platform;
-    std::shared_ptr<PlatformView> platformView = std::make_shared<PlatformView>(platformType);
-    Game::getInstance().addPlatformView(platformView);
-    switch (platformType) {
-        case STATIC:
-            platform = std::make_shared<staticPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0);
-            platform->addView(platformView);
-            return platform;
-        case HORIZONTAL:
-            platform =  std::make_shared<horizontalPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0);
-            platform->addView(platformView);
-            return platform;
-        case VERTICAL:
-            platform = std::make_shared<verticalPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0);
-            platform->addView(platformView);
-            return platform;
-        case TEMPORARY:
-            platform = std::make_shared<temporaryPlatform>(Utils::platformwidth, Utils::platformheight, 0, 0);
-            platform->addView(platformView);
-            return platform;
-        default:
-            return nullptr;
-    }
+std::shared_ptr<Platform>
+ConcreteEntityFactory::createPlatform(PlatformType platformType) {
+  std::shared_ptr<Platform> platform;
+  std::shared_ptr<PlatformView> platformView =
+      std::make_shared<PlatformView>(platformType);
+  Game::getInstance().addPlatformView(platformView);
+  switch (platformType) {
+  case STATIC:
+    platform = std::make_shared<staticPlatform>(Utils::platformwidth,
+                                                Utils::platformheight, 0, 0);
+    platform->addView(platformView);
+    return platform;
+  case HORIZONTAL:
+    platform = std::make_shared<horizontalPlatform>(
+        Utils::platformwidth, Utils::platformheight, 0, 0);
+    platform->addView(platformView);
+    return platform;
+  case VERTICAL:
+    platform = std::make_shared<verticalPlatform>(Utils::platformwidth,
+                                                  Utils::platformheight, 0, 0);
+    platform->addView(platformView);
+    return platform;
+  case TEMPORARY:
+    platform = std::make_shared<temporaryPlatform>(Utils::platformwidth,
+                                                   Utils::platformheight, 0, 0);
+    platform->addView(platformView);
+    return platform;
+  default:
+    return nullptr;
+  }
 }
 
 std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile() {
-    return std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, 0, 0);
+  return std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, 0,
+                                  0);
 }
 
 std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(BonusType bonusType) {
-    switch (bonusType) {
-        case SPRING:
-            return std::make_shared<Spring>(Utils::platformwidth, Utils::platformheight, 0, 0);
-        case JETPACK:
-            return std::make_shared<Jetpack>(Utils::platformwidth, Utils::platformheight, 0, 0);
-        default:
-            return nullptr;
-    }
+  switch (bonusType) {
+  case SPRING:
+    return std::make_shared<Spring>(Utils::platformwidth, Utils::platformheight,
+                                    0, 0);
+  case JETPACK:
+    return std::make_shared<Jetpack>(Utils::platformwidth,
+                                     Utils::platformheight, 0, 0);
+  default:
+    return nullptr;
+  }
 }

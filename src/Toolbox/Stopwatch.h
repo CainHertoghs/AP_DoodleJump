@@ -20,39 +20,36 @@ using TimePoint = std::chrono::time_point<std::chrono::high_resolution_clock>;
  */
 class Stopwatch {
 private:
-    TimePoint start;
+  TimePoint start;
 
-    static TimePoint getCurrentTime();
+  static TimePoint getCurrentTime();
 
-    Stopwatch();
+  Stopwatch();
+
 public:
-    /**
-     * @brief Get the instance of the Stopwatch
-     * @return The instance of the Stopwatch
-     */
-    static Stopwatch &getInstance();
+  /**
+   * @brief Get the instance of the Stopwatch
+   * @return The instance of the Stopwatch
+   */
+  static Stopwatch &getInstance();
 
-    Stopwatch(Stopwatch const &) = delete;
+  Stopwatch(Stopwatch const &) = delete;
 
-    Stopwatch &operator=(Stopwatch const &) = delete;
+  Stopwatch &operator=(Stopwatch const &) = delete;
 
-    /**
-     * @brief Get the duration of the stopwatch
-     * @tparam Time The type of the duration
-     * @return The duration of the stopwatch
-     */
-    template<class Time>
-    Time getDuration() {
-        return std::chrono::duration_cast<Time>(getCurrentTime() - start);
-    }
+  /**
+   * @brief Get the duration of the stopwatch
+   * @tparam Time The type of the duration
+   * @return The duration of the stopwatch
+   */
+  template <class Time> Time getDuration() {
+    return std::chrono::duration_cast<Time>(getCurrentTime() - start);
+  }
 
-    /**
-     * @brief Reset the stopwatch
-     */
-    void reset();
-
-
+  /**
+   * @brief Reset the stopwatch
+   */
+  void reset();
 };
 
-
-#endif //DOODLEJUMP_STOPWATCH_H
+#endif // DOODLEJUMP_STOPWATCH_H

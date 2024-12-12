@@ -3,48 +3,41 @@
 //
 
 #include "Platform.h"
-#include "Bonus.h"
 #include "../utils.h"
+#include "Bonus.h"
 
+Platform::Platform(double width, double height, double x, double y)
+    : EntityModel(width, height, x, y) {}
 
-Platform::Platform(double width, double height, double x, double y) : EntityModel(width, height, x, y) {
-
-}
-
-bool Platform::hasBonusOnPlatform() const {
-    return hasBonus;
-}
+bool Platform::hasBonusOnPlatform() const { return hasBonus; }
 
 void Platform::setBonus(std::shared_ptr<Bonus> bonus) {
-    this->bonus = bonus;
-    hasBonus = true;
+  this->bonus = bonus;
+  hasBonus = true;
 }
 
-std::shared_ptr<Bonus> Platform::getBonus() const {
-    return bonus;
-}
+std::shared_ptr<Bonus> Platform::getBonus() const { return bonus; }
 
 void Platform::update(double elapsedTime) {
-    setCoordinates(getX(), getY());
-    updateViews();
+  setCoordinates(getX(), getY());
+  updateViews();
 }
 
 staticPlatform::staticPlatform(double width, double height, double x, double y)
-        : Platform(width, height, x, y) {
+    : Platform(width, height, x, y) {}
 
+horizontalPlatform::horizontalPlatform(double width, double height, double x,
+                                       double y)
+    : Platform(width, height, x, y) {
+  speed = Utils::platformSpeed;
 }
 
-horizontalPlatform::horizontalPlatform(double width, double height, double x, double y)
-        : Platform(width, height, x, y) {
-    speed = Utils::platformSpeed;
+verticalPlatform::verticalPlatform(double width, double height, double x,
+                                   double y)
+    : Platform(width, height, x, y) {
+  speed = Utils::platformSpeed;
 }
 
-verticalPlatform::verticalPlatform(double width, double height, double x, double y)
-        : Platform(width, height, x, y) {
-    speed = Utils::platformSpeed;
-}
-
-temporaryPlatform::temporaryPlatform(double width, double height, double x, double y)
-        : Platform(width, height, x, y) {
-
-}
+temporaryPlatform::temporaryPlatform(double width, double height, double x,
+                                     double y)
+    : Platform(width, height, x, y) {}

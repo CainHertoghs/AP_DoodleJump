@@ -9,25 +9,23 @@
 #include <chrono>
 #include <utility>
 
-
-class EntityView{
+class EntityView {
 protected:
-    float x;
+  float x;
 
-    float y;
+  float y;
+
 public:
-    /**
-     * @brief Update the entity view
-     * @param Elapsed time since last update
-     */
-    virtual void update(std::pair<float, float> position) = 0;
-    virtual ~EntityView() = default;
+  /**
+   * @brief Update the entity view
+   * @param Elapsed time since last update
+   */
+  virtual void update(std::pair<float, float> position) = 0;
+  virtual ~EntityView() = default;
 
-    float getX() const;
+  float getX() const;
 
-    float getY() const;
-
+  float getY() const;
 };
 
-
-#endif //DOODLEJUMP_ENTITYVIEW_H
+#endif // DOODLEJUMP_ENTITYVIEW_H

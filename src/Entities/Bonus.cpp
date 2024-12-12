@@ -4,13 +4,13 @@
 
 #include "Bonus.h"
 
+Bonus::Bonus(double width, double height, double x, double y)
+    : EntityModel(width, height, x, y) {}
 
-Bonus::Bonus(double width, double height, double x, double y) : EntityModel(width, height, x, y) {}
+void Bonus::update(double elapsedTime) { setCoordinates(getX(), getY() + 1); }
 
-void Bonus::update(double elapsedTime) {
-    setCoordinates(getX(), getY() + 1);
-}
+Spring::Spring(double width, double height, double x, double y)
+    : Bonus(width, height, x, y) {}
 
-Spring::Spring(double width, double height, double x, double y) : Bonus(width, height, x, y) {}
-
-Jetpack::Jetpack(double width, double height, double x, double y) : Bonus(width, height, x, y) {}
+Jetpack::Jetpack(double width, double height, double x, double y)
+    : Bonus(width, height, x, y) {}

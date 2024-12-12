@@ -9,14 +9,13 @@
 
 class ConcreteEntityFactory : public EntityFactory {
 public:
-    std::shared_ptr<Player> createPlayer() override;
+  std::shared_ptr<Player> createPlayer() override;
 
-    std::shared_ptr<Platform> createPlatform(PlatformType platformType) override;
+  std::shared_ptr<Platform> createPlatform(PlatformType platformType) override;
 
-    std::shared_ptr<BGTile> createBGTile() override;
+  std::shared_ptr<BGTile> createBGTile() override;
 
-    std::shared_ptr<Bonus> createBonus(BonusType bonusType) override;
+  std::shared_ptr<Bonus> createBonus(BonusType bonusType) override;
 };
 
-
-#endif //DOODLEJUMP_CONCRETEENTITYFACTORY_H
+#endif // DOODLEJUMP_CONCRETEENTITYFACTORY_H

@@ -9,27 +9,25 @@
 
 class Bonus : public EntityModel {
 public:
-    Bonus(double width, double height, double x, double y);
+  Bonus(double width, double height, double x, double y);
 
-    void update(double elapsedTime) override;
+  void update(double elapsedTime) override;
 
-    virtual ~Bonus() = default;
+  virtual ~Bonus() = default;
 };
 
 class Spring : public Bonus {
 public:
-    Spring(double width, double height, double x, double y);
+  Spring(double width, double height, double x, double y);
 
-    ~Spring() override = default;
-
+  ~Spring() override = default;
 };
 
 class Jetpack : public Bonus {
 public:
-    Jetpack(double width, double height, double x, double y);
+  Jetpack(double width, double height, double x, double y);
 
-    ~Jetpack() override = default;
-
+  ~Jetpack() override = default;
 };
 
-#endif //DOODLEJUMP_BONUS_H
+#endif // DOODLEJUMP_BONUS_H

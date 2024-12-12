@@ -9,12 +9,11 @@
 
 class BGTile : public EntityModel {
 public:
-    BGTile(double width, double height, double x, double y);
+  BGTile(double width, double height, double x, double y);
 
-    void update(double elapsedTime) override;
+  void update(double elapsedTime) override;
 
-    virtual ~BGTile() = default;
+  virtual ~BGTile() = default;
 };
 
-
-#endif //DOODLEJUMP_BGTILE_H
+#endif // DOODLEJUMP_BGTILE_H

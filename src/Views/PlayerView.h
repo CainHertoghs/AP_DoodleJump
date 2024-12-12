@@ -9,10 +9,9 @@
 
 class PlayerView : public EntityView {
 public:
-    void update(std::pair<float, float> position) override;
+  void update(std::pair<float, float> position) override;
 
-    virtual ~PlayerView() = default;
+  virtual ~PlayerView() = default;
 };
 
-
-#endif //DOODLEJUMP_PLAYERVIEW_H
+#endif // DOODLEJUMP_PLAYERVIEW_H

@@ -4,10 +4,6 @@
 
 #include "EntityView.h"
 
-float EntityView::getX() const {
-    return x;
-}
+float EntityView::getX() const { return x; }
 
-float EntityView::getY() const {
-    return y;
-}
+float EntityView::getY() const { return y; }

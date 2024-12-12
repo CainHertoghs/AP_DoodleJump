@@ -5,16 +5,8 @@
 #ifndef DOODLEJUMP_ENUMS_H
 #define DOODLEJUMP_ENUMS_H
 
-enum PlatformType {
-    STATIC,
-    HORIZONTAL,
-    VERTICAL,
-    TEMPORARY
-};
+enum PlatformType { STATIC, HORIZONTAL, VERTICAL, TEMPORARY };
 
-enum BonusType {
-    SPRING,
-    JETPACK
-};
+enum BonusType { SPRING, JETPACK };
 
-#endif //DOODLEJUMP_ENUMS_H
+#endif // DOODLEJUMP_ENUMS_H

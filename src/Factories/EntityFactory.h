@@ -5,8 +5,8 @@
 #ifndef DOODLEJUMP_ENTITYFACTORY_H
 #define DOODLEJUMP_ENTITYFACTORY_H
 
-#include <memory>
 #include "../Enums/Enums.h"
+#include <memory>
 
 class Player;
 class Platform;
@@ -15,14 +15,14 @@ class Bonus;
 
 class EntityFactory {
 public:
-    virtual std::shared_ptr<Player> createPlayer() = 0;
+  virtual std::shared_ptr<Player> createPlayer() = 0;
 
-    virtual std::shared_ptr<Platform> createPlatform(PlatformType platformType) = 0;
+  virtual std::shared_ptr<Platform>
+  createPlatform(PlatformType platformType) = 0;
 
-    virtual std::shared_ptr<BGTile> createBGTile() = 0;
+  virtual std::shared_ptr<BGTile> createBGTile() = 0;
 
-    virtual std::shared_ptr<Bonus> createBonus(BonusType bonusType) = 0;
+  virtual std::shared_ptr<Bonus> createBonus(BonusType bonusType) = 0;
 };
 
-
-#endif //DOODLEJUMP_ENTITYFACTORY_H
+#endif // DOODLEJUMP_ENTITYFACTORY_H

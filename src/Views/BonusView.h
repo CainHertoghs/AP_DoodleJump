@@ -7,9 +7,6 @@
 
 #include "EntityView.h"
 
-class BonusView : public EntityView {
+class BonusView : public EntityView {};
 
-};
-
-
-#endif //DOODLEJUMP_BONUSVIEW_H
+#endif // DOODLEJUMP_BONUSVIEW_H

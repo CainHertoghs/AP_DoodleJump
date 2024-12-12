@@ -5,8 +5,7 @@
 #include "PlayerView.h"
 #include <iostream>
 
-void PlayerView::update(std::pair<float,float > position) {
-    x = position.first;
-    y = position.second;
+void PlayerView::update(std::pair<float, float> position) {
+  x = position.first;
+  y = position.second;
 }
-

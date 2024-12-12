@@ -5,23 +5,22 @@
 #ifndef DOODLEJUMP_PLAYER_H
 #define DOODLEJUMP_PLAYER_H
 
-
 #include "EntityModel.h"
 
 class Player : public EntityModel {
 private:
-    float jumpSpeed = 0;
-    float accelerationY = 0;
-    float accelerationX = 0;
-    float velocityY = 0;
-    float velocityX = 0;
+  float jumpSpeed = 0;
+  float accelerationY = 0;
+  float accelerationX = 0;
+  float velocityY = 0;
+  float velocityX = 0;
+
 public:
-    Player(double width, double height, double x, double y);
+  Player(double width, double height, double x, double y);
 
-    virtual ~Player() = default;
+  virtual ~Player() = default;
 
-    void update(double elapsedTime) override;
+  void update(double elapsedTime) override;
 };
 
-
-#endif //DOODLEJUMP_PLAYER_H
+#endif // DOODLEJUMP_PLAYER_H

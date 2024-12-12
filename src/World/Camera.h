@@ -5,10 +5,6 @@
 #ifndef DOODLEJUMP_CAMERA_H
 #define DOODLEJUMP_CAMERA_H
 
+class Camera {};
 
-class Camera {
-
-};
-
-
-#endif //DOODLEJUMP_CAMERA_H
+#endif // DOODLEJUMP_CAMERA_H

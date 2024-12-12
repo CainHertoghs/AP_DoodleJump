@@ -10,8 +10,8 @@
  * @brief The Sfml class
  */
 
-#include <SFML/Graphics.hpp>
 #include "../Enums/Enums.h"
+#include <SFML/Graphics.hpp>
 
 /**
  * @class Sfml
@@ -19,46 +19,45 @@
  */
 class Sfml {
 public:
-    /**
-     * @brief Get the instance of the Sfml class
-     * @return The instance of the Sfml class
-     */
-    static Sfml &getInstance();
+  /**
+   * @brief Get the instance of the Sfml class
+   * @return The instance of the Sfml class
+   */
+  static Sfml &getInstance();
 
-    Sfml(const Sfml &) = delete;
+  Sfml(const Sfml &) = delete;
 
-    Sfml &operator=(const Sfml &) = delete;
+  Sfml &operator=(const Sfml &) = delete;
 
-    /**
-     * @brief Create a window
-     * @param width The width of the window
-     * @param height The height of the window
-     */
-    void createWindow(int width, int height);
+  /**
+   * @brief Create a window
+   * @param width The width of the window
+   * @param height The height of the window
+   */
+  void createWindow(int width, int height);
 
-    /**
-     * @brief Render the score
-     * @param score The score as text to render
-     * @param score_x The x position of the score
-     * @param score_y The y position of the score
-     */
-    void renderScore(const std::string& score, float score_x, float score_y);
+  /**
+   * @brief Render the score
+   * @param score The score as text to render
+   * @param score_x The x position of the score
+   * @param score_y The y position of the score
+   */
+  void renderScore(const std::string &score, float score_x, float score_y);
 
-    sf::RenderWindow window;
+  sf::RenderWindow window;
 
-    void renderPlayer(float x, float y);
+  void renderPlayer(float x, float y);
 
-    void renderPlatform(float x, float y, PlatformType type);
+  void renderPlatform(float x, float y, PlatformType type);
 
 private:
-    Sfml() = default;
+  Sfml() = default;
 
-    ~Sfml() = default;
+  ~Sfml() = default;
 
-    sf::Font font;
+  sf::Font font;
 
-    bool fontLoaded = false;
+  bool fontLoaded = false;
 };
 
-
-#endif //DOODLEJUMP_SFML_H
+#endif // DOODLEJUMP_SFML_H

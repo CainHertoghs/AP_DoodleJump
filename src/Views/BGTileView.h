@@ -7,9 +7,6 @@
 
 #include "EntityView.h"
 
-class BGTileView : public EntityView {
+class BGTileView : public EntityView {};
 
-};
-
-
-#endif //DOODLEJUMP_BGTILEVIEW_H
+#endif // DOODLEJUMP_BGTILEVIEW_H

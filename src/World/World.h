@@ -10,8 +10,8 @@
  * @brief World class
  */
 
-#include <memory>
 #include <chrono>
+#include <memory>
 #include <vector>
 
 class Player;
@@ -25,26 +25,26 @@ class BGTile;
  */
 class World {
 private:
-    World();
-    ~World() = default;
-    std::shared_ptr<Player> player;
-    std::vector<std::shared_ptr<Platform>> platforms;
-    std::vector<std::shared_ptr<Bonus>> bonuses;
-    std::vector<std::shared_ptr<BGTile>> bgTiles;
+  World();
+  ~World() = default;
+  std::shared_ptr<Player> player;
+  std::vector<std::shared_ptr<Platform>> platforms;
+  std::vector<std::shared_ptr<Bonus>> bonuses;
+  std::vector<std::shared_ptr<BGTile>> bgTiles;
+
 public:
-    /**
-     * @brief Get the instance of the World class
-     * @return The instance of the World class
-     */
-    static World& getInstance();
+  /**
+   * @brief Get the instance of the World class
+   * @return The instance of the World class
+   */
+  static World &getInstance();
 
-    World(const World&) = delete;
-    World& operator=(const World&) = delete;
+  World(const World &) = delete;
+  World &operator=(const World &) = delete;
 
-    void createWorld();
+  void createWorld();
 
-    void update(double elapsedTime);
+  void update(double elapsedTime);
 };
 
-
-#endif //DOODLEJUMP_WORLD_H
+#endif // DOODLEJUMP_WORLD_H
