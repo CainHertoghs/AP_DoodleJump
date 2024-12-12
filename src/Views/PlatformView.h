@@ -10,16 +10,16 @@
 
 class PlatformView : public EntityView {
 private:
-    PlatformType type;
+  PlatformType type;
 
 public:
-    explicit PlatformView(PlatformType type);
+  explicit PlatformView(PlatformType type);
 
-    void update(std::pair<float, float> position) override;
+  void update(std::pair<float, float> position) override;
 
-    virtual ~PlatformView() = default;
+  virtual ~PlatformView() = default;
 
-    [[nodiscard]] PlatformType getType() const;
+  [[nodiscard]] PlatformType getType() const;
 };
 
 #endif // DOODLEJUMP_PLATFORMVIEW_H
