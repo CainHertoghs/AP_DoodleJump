@@ -8,8 +8,9 @@
 Player::Player(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {
   jumpSpeed = -Utils::playerJumpSpeed;
+    horizontalSpeed = Utils::playerHorizontalSpeed;
   accelerationY = Utils::playerAcceleration;
-  accelerationX = Utils::playerAcceleration;
+  accelerationX = Utils::playerAcceleration * 2;
 }
 
 void Player::update(double elapsedTime) {
@@ -20,6 +21,29 @@ void Player::update(double elapsedTime) {
     isJumping = false;
   } else
     velocityY += accelerationY * static_cast<float>(elapsedTime);
+
+  if (!horizontalMovement) {
+      if (velocityX > 0) {
+          velocityX -= accelerationX * static_cast<float>(elapsedTime);
+          if (velocityX < 0) {
+              velocityX = 0;
+          }
+      }else if (velocityX < 0) {
+          velocityX += accelerationX * static_cast<float>(elapsedTime);
+          if (velocityX > 0) {
+              velocityX = 0;
+          }
+      }
+  }
+  if (getHitBox().right < 0) {
+      setCoordinates(Utils::windowWidth, getY());
+  }
+    if (getHitBox().left > Utils::windowWidth) {
+        setCoordinates(0, getY());
+    }
+    if (getHitBox().top > Utils::windowHeight) {
+        setCoordinates(getX(), 0);
+    }
   updateViews();
   updateHitBox();
 }
@@ -30,4 +54,18 @@ void Player::jump() {
 
 bool Player::isFalling() const {
     return velocityY >= 0;
+}
+
+void Player::moveLeft() {
+    horizontalMovement = true;
+    velocityX = -horizontalSpeed;
+}
+
+void Player::moveRight() {
+    horizontalMovement = true;
+    velocityX = horizontalSpeed;
+}
+
+void Player::stopHorizontalMovement() {
+    horizontalMovement = false;
 }

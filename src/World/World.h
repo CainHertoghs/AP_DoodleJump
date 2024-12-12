@@ -45,6 +45,12 @@ public:
   void createWorld();
 
   void update(double elapsedTime);
+
+    void movePlayerLeft();
+
+    void movePlayerRight();
+
+    void stopHorizontalMovement();
 };
 
 #endif // DOODLEJUMP_WORLD_H

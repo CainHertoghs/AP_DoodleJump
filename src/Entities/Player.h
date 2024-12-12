@@ -10,11 +10,13 @@
 class Player : public EntityModel {
 private:
   float jumpSpeed = 0;
+  float horizontalSpeed = 0;
   float accelerationY = 0;
   float accelerationX = 0;
   float velocityY = 0;
   float velocityX = 0;
   bool isJumping = false;
+  bool horizontalMovement = false;
 
 public:
   Player(double width, double height, double x, double y);
@@ -26,6 +28,12 @@ public:
   void jump();
 
   bool isFalling() const;
+
+    void moveLeft();
+
+    void moveRight();
+
+    void stopHorizontalMovement();
 };
 
 #endif // DOODLEJUMP_PLAYER_H

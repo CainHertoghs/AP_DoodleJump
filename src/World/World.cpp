@@ -30,16 +30,24 @@ World::World() {
 
 void World::update(double elapsedTime) {
     for (const auto &platform : platforms) {
-        if (player->getHitBox().isColliding(platform->getHitBox()) && player->isFalling()) {
+        if (player->getHitBox().isColliding(platform->getHitBox()) && player->isFalling() && player->getHitBox().bottom < platform->getHitBox().bottom) {
             player->jump();
-            // cout position of both items
-            std::cout << "Player: " << player->getX() << " " << player->getY() << std::endl;
-            std::cout << "Platform: " << platform->getX() << " " << platform->getY() << std::endl;
-
         }
         platform->update(elapsedTime);
     }
     player->update(elapsedTime);
 
 
+}
+
+void World::movePlayerLeft() {
+    player->moveLeft();
+}
+
+void World::movePlayerRight() {
+    player->moveRight();
+}
+
+void World::stopHorizontalMovement() {
+    player->stopHorizontalMovement();
 }

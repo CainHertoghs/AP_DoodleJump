@@ -29,7 +29,8 @@ const std::string redPlatformImage = "red-tile.png";
 
 const float playerAcceleration = 250;
 const float playerJumpSpeed = 400;
-const float playerWidth = 60;
+const float playerHorizontalSpeed = 150;
+const float playerWidth = 56;
 const float playerHeight = 60;
 const float playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
 const float playerStartY = 500;

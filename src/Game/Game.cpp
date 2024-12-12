@@ -36,8 +36,6 @@ void Game::run() {
   World &world = World::getInstance();
   world.createWorld();
 
-  // TODO: Implement the game loop
-  // TODO: Make a gameController class to handle events
   while (sfml.window.isOpen()) {
     if (static_cast<double>(Stopwatch::getInstance()
                                 .getDuration<std::chrono::nanoseconds>()
@@ -53,8 +51,15 @@ void Game::run() {
         sfml.window.close();
       }
       if (event.type == sf::Event::KeyPressed) {
-        if (event.key.code == sf::Keyboard::Space) {
-          score.increaseScore(1);
+        if (event.key.code == sf::Keyboard::Left) {
+          world.movePlayerLeft();
+        } else if (event.key.code == sf::Keyboard::Right) {
+            world.movePlayerRight();
+        }
+      }
+      if (event.type == sf::Event::KeyReleased) {
+        if (event.key.code == sf::Keyboard::Left || event.key.code == sf::Keyboard::Right) {
+          world.stopHorizontalMovement();
         }
       }
     }
