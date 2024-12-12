@@ -36,6 +36,10 @@ void Game::run() {
   World &world = World::getInstance();
   world.createWorld();
 
+    bool right = false;
+    bool left = false;
+    bool rightReleased = true;
+    bool leftReleased = true;
   while (sfml.window.isOpen()) {
     if (static_cast<double>(Stopwatch::getInstance()
                                 .getDuration<std::chrono::nanoseconds>()
@@ -52,16 +56,41 @@ void Game::run() {
       }
       if (event.type == sf::Event::KeyPressed) {
         if (event.key.code == sf::Keyboard::Left) {
-          world.movePlayerLeft();
+            leftReleased = false;
+          left = true;
+          right = false;
         } else if (event.key.code == sf::Keyboard::Right) {
+            rightReleased = false;
+          right = true;
+          left = false;
+        }
+      }
+
+      if (event.type == sf::Event::KeyReleased) {
+        if (event.key.code == sf::Keyboard::Left) {
+            leftReleased = true;
+            left = false;
+            if (rightReleased) {
+                world.stopHorizontalMovement();
+            } else {
+                right = true;
+            }
+        } else if (event.key.code == sf::Keyboard::Right) {
+            rightReleased = true;
+            right = false;
+            if (leftReleased) {
+                world.stopHorizontalMovement();
+            } else {
+                left = true;
+            }
+        }
+      }
+
+        if (left) {
+            world.movePlayerLeft();
+        } else if (right) {
             world.movePlayerRight();
         }
-      }
-      if (event.type == sf::Event::KeyReleased) {
-        if (event.key.code == sf::Keyboard::Left || event.key.code == sf::Keyboard::Right) {
-          world.stopHorizontalMovement();
-        }
-      }
     }
 
     world.update(static_cast<double>(elapsedTime.count()) / 1000000000.0);

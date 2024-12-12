@@ -29,25 +29,19 @@ World::World() {
 }
 
 void World::update(double elapsedTime) {
-    for (const auto &platform : platforms) {
-        if (player->getHitBox().isColliding(platform->getHitBox()) && player->isFalling() && player->getHitBox().bottom < platform->getHitBox().bottom) {
-            player->jump();
-        }
-        platform->update(elapsedTime);
+  for (const auto &platform : platforms) {
+    if (player->getHitBox().isColliding(platform->getHitBox()) &&
+        player->isFalling() &&
+        player->getHitBox().bottom < platform->getHitBox().bottom) {
+      player->jump();
     }
-    player->update(elapsedTime);
-
-
+    platform->update(elapsedTime);
+  }
+  player->update(elapsedTime);
 }
 
-void World::movePlayerLeft() {
-    player->moveLeft();
-}
+void World::movePlayerLeft() { player->moveLeft(); }
 
-void World::movePlayerRight() {
-    player->moveRight();
-}
+void World::movePlayerRight() { player->moveRight(); }
 
-void World::stopHorizontalMovement() {
-    player->stopHorizontalMovement();
-}
+void World::stopHorizontalMovement() { player->stopHorizontalMovement(); }

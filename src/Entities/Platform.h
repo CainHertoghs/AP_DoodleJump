@@ -17,7 +17,7 @@ private:
   bool hasBonus = false;
 
 public:
-    void update(double elapsedTime) override;
+  void update(double elapsedTime) override;
 
   Platform(double width, double height, double x, double y);
 

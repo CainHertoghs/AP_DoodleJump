@@ -29,11 +29,11 @@ public:
 
   bool isFalling() const;
 
-    void moveLeft();
+  void moveLeft();
 
-    void moveRight();
+  void moveRight();
 
-    void stopHorizontalMovement();
+  void stopHorizontalMovement();
 };
 
 #endif // DOODLEJUMP_PLAYER_H

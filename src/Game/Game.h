@@ -27,41 +27,41 @@ class BGTileView;
  */
 class Game {
 private:
-    Game() = default;
+  Game() = default;
 
-    ~Game() = default;
+  ~Game() = default;
 
-    std::shared_ptr<PlayerView> player = nullptr;
-    std::vector<std::shared_ptr<PlatformView>> platforms;
-    std::vector<std::shared_ptr<BonusView>> bonuses;
-    std::vector<std::shared_ptr<BGTileView>> bgTiles;
+  std::shared_ptr<PlayerView> player = nullptr;
+  std::vector<std::shared_ptr<PlatformView>> platforms;
+  std::vector<std::shared_ptr<BonusView>> bonuses;
+  std::vector<std::shared_ptr<BGTileView>> bgTiles;
 
 public:
-    /**
-     * @brief Get the instance of the Game class
-     * @return The instance of the Game class
-     */
-    static Game &getInstance();
+  /**
+   * @brief Get the instance of the Game class
+   * @return The instance of the Game class
+   */
+  static Game &getInstance();
 
-    Game(const Game &) = delete;
+  Game(const Game &) = delete;
 
-    Game &operator=(const Game &) = delete;
+  Game &operator=(const Game &) = delete;
 
-    void run();
+  void run();
 
-    void setPlayerView(const std::shared_ptr<PlayerView> &playerView);
+  void setPlayerView(const std::shared_ptr<PlayerView> &playerView);
 
-    void addPlatformView(const std::shared_ptr<PlatformView> &platformView);
+  void addPlatformView(const std::shared_ptr<PlatformView> &platformView);
 
-    void removePlatformView(const std::shared_ptr<PlatformView> &platformView);
+  void removePlatformView(const std::shared_ptr<PlatformView> &platformView);
 
-    void addBonusView(const std::shared_ptr<BonusView> &bonusView);
+  void addBonusView(const std::shared_ptr<BonusView> &bonusView);
 
-    void removeBonusView(const std::shared_ptr<BonusView> &bonusView);
+  void removeBonusView(const std::shared_ptr<BonusView> &bonusView);
 
-    void addBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
+  void addBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
 
-    void removeBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
+  void removeBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
 };
 
 #endif // DOODLEJUMP_GAME_H

@@ -8,7 +8,7 @@
 Player::Player(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {
   jumpSpeed = -Utils::playerJumpSpeed;
-    horizontalSpeed = Utils::playerHorizontalSpeed;
+  horizontalSpeed = Utils::playerHorizontalSpeed;
   accelerationY = Utils::playerAcceleration;
   accelerationX = Utils::playerAcceleration * 2;
 }
@@ -23,49 +23,44 @@ void Player::update(double elapsedTime) {
     velocityY += accelerationY * static_cast<float>(elapsedTime);
 
   if (!horizontalMovement) {
-      if (velocityX > 0) {
-          velocityX -= accelerationX * static_cast<float>(elapsedTime);
-          if (velocityX < 0) {
-              velocityX = 0;
-          }
-      }else if (velocityX < 0) {
-          velocityX += accelerationX * static_cast<float>(elapsedTime);
-          if (velocityX > 0) {
-              velocityX = 0;
-          }
+    if (velocityX > 0) {
+      velocityX -= accelerationX * static_cast<float>(elapsedTime);
+      if (velocityX < 0) {
+        velocityX = 0;
       }
+    } else if (velocityX < 0) {
+      velocityX += accelerationX * static_cast<float>(elapsedTime);
+      if (velocityX > 0) {
+        velocityX = 0;
+      }
+    }
   }
   if (getHitBox().right < 0) {
-      setCoordinates(Utils::windowWidth, getY());
+    setCoordinates(Utils::windowWidth, getY());
   }
-    if (getHitBox().left > Utils::windowWidth) {
-        setCoordinates(0, getY());
-    }
-    if (getHitBox().top > Utils::windowHeight) {
-        setCoordinates(getX(), 0);
-    }
+  if (getHitBox().left > Utils::windowWidth) {
+    setCoordinates(0, getY());
+  }
+  if (getHitBox().top > Utils::windowHeight) {
+    setCoordinates(getX(), 0);
+    velocityY = 0;
+  }
   updateViews();
   updateHitBox();
 }
 
-void Player::jump() {
-    isJumping = true;
-}
+void Player::jump() { isJumping = true; }
 
-bool Player::isFalling() const {
-    return velocityY >= 0;
-}
+bool Player::isFalling() const { return velocityY >= 0; }
 
 void Player::moveLeft() {
-    horizontalMovement = true;
-    velocityX = -horizontalSpeed;
+  horizontalMovement = true;
+  velocityX = -horizontalSpeed;
 }
 
 void Player::moveRight() {
-    horizontalMovement = true;
-    velocityX = horizontalSpeed;
+  horizontalMovement = true;
+  velocityX = horizontalSpeed;
 }
 
-void Player::stopHorizontalMovement() {
-    horizontalMovement = false;
-}
+void Player::stopHorizontalMovement() { horizontalMovement = false; }

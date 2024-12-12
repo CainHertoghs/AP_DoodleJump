@@ -46,11 +46,11 @@ public:
 
   void update(double elapsedTime);
 
-    void movePlayerLeft();
+  void movePlayerLeft();
 
-    void movePlayerRight();
+  void movePlayerRight();
 
-    void stopHorizontalMovement();
+  void stopHorizontalMovement();
 };
 
 #endif // DOODLEJUMP_WORLD_H
