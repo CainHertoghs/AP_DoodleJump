@@ -30,10 +30,10 @@ void EntityModel::addView(const std::shared_ptr<EntityView> &view) {
 }
 
 void EntityModel::removeViews() {
-    for (const auto &view : views) {
-        view->remove();
-    }
-    views.clear();
+  for (const auto &view : views) {
+    view->remove();
+  }
+  views.clear();
 }
 
 void EntityModel::updateViews() {
@@ -52,8 +52,8 @@ void EntityModel::updateHitBox() {
 const EntityHitBox &EntityModel::getHitBox() const { return hitBox; }
 
 std::shared_ptr<EntityView> EntityModel::getView() const {
-    if (views.empty()) {
-        return nullptr;
-    }
-    return views[0];
+  if (views.empty()) {
+    return nullptr;
+  }
+  return views[0];
 }

@@ -8,9 +8,9 @@
 #include "../Toolbox/Stopwatch.h"
 #include "../Views/BGTileView.h"
 #include "../Views/BonusView.h"
+#include "../Views/EntityView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
-#include "../Views/EntityView.h"
 #include "../World/World.h"
 #include "../utils.h"
 #include <iostream>
@@ -102,7 +102,7 @@ void Game::run() {
     sfml.window.clear();
 
     if (platforms.size() > 100) {
-        std::cout << "Number of platforms: " << platforms.size() << std::endl;
+      std::cout << "Number of platforms: " << platforms.size() << std::endl;
     }
 
     for (const auto &platform : platforms) {
@@ -118,11 +118,11 @@ void Game::run() {
     sfml.renderScore("Highscore: " + std::to_string(score->getHighScore()),
                      Utils::highScore_x, Utils::highScore_y);
 
-      if (player) {
-          sfml.renderPlayer(player->getX(), player->getY());
-      } else {
-          std::cout << "Player is not set" << std::endl;
-      }
+    if (player) {
+      sfml.renderPlayer(player->getX(), player->getY());
+    } else {
+      std::cout << "Player is not set" << std::endl;
+    }
 
     sfml.window.display();
   }
@@ -145,15 +145,16 @@ void Game::addBGTileView(const std::shared_ptr<BGTileView> &bgTileView) {
 }
 
 void Game::removeObsoleteViews() {
-    // Iterate through the platforms vector using an iterator
-    for (auto it = platforms.begin(); it != platforms.end(); ) {
-        if (*it == nullptr) {
-            it = platforms.erase(it); // Erase the view from the vector and update the iterator
-        } else
-        if ((*it)->hasNoPurpose()) {
-            it = platforms.erase(it); // Erase the view from the vector and update the iterator
-        } else {
-            ++it;  // Continue to the next platform if it's not obsolete
-        }
+  // Iterate through the platforms vector using an iterator
+  for (auto it = platforms.begin(); it != platforms.end();) {
+    if (*it == nullptr) {
+      it = platforms.erase(
+          it); // Erase the view from the vector and update the iterator
+    } else if ((*it)->hasNoPurpose()) {
+      it = platforms.erase(
+          it); // Erase the view from the vector and update the iterator
+    } else {
+      ++it; // Continue to the next platform if it's not obsolete
     }
+  }
 }

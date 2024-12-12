@@ -60,7 +60,6 @@ public:
   void addBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
 
   void removeObsoleteViews();
-
 };
 
 #endif // DOODLEJUMP_GAME_H
