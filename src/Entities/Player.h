@@ -17,6 +17,7 @@ private:
   float velocityX = 0;
   bool isJumping = false;
   bool horizontalMovement = false;
+  bool underScreen = false;
 
 public:
   Player(double width, double height, double x, double y);
@@ -34,6 +35,11 @@ public:
   void moveRight();
 
   void stopHorizontalMovement();
+
+  void reset();
+
+  bool isUnderScreen() const;
+
 };
 
 #endif // DOODLEJUMP_PLAYER_H

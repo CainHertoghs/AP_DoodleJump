@@ -43,8 +43,7 @@ void Player::update(double elapsedTime) {
     setCoordinates(0, getY());
   }
   if (getHitBox().top > Utils::windowHeight) {
-    setCoordinates(getX(), 0);
-    velocityY = 0;
+    underScreen = true;
   }
   updateViews();
   updateHitBox();
@@ -65,3 +64,18 @@ void Player::moveRight() {
 }
 
 void Player::stopHorizontalMovement() { horizontalMovement = false; }
+
+void Player::reset() {
+    setCoordinates(Utils::playerStartX, Utils::playerStartY);
+    velocityY = 0;
+    velocityX = 0;
+    horizontalMovement = false;
+    isJumping = false;
+    underScreen = false;
+    updateHitBox();
+    updateViews();
+}
+
+bool Player::isUnderScreen() const {
+    return underScreen;
+}

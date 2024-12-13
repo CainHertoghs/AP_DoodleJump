@@ -8,7 +8,6 @@
 #include "../Entities/Platform.h"
 #include "../Entities/Player.h"
 #include "../Factories/ConcreteEntityFactory.h"
-#include "../Game/Game.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Random.h"
 #include "../utils.h"
@@ -45,27 +44,30 @@ void World::update(double elapsedTime) {
     platform->update(elapsedTime);
   }
   player->update(elapsedTime);
-
-  float deltaY = camera->getDeltaY(player->getY());
-  if (deltaY > 0) {
-    platformDelta += deltaY;
-    if (platformDelta > 90) {
-      makePlatforms(height - platformDelta);
-      height += platformDelta;
-      platformDelta = 0;
-    }
-    score->update((int)deltaY);
-    for (size_t i = 0; i < platforms.size();) {
-      platforms[i]->setCoordinates(platforms[i]->getX(),
-                                   platforms[i]->getY() + deltaY);
-      if (platforms[i]->isUnderScreen()) {
-        platforms[i]->removeViews();
-        platforms.erase(platforms.begin() + i);
-      } else {
-        ++i;
+  if (player->isUnderScreen()) {
+    reset();
+  } else {
+      float deltaY = camera->getDeltaY(player->getY());
+      if (deltaY > 0) {
+          platformDelta += deltaY;
+          if (platformDelta > 90) {
+              makePlatforms(height - platformDelta);
+              height += platformDelta;
+              platformDelta = 0;
+          }
+          score->update((int) deltaY);
+          for (size_t i = 0; i < platforms.size();) {
+              platforms[i]->setCoordinates(platforms[i]->getX(),
+                                           platforms[i]->getY() + deltaY);
+              if (platforms[i]->isUnderScreen()) {
+                  platforms[i]->removeViews();
+                  platforms.erase(platforms.begin() + i);
+              } else {
+                  ++i;
+              }
+          }
+          player->setCoordinates(player->getX(), player->getY() + deltaY);
       }
-    }
-    player->setCoordinates(player->getX(), player->getY() + deltaY);
   }
 }
 
@@ -105,4 +107,17 @@ void World::makePlatforms(float end, float start) {
 
 void World::attachScore(const std::shared_ptr<Score> &score) {
   this->score = score;
+}
+
+void World::reset() {
+    for (size_t i = 0; i < platforms.size();) {
+        platforms[i]->removeViews();
+        platforms.erase(platforms.begin() + i);
+    }
+  height = 0;
+  platformDelta = 0;
+  player->reset();
+  camera->reset();
+  score->reset();
+  createWorld();
 }

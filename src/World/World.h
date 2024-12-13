@@ -63,6 +63,8 @@ public:
   void makePlatforms(float end, float start = 0);
 
   void attachScore(const std::shared_ptr<Score> &score);
+
+  void reset();
 };
 
 #endif // DOODLEJUMP_WORLD_H

@@ -3,7 +3,6 @@
 //
 
 #include "EntityModel.h"
-#include <algorithm>
 
 void EntityModel::setWidth(double width) { this->width = width; }
 

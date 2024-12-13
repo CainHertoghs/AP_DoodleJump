@@ -17,6 +17,8 @@ public:
   ~Camera() = default;
 
   [[nodiscard]] float getDeltaY(float playerY) const;
+
+  void reset();
 };
 
 #endif // DOODLEJUMP_CAMERA_H
