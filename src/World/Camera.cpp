@@ -13,6 +13,4 @@ float Camera::getDeltaY(float playerY) const {
   return 0;
 }
 
-void Camera::reset() {
-    height = Utils::windowHeight / 2.0;
-}
+void Camera::reset() { height = Utils::windowHeight / 2.0; }

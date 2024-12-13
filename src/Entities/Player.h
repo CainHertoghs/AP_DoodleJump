@@ -39,7 +39,6 @@ public:
   void reset();
 
   bool isUnderScreen() const;
-
 };
 
 #endif // DOODLEJUMP_PLAYER_H
