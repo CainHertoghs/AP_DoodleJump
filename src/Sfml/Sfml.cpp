@@ -35,16 +35,14 @@ void Sfml::renderScore(const std::string &score, float score_x, float score_y) {
 }
 
 // TODO: Move to different class
-void Sfml::renderPlayer(float x, float y) {
-  draw->drawPlayer(x, y, window);
-}
+void Sfml::renderPlayer(float x, float y) { draw->drawPlayer(x, y, window); }
 
 // TODO: Move to different class
 void Sfml::renderPlatform(float x, float y, PlatformType type) {
-    draw->drawPlatform(x, y, type, window);
+  draw->drawPlatform(x, y, type, window);
 }
 
 Sfml::Sfml() {
-    draw = std::make_unique<Draw>();
-    draw->loadTextures();
+  draw = std::make_unique<Draw>();
+  draw->loadTextures();
 }
