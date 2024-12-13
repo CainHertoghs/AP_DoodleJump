@@ -1,0 +1,29 @@
+//
+// Created by cain on 13/12/24.
+//
+
+#ifndef DOODLEJUMP_DRAW_H
+#define DOODLEJUMP_DRAW_H
+
+#include <memory>
+#include <unordered_map>
+#include <string>
+#include "SFML/Graphics.hpp"
+#include "../Enums/Enums.h"
+
+class Draw {
+private:
+    std::unordered_map<std::string,std::unique_ptr<sf::Texture>> playerTextures;
+    std::unordered_map<std::string,std::unique_ptr<sf::Texture>> platformTextures;
+    std::unique_ptr<sf::Sprite> playerSprite;
+    std::unique_ptr<sf::Sprite> platformSprite;
+public:
+    void loadTextures();
+
+    void drawPlayer(float x, float y, sf::RenderWindow &window);
+
+    void drawPlatform(float x, float y, PlatformType type, sf::RenderWindow &window);
+};
+
+
+#endif //DOODLEJUMP_DRAW_H

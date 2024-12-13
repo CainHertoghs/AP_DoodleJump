@@ -48,6 +48,8 @@ set(SOURCES
         src/Views/BonusView.h
         src/Views/BGTileView.cpp
         src/Views/BGTileView.h
+        src/Sfml/Draw.cpp
+        src/Sfml/Draw.h
 )
 
 # Add include dirs for SFML

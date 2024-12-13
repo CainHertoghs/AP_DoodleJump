@@ -25,7 +25,7 @@ const float platformStartX = windowWidth / 2.0 - platformwidth / 2.0;
 const std::string greenPlatformImage = "green-tile.png";
 const std::string bluePlatformImage = "blue-tile.png";
 const std::string yellowPlatformImage = "yellow-tile.png";
-const std::string redPlatformImage = "red-tile.png";
+const std::string whitePlatformImage = "white-tile.png";
 const int platformChance = 10;
 
 const float playerAcceleration = 500;

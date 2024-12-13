@@ -12,6 +12,9 @@
 
 #include "../Enums/Enums.h"
 #include <SFML/Graphics.hpp>
+#include <memory>
+
+class Draw;
 
 /**
  * @class Sfml
@@ -51,13 +54,15 @@ public:
   void renderPlatform(float x, float y, PlatformType type);
 
 private:
-  Sfml() = default;
+  Sfml();
 
   ~Sfml() = default;
 
   sf::Font font;
 
   bool fontLoaded = false;
+
+  std::unique_ptr<Draw> draw;
 };
 
 #endif // DOODLEJUMP_SFML_H

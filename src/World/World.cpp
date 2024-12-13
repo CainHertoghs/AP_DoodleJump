@@ -83,9 +83,10 @@ void World::makePlatforms(float end, float start) {
   }
 
   bool repeat = true;
+  int j = 1;
   while (repeat) {
     bool platformCreated = false;
-    for (float i = 1;
+    for (float i = j;
          i < std::min(Utils::playerJumpHeight, std::abs(height - end));
          i += 5) {
       if (Random::getInstance().randNumber(0, 100) < Utils::platformChance) {
