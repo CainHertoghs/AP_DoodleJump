@@ -9,7 +9,8 @@
 
 class BGTile : public EntityModel {
 private:
-    bool underScreen = false;
+  bool underScreen = false;
+
 public:
   BGTile(double width, double height, double x, double y);
 
@@ -17,7 +18,7 @@ public:
 
   virtual ~BGTile() = default;
 
-    bool isUnderScreen() const;
+  bool isUnderScreen() const;
 };
 
 #endif // DOODLEJUMP_BGTILE_H

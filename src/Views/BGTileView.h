@@ -9,7 +9,7 @@
 
 class BGTileView : public EntityView {
 public:
-    void update(std::pair<float, float> position) override;
+  void update(std::pair<float, float> position) override;
 };
 
 #endif // DOODLEJUMP_BGTILEVIEW_H

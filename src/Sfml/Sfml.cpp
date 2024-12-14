@@ -30,7 +30,7 @@ void Sfml::renderScore(const std::string &score, float score_x, float score_y) {
   text.setCharacterSize(24);
   text.setFillColor(sf::Color::Yellow);
   text.setOutlineColor(sf::Color::Black);
-    text.setOutlineThickness(1);
+  text.setOutlineThickness(1);
   text.setPosition(score_x, score_y);
 
   window.draw(text);
@@ -49,6 +49,4 @@ Sfml::Sfml() {
   draw->loadTextures();
 }
 
-void Sfml::renderBGTile(float x, float y) {
-    draw->drawBGTile(x, y, window);
-}
+void Sfml::renderBGTile(float x, float y) { draw->drawBGTile(x, y, window); }

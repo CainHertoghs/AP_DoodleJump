@@ -17,11 +17,10 @@ void Draw::loadTextures() {
   platformTexture1->loadFromFile("../assets/" + Utils::greenPlatformImage);
   platformTextures[Utils::greenPlatformImage] = std::move(platformTexture1);
 
-    std::unique_ptr<sf::Texture> bgTileTexture =
-        std::make_unique<sf::Texture>();
-    bgTileTexture->loadFromFile("../assets/" + Utils::bgTileImage);
-    bgTileTextures[Utils::bgTileImage] = std::move(bgTileTexture);
-    bgTileTextures[Utils::bgTileImage]->setSmooth(true);
+  std::unique_ptr<sf::Texture> bgTileTexture = std::make_unique<sf::Texture>();
+  bgTileTexture->loadFromFile("../assets/" + Utils::bgTileImage);
+  bgTileTextures[Utils::bgTileImage] = std::move(bgTileTexture);
+  bgTileTextures[Utils::bgTileImage]->setSmooth(true);
 }
 
 void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
@@ -29,7 +28,8 @@ void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
     playerSprite = std::make_unique<sf::Sprite>();
     playerSprite->setTexture(*playerTextures[Utils::playerImageLeft]);
   }
-  playerSprite->setTextureRect(sf::IntRect(0, 0, Utils::playerWidth, Utils::playerHeight));
+  playerSprite->setTextureRect(
+      sf::IntRect(0, 0, Utils::playerWidth, Utils::playerHeight));
   playerSprite->setPosition(x, y);
   window.draw(*playerSprite);
 }
@@ -53,26 +53,27 @@ void Draw::drawPlatform(float x, float y, PlatformType type,
     platformSprite->setTexture(*platformTextures[Utils::whitePlatformImage]);
     break;
   }
-    // Get the original texture size
-    sf::Vector2u textureSize = platformSprite->getTexture()->getSize();
+  // Get the original texture size
+  sf::Vector2u textureSize = platformSprite->getTexture()->getSize();
 
-    // Calculate scale factors
-    float scaleX = Utils::platformwidth / textureSize.x;
-    float scaleY = Utils::platformheight / textureSize.y;
+  // Calculate scale factors
+  float scaleX = Utils::platformwidth / textureSize.x;
+  float scaleY = Utils::platformheight / textureSize.y;
 
-    // Apply the scale
-    platformSprite->setScale(scaleX, scaleY);
+  // Apply the scale
+  platformSprite->setScale(scaleX, scaleY);
   platformSprite->setPosition(x, y);
   window.draw(*platformSprite);
 }
 
 void Draw::drawBGTile(float x, float y, sf::RenderWindow &window) {
-    if (bgTileSprite == nullptr) {
-        bgTileSprite = std::make_unique<sf::Sprite>();
-        bgTileSprite->setTexture(*bgTileTextures[Utils::bgTileImage]);
-        bgTileSprite->setTextureRect(sf::IntRect(0, 0, Utils::tileWidth, Utils::tileHeight));
-    }
+  if (bgTileSprite == nullptr) {
+    bgTileSprite = std::make_unique<sf::Sprite>();
+    bgTileSprite->setTexture(*bgTileTextures[Utils::bgTileImage]);
+    bgTileSprite->setTextureRect(
+        sf::IntRect(0, 0, Utils::tileWidth, Utils::tileHeight));
+  }
 
-    bgTileSprite->setPosition(x, y);
-    window.draw(*bgTileSprite);
+  bgTileSprite->setPosition(x, y);
+  window.draw(*bgTileSprite);
 }
