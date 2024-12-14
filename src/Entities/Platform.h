@@ -19,6 +19,8 @@ private:
 public:
   void update(double elapsedTime) override;
 
+    void updateHitBox() override;
+
   Platform(double width, double height, double x, double y);
 
   [[nodiscard]] bool hasBonusOnPlatform() const;

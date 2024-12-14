@@ -18,6 +18,7 @@ private:
   bool isJumping = false;
   bool horizontalMovement = false;
   bool underScreen = false;
+  bool facingLeft = true;
 
 public:
   Player(double width, double height, double x, double y);
@@ -25,6 +26,8 @@ public:
   virtual ~Player() = default;
 
   void update(double elapsedTime) override;
+
+  void updateHitBox() override;
 
   void jump();
 

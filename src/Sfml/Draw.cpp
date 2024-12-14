@@ -4,6 +4,7 @@
 
 #include "Draw.h"
 #include "../utils.h"
+#include <iostream>
 
 void Draw::loadTextures() {
   // Load player textures
@@ -70,8 +71,15 @@ void Draw::drawBGTile(float x, float y, sf::RenderWindow &window) {
   if (bgTileSprite == nullptr) {
     bgTileSprite = std::make_unique<sf::Sprite>();
     bgTileSprite->setTexture(*bgTileTextures[Utils::bgTileImage]);
-    bgTileSprite->setTextureRect(
-        sf::IntRect(0, 0, Utils::tileWidth, Utils::tileHeight));
+    // Get the original texture size
+    sf::Vector2u textureSize = bgTileSprite->getTexture()->getSize();
+
+    // Calculate scale factors
+    float scaleX = (float)Utils::windowWidth / textureSize.x;
+    float scaleY = (float)Utils::bgTileHeight / textureSize.y;
+
+    // Apply the scale
+    bgTileSprite->setScale(scaleX, scaleY);
   }
 
   bgTileSprite->setPosition(x, y);

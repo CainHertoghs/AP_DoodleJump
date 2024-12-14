@@ -41,13 +41,6 @@ void EntityModel::updateViews() {
   }
 }
 
-void EntityModel::updateHitBox() {
-  hitBox.top = y;
-  hitBox.bottom = y + height;
-  hitBox.left = x;
-  hitBox.right = x + width;
-}
-
 const EntityHitBox &EntityModel::getHitBox() const { return hitBox; }
 
 std::shared_ptr<EntityView> EntityModel::getView() const {
@@ -55,4 +48,11 @@ std::shared_ptr<EntityView> EntityModel::getView() const {
     return nullptr;
   }
   return views[0];
+}
+
+void EntityModel::setHitBox(double top, double bottom, double left, double right) {
+  hitBox.top = top;
+  hitBox.bottom = bottom;
+  hitBox.left = left;
+  hitBox.right = right;
 }

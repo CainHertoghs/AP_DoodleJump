@@ -37,15 +37,8 @@ void World::createWorld() {
   }
   makePlatforms(platformCount);
 
-  for (int i = -1; i < Utils::windowHeight / Utils::tileHeight; i++) {
-    for (int j = 0; j < Utils::windowWidth / Utils::tileWidth; j++) {
-      BGTile bgTile(Utils::tileWidth, Utils::tileHeight, j * Utils::tileWidth,
-                    i * Utils::tileHeight);
-      auto bgTileView =
-          factory->createBGTile(j * Utils::tileWidth, i * Utils::tileHeight);
-      bgTiles.push_back(bgTileView);
-    }
-  }
+  bgTiles.push_back(factory->createBGTile(0, 0));
+  bgTiles.push_back(factory->createBGTile(0, -Utils::windowHeight));
 }
 
 World::World() {
@@ -99,7 +92,7 @@ void World::update(double elapsedTime) {
         if (bgTile->isUnderScreen()) {
           bgTile->setCoordinates(bgTile->getX(), bgTile->getY() -
                                                      Utils::windowHeight -
-                                                     Utils::tileHeight);
+                                                     Utils::bgTileHeight);
         }
       }
     }

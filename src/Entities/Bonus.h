@@ -13,6 +13,8 @@ public:
 
   void update(double elapsedTime) override;
 
+  void updateHitBox() override;
+
   virtual ~Bonus() = default;
 };
 

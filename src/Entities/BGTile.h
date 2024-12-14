@@ -19,6 +19,8 @@ public:
   virtual ~BGTile() = default;
 
   bool isUnderScreen() const;
+
+  void updateHitBox() override;
 };
 
 #endif // DOODLEJUMP_BGTILE_H
