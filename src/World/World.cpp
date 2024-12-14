@@ -23,7 +23,15 @@ World &World::getInstance() {
 void World::createWorld() {
   platforms.push_back(factory->createPlatform(Utils::platformStartX,
                                               Utils::platformStartY, STATIC));
-  makePlatforms(-100, Utils::platformStartY);
+  height = Utils::platformStartY;
+  int offscreenPlatformCount = static_cast<int>(Utils::startPlatformCount * (Utils::playerJumpHeight / (Utils::windowHeight + Utils::playerJumpHeight)));
+  startPlatformCount = Utils::startPlatformCount + offscreenPlatformCount;
+  platformCount = startPlatformCount;
+  minPlatformCount = static_cast<int>(((height + Utils::playerJumpHeight) / Utils::playerJumpHeight));
+    if (platformCount < minPlatformCount) {
+        platformCount = minPlatformCount;
+    }
+  makePlatforms(platformCount);
 }
 
 World::World() {
@@ -49,12 +57,11 @@ void World::update(double elapsedTime) {
   } else {
     float deltaY = camera->getDeltaY(player->getY());
     if (deltaY > 0) {
-      platformDelta += deltaY;
-      if (platformDelta > 90) {
-        makePlatforms(height - platformDelta);
-        height += platformDelta;
-        platformDelta = 0;
+      if (platforms.size() < platformCount && height > -Utils::playerJumpHeight) {
+          std::cout << height << std::endl;
+          makePlatforms(platformCount - (int)platforms.size());
       }
+      height += deltaY;
       score->update((int)deltaY);
       for (size_t i = 0; i < platforms.size();) {
         platforms[i]->setCoordinates(platforms[i]->getX(),
@@ -69,6 +76,7 @@ void World::update(double elapsedTime) {
       player->setCoordinates(player->getX(), player->getY() + deltaY);
     }
   }
+  setDifficulty(score->getScore());
 }
 
 void World::movePlayerLeft() { player->moveLeft(); }
@@ -77,33 +85,20 @@ void World::movePlayerRight() { player->moveRight(); }
 
 void World::stopHorizontalMovement() { player->stopHorizontalMovement(); }
 
-void World::makePlatforms(float end, float start) {
-  if (start != 0) {
-    height = start;
-  }
-
-  bool repeat = true;
-  int j = 1;
-  while (repeat) {
-    bool platformCreated = false;
-    for (float i = j;
-         i < std::min(Utils::playerJumpHeight, std::abs(height - end));
-         i += 5) {
-      if (Random::getInstance().randNumber(0, 100) < Utils::platformChance) {
-        float x = Random::getInstance().randNumber(
-            0.0f,
-            static_cast<float>(Utils::windowWidth) - Utils::platformwidth);
-
-        platforms.push_back(factory->createPlatform(x, height - i, STATIC));
-        height -= i + Utils::platformheight;
-        platformCreated = true;
-        break;
-      }
+void World::makePlatforms(int amount) {
+    float averageDistance = (Utils::playerJumpHeight + height)/amount;
+    float margin = averageDistance * 0.1;
+    float playerJumpHeight = Utils::playerJumpHeight;
+    if (averageDistance + margin > Utils::playerJumpHeight) {
+        averageDistance = Utils::playerJumpHeight;
+        margin = 0;
     }
-    repeat = (!platformCreated &&
-              (std::abs(height - end) > Utils::playerJumpHeight)) ||
-             (platformCreated && height > end);
-  }
+    for (int i = 0; i < amount ; i++) {
+        float nextPlatformYDelta = Random::getInstance().randNumber(averageDistance - margin, averageDistance + margin);
+        float nextPlatformX = Random::getInstance().randNumber(0.0f, Utils::windowWidth - Utils::platformwidth);
+        platforms.push_back(factory->createPlatform(nextPlatformX, height - nextPlatformYDelta, STATIC));
+        height -= nextPlatformYDelta;
+    }
 }
 
 void World::attachScore(const std::shared_ptr<Score> &score) {
@@ -116,9 +111,16 @@ void World::reset() {
     platforms.erase(platforms.begin() + i);
   }
   height = 0;
-  platformDelta = 0;
   player->reset();
   camera->reset();
   score->reset();
   createWorld();
+}
+
+void World::setDifficulty(int score) {
+    if (platformCount <= minPlatformCount) {
+        platformCount = minPlatformCount;
+        return;
+    }
+    platformCount = startPlatformCount - (int)(score / 500);
 }

@@ -38,7 +38,9 @@ private:
   std::unique_ptr<ConcreteEntityFactory> factory;
   std::shared_ptr<Score> score;
   float height = 0;
-  float platformDelta = 0;
+  int platformCount = 0;
+  int startPlatformCount = 0;
+    int minPlatformCount = 0;
 
 public:
   /**
@@ -60,11 +62,13 @@ public:
 
   void stopHorizontalMovement();
 
-  void makePlatforms(float end, float start = 0);
+  void makePlatforms(int amount);
 
   void attachScore(const std::shared_ptr<Score> &score);
 
   void reset();
+
+  void setDifficulty(int score);
 };
 
 #endif // DOODLEJUMP_WORLD_H

@@ -101,7 +101,7 @@ void Game::run() {
 
     sfml.window.clear();
 
-    if (platforms.size() > 100) {
+    if (platforms.size() > 90) {
       std::cout << "Number of platforms: " << platforms.size() << std::endl;
     }
 

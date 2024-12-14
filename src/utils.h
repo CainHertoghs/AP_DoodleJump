@@ -26,7 +26,7 @@ const std::string greenPlatformImage = "green-tile.png";
 const std::string bluePlatformImage = "blue-tile.png";
 const std::string yellowPlatformImage = "yellow-tile.png";
 const std::string whitePlatformImage = "white-tile.png";
-const int platformChance = 10;
+const int startPlatformCount = 20;
 
 const float playerAcceleration = 500;
 const float playerJumpSpeed = 400;
@@ -36,8 +36,7 @@ const float playerHeight = 60;
 const float playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
 const float playerStartY = 700;
 const float playerJumpHeight =
-    playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) -
-    2.5 * playerHeight;
+    playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) * 0.95;
 const std::string playerImageLeft = "blue-lik-left.png";
 const std::string playerImageRight = "blue-lik-right.png";
 const std::string playerJumpLeft = "blue-lik-left-odskok.png";
