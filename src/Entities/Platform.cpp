@@ -19,7 +19,6 @@ void Platform::setBonus(std::shared_ptr<Bonus> bonus) {
 std::shared_ptr<Bonus> Platform::getBonus() const { return bonus; }
 
 void Platform::update(double elapsedTime) {
-  setCoordinates(getX(), getY());
   updateViews();
   updateHitBox();
 }

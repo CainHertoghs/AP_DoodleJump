@@ -20,7 +20,7 @@ public:
   virtual std::shared_ptr<Platform>
   createPlatform(float x, float y, PlatformType platformType) = 0;
 
-  virtual std::shared_ptr<BGTile> createBGTile() = 0;
+  virtual std::shared_ptr<BGTile> createBGTile(float x, float y) = 0;
 
   virtual std::shared_ptr<Bonus> createBonus(BonusType bonusType) = 0;
 };

@@ -53,6 +53,8 @@ public:
 
   void renderPlatform(float x, float y, PlatformType type);
 
+    void renderBGTile(float x, float y);
+
 private:
   Sfml();
 

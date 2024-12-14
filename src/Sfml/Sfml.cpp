@@ -28,7 +28,9 @@ void Sfml::renderScore(const std::string &score, float score_x, float score_y) {
   text.setFont(font);
   text.setString(score);
   text.setCharacterSize(24);
-  text.setFillColor(sf::Color::White);
+  text.setFillColor(sf::Color::Yellow);
+  text.setOutlineColor(sf::Color::Black);
+    text.setOutlineThickness(1);
   text.setPosition(score_x, score_y);
 
   window.draw(text);
@@ -45,4 +47,8 @@ void Sfml::renderPlatform(float x, float y, PlatformType type) {
 Sfml::Sfml() {
   draw = std::make_unique<Draw>();
   draw->loadTextures();
+}
+
+void Sfml::renderBGTile(float x, float y) {
+    draw->drawBGTile(x, y, window);
 }

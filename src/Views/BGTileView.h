@@ -7,6 +7,9 @@
 
 #include "EntityView.h"
 
-class BGTileView : public EntityView {};
+class BGTileView : public EntityView {
+public:
+    void update(std::pair<float, float> position) override;
+};
 
 #endif // DOODLEJUMP_BGTILEVIEW_H

@@ -101,8 +101,8 @@ void Game::run() {
 
     sfml.window.clear();
 
-    if (platforms.size() > 90) {
-      std::cout << "Number of platforms: " << platforms.size() << std::endl;
+    for (const auto &bgTile : bgTiles) {
+      sfml.renderBGTile(bgTile->getX(), bgTile->getY());
     }
 
     for (const auto &platform : platforms) {

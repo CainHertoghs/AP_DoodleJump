@@ -17,6 +17,10 @@ const float highScore_y = 40;
 const int font_size = 20;
 const int fps = 60;
 
+const std::string bgTileImage = "bgTile.png";
+const float tileWidth = windowWidth/9.0;
+const float tileHeight = windowHeight/16.0;
+
 const float platformSpeed = 0.5;
 const float platformwidth = 50;
 const float platformheight = 17;

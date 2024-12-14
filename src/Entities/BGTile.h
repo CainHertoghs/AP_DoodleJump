@@ -8,12 +8,16 @@
 #include "EntityModel.h"
 
 class BGTile : public EntityModel {
+private:
+    bool underScreen = false;
 public:
   BGTile(double width, double height, double x, double y);
 
   void update(double elapsedTime) override;
 
   virtual ~BGTile() = default;
+
+    bool isUnderScreen() const;
 };
 
 #endif // DOODLEJUMP_BGTILE_H

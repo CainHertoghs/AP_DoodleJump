@@ -10,6 +10,7 @@
 #include "../Game/Game.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
+#include "../Views/BGTileView.h"
 #include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
@@ -61,9 +62,14 @@ ConcreteEntityFactory::createPlatform(float x, float y,
   }
 }
 
-std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile() {
-  return std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, 0,
-                                  0);
+std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
+  std::shared_ptr<BGTile> bgTile =  std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, x,
+                                  y);
+    std::shared_ptr<BGTileView> bgTileView = std::make_shared<BGTileView>();
+    Game::getInstance().addBGTileView(bgTileView);
+    bgTile->addView(bgTileView);
+    bgTile->updateViews();
+    return bgTile;
 }
 
 std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(BonusType bonusType) {

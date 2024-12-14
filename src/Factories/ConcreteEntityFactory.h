@@ -14,7 +14,7 @@ public:
   std::shared_ptr<Platform> createPlatform(float x, float y,
                                            PlatformType platformType) override;
 
-  std::shared_ptr<BGTile> createBGTile() override;
+  std::shared_ptr<BGTile> createBGTile(float x, float y) override;
 
   std::shared_ptr<Bonus> createBonus(BonusType bonusType) override;
 };

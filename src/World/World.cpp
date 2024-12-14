@@ -36,6 +36,16 @@ void World::createWorld() {
     platformCount = minPlatformCount;
   }
   makePlatforms(platformCount);
+
+  for (int i = -1; i < Utils::windowHeight / Utils::tileHeight; i++) {
+    for (int j = 0; j < Utils::windowWidth / Utils::tileWidth; j++) {
+      BGTile bgTile(Utils::tileWidth, Utils::tileHeight, j * Utils::tileWidth,
+                    i * Utils::tileHeight);
+      auto bgTileView = factory->createBGTile(j * Utils::tileWidth,
+                                              i * Utils::tileHeight);
+      bgTiles.push_back(bgTileView);
+    }
+  }
 }
 
 World::World() {
@@ -55,6 +65,11 @@ void World::update(double elapsedTime) {
     }
     platform->update(elapsedTime);
   }
+
+  for (const auto &bgTile : bgTiles) {
+    bgTile->update(elapsedTime);
+  }
+
   player->update(elapsedTime);
   if (player->isUnderScreen()) {
     reset();
@@ -79,6 +94,12 @@ void World::update(double elapsedTime) {
         }
       }
       player->setCoordinates(player->getX(), player->getY() + deltaY);
+        for (auto & bgTile : bgTiles) {
+            bgTile->setCoordinates(bgTile->getX(), bgTile->getY() + deltaY);
+            if (bgTile->isUnderScreen()) {
+                bgTile->setCoordinates(bgTile->getX(), bgTile->getY() - Utils::windowHeight - Utils::tileHeight);
+            }
+        }
     }
   }
   setDifficulty(score->getScore());
