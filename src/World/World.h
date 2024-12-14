@@ -40,7 +40,7 @@ private:
   float height = 0;
   int platformCount = 0;
   int startPlatformCount = 0;
-    int minPlatformCount = 0;
+  int minPlatformCount = 0;
 
 public:
   /**
