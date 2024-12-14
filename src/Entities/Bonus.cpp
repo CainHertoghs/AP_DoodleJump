@@ -10,7 +10,7 @@ Bonus::Bonus(double width, double height, double x, double y)
 void Bonus::update(double elapsedTime) { setCoordinates(getX(), getY() + 1); }
 
 void Bonus::updateHitBox() {
-    setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
+  setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
 Spring::Spring(double width, double height, double x, double y)

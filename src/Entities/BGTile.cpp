@@ -20,5 +20,5 @@ void BGTile::update(double elapsedTime) {
 bool BGTile::isUnderScreen() const { return underScreen; }
 
 void BGTile::updateHitBox() {
-    setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
+  setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }

@@ -50,7 +50,8 @@ std::shared_ptr<EntityView> EntityModel::getView() const {
   return views[0];
 }
 
-void EntityModel::setHitBox(double top, double bottom, double left, double right) {
+void EntityModel::setHitBox(double top, double bottom, double left,
+                            double right) {
   hitBox.top = top;
   hitBox.bottom = bottom;
   hitBox.left = left;

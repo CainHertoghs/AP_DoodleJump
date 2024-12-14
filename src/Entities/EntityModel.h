@@ -63,9 +63,9 @@ public:
 
   virtual void update(double elapsedTime) = 0;
 
-    virtual void updateHitBox() = 0;
+  virtual void updateHitBox() = 0;
 
-    void setHitBox(double top, double bottom, double left, double right);
+  void setHitBox(double top, double bottom, double left, double right);
 
   [[nodiscard]] const EntityHitBox &getHitBox() const;
 

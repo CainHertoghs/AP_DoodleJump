@@ -20,7 +20,6 @@ const int fps = 60;
 const std::string bgTileImage = "bgTile.png";
 const float bgTileHeight = 800;
 
-
 const float platformSpeed = 0.5;
 const float platformwidth = 50;
 const float platformheight = 17;

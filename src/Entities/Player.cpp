@@ -79,7 +79,8 @@ void Player::reset() {
 bool Player::isUnderScreen() const { return underScreen; }
 
 void Player::updateHitBox() {
-    float NoseRight = !facingLeft? 0.25*getWidth() : 0;
-    float NoseLeft = facingLeft? 0.25*getWidth() : 0;
-    setHitBox(getY(), getY() + getHeight(), getX() + NoseLeft, getX() + getWidth() - NoseRight);
+  float NoseRight = !facingLeft ? 0.25 * getWidth() : 0;
+  float NoseLeft = facingLeft ? 0.25 * getWidth() : 0;
+  setHitBox(getY(), getY() + getHeight(), getX() + NoseLeft,
+            getX() + getWidth() - NoseRight);
 }
