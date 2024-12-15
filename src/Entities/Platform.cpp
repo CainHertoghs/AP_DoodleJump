@@ -32,21 +32,13 @@ void Platform::updateHitBox() {
   setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
-void Platform::JumpedOn() {
-    jumpCount++;
-}
+void Platform::JumpedOn() { jumpCount++; }
 
-int Platform::getJumpCount() const {
-    return jumpCount;
-}
+int Platform::getJumpCount() const { return jumpCount; }
 
-bool Platform::isObsoletePlatform() const {
-    return isObsolete;
-}
+bool Platform::isObsoletePlatform() const { return isObsolete; }
 
-void Platform::setObsolete() {
-    isObsolete = true;
-}
+void Platform::setObsolete() { isObsolete = true; }
 
 staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
@@ -58,14 +50,15 @@ horizontalPlatform::horizontalPlatform(double width, double height, double x,
 }
 
 void horizontalPlatform::update(double elapsedTime) {
-    Platform::update(elapsedTime);
-    int direction = movingRight ? 1 : -1;
-    setCoordinates(getX() + speed * direction * elapsedTime, getY());
-    distanceReached += speed * elapsedTime;
-    if (distanceReached > Utils::platformMoveDistance || getX() < 0 || getX() + getWidth() > Utils::windowWidth) {
-        movingRight = !movingRight;
-        distanceReached = 0;
-    }
+  Platform::update(elapsedTime);
+  int direction = movingRight ? 1 : -1;
+  setCoordinates(getX() + speed * direction * elapsedTime, getY());
+  distanceReached += speed * elapsedTime;
+  if (distanceReached > Utils::platformMoveDistance || getX() < 0 ||
+      getX() + getWidth() > Utils::windowWidth) {
+    movingRight = !movingRight;
+    distanceReached = 0;
+  }
 }
 
 verticalPlatform::verticalPlatform(double width, double height, double x,
@@ -75,14 +68,15 @@ verticalPlatform::verticalPlatform(double width, double height, double x,
 }
 
 void verticalPlatform::update(double elapsedTime) {
-    Platform::update(elapsedTime);
-    int direction = movingDown ? 1 : -1;
-    setCoordinates(getX(), getY() + speed * direction * elapsedTime);
-    distanceReached += speed * elapsedTime;
-    if (distanceReached > Utils::platformMoveDistance || getY() < 0 || getY() + getHeight() > Utils::windowHeight) {
-        movingDown = !movingDown;
-        distanceReached = 0;
-    }
+  Platform::update(elapsedTime);
+  int direction = movingDown ? 1 : -1;
+  setCoordinates(getX(), getY() + speed * direction * elapsedTime);
+  distanceReached += speed * elapsedTime;
+  if (distanceReached > Utils::platformMoveDistance || getY() < 0 ||
+      getY() + getHeight() > Utils::windowHeight) {
+    movingDown = !movingDown;
+    distanceReached = 0;
+  }
 }
 
 temporaryPlatform::temporaryPlatform(double width, double height, double x,
@@ -90,6 +84,6 @@ temporaryPlatform::temporaryPlatform(double width, double height, double x,
     : Platform(width, height, x, y) {}
 
 void temporaryPlatform::JumpedOn() {
-    Platform::JumpedOn();
-    setObsolete();
+  Platform::JumpedOn();
+  setObsolete();
 }

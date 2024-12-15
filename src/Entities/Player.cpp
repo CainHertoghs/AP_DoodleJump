@@ -37,7 +37,7 @@ void Player::update(double elapsedTime) {
     }
   }
   if (getHitBox().right < 0) {
-    setCoordinates(Utils::windowWidth - 0.5 * getWidth() , getY());
+    setCoordinates(Utils::windowWidth - 0.5 * getWidth(), getY());
   }
   if (getHitBox().left > Utils::windowWidth) {
     setCoordinates(0 - 0.5 * getWidth(), getY());

@@ -21,7 +21,7 @@ const std::string bgTileImage = "bgTile.png";
 const float bgTileHeight = 800;
 
 const float platformSpeed = 50;
-const float platformMoveDistance = windowWidth/2.0;
+const float platformMoveDistance = windowWidth / 2.0;
 const float platformwidth = 50;
 const float platformheight = 17;
 const float platformStartY = windowHeight - platformheight;

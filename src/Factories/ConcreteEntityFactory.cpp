@@ -33,25 +33,25 @@ ConcreteEntityFactory::createPlatform(float x, float y,
       std::make_shared<PlatformView>(platformType);
   Game::getInstance().addPlatformView(platformView);
   switch (platformType) {
-      case PlatformType::STATIC:
+  case PlatformType::STATIC:
     platform = std::make_shared<staticPlatform>(Utils::platformwidth,
                                                 Utils::platformheight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
-      case PlatformType::HORIZONTAL:
+  case PlatformType::HORIZONTAL:
     platform = std::make_shared<horizontalPlatform>(
         Utils::platformwidth, Utils::platformheight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
-      case PlatformType::VERTICAL:
+  case PlatformType::VERTICAL:
     platform = std::make_shared<verticalPlatform>(Utils::platformwidth,
                                                   Utils::platformheight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
-      case PlatformType::TEMPORARY:
+  case PlatformType::TEMPORARY:
     platform = std::make_shared<temporaryPlatform>(Utils::platformwidth,
                                                    Utils::platformheight, x, y);
     platform->addView(platformView);

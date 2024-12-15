@@ -21,8 +21,8 @@ World &World::getInstance() {
 }
 
 void World::createWorld() {
-  platforms.push_back(factory->createPlatform(Utils::platformStartX,
-                                              Utils::platformStartY, PlatformType::STATIC));
+  platforms.push_back(factory->createPlatform(
+      Utils::platformStartX, Utils::platformStartY, PlatformType::STATIC));
   height = Utils::platformStartY;
   int offscreenPlatformCount =
       static_cast<int>(Utils::startPlatformCount *
@@ -69,13 +69,13 @@ void World::update(double elapsedTime) {
     }
   }
 
-    for (auto &bgTile : bgTiles) {
-        if (bgTile->isUnderScreen()) {
-            bgTile->setCoordinates(bgTile->getX(), bgTile->getY() -
-                                                   Utils::windowHeight -
-                                                   Utils::bgTileHeight);
-        }
+  for (auto &bgTile : bgTiles) {
+    if (bgTile->isUnderScreen()) {
+      bgTile->setCoordinates(bgTile->getX(), bgTile->getY() -
+                                                 Utils::windowHeight -
+                                                 Utils::bgTileHeight);
     }
+  }
 
   for (const auto &bgTile : bgTiles) {
     bgTile->update(elapsedTime);
@@ -93,14 +93,12 @@ void World::update(double elapsedTime) {
       }
       height += deltaY;
       score->update((int)deltaY);
-      for (auto & platform : platforms) {
-        platform->setCoordinates(platform->getX(),
-                                     platform->getY() + deltaY);
-
+      for (auto &platform : platforms) {
+        platform->setCoordinates(platform->getX(), platform->getY() + deltaY);
       }
-        for (auto & bgTile : bgTiles) {
-            bgTile->setCoordinates(bgTile->getX(), bgTile->getY() + deltaY);
-        }
+      for (auto &bgTile : bgTiles) {
+        bgTile->setCoordinates(bgTile->getX(), bgTile->getY() + deltaY);
+      }
       player->setCoordinates(player->getX(), player->getY() + deltaY);
     }
   }
@@ -126,7 +124,8 @@ void World::makePlatforms(int amount) {
         averageDistance - margin, averageDistance + margin);
     float nextPlatformX = Random::getInstance().randNumber(
         0.0f, Utils::windowWidth - Utils::platformwidth);
-    auto type = Random::getInstance().selectWithChance<PlatformType>(platformTypeChances);
+    auto type = Random::getInstance().selectWithChance<PlatformType>(
+        platformTypeChances);
     platforms.push_back(factory->createPlatform(
         nextPlatformX, height - nextPlatformYDelta, type));
     height -= nextPlatformYDelta;
@@ -146,12 +145,10 @@ void World::reset() {
   player->reset();
   camera->reset();
   score->reset();
-  platformTypeChances = {
-      {PlatformType::STATIC, 100},
-      {PlatformType::HORIZONTAL, 0},
-      {PlatformType::VERTICAL, 0},
-      {PlatformType::TEMPORARY, 0}
-  };
+  platformTypeChances = {{PlatformType::STATIC, 100},
+                         {PlatformType::HORIZONTAL, 0},
+                         {PlatformType::VERTICAL, 0},
+                         {PlatformType::TEMPORARY, 0}};
   createWorld();
 }
 
@@ -162,30 +159,45 @@ void World::setDifficulty(int score) {
   }
   platformCount = startPlatformCount - (int)(score / 500);
 
-    if (platformTypeChances[PlatformType::STATIC] != Utils::minStaticPlatformChance) {
-        platformTypeChances[PlatformType::STATIC] = originalChances[PlatformType::STATIC] - (int)(score / 200);
-        std::cout << platformTypeChances[PlatformType::STATIC] << std::endl;
-        if (platformTypeChances[PlatformType::STATIC] < Utils::minStaticPlatformChance) {
-            platformTypeChances[PlatformType::STATIC] = Utils::minStaticPlatformChance;
-        }
+  if (platformTypeChances[PlatformType::STATIC] !=
+      Utils::minStaticPlatformChance) {
+    platformTypeChances[PlatformType::STATIC] =
+        originalChances[PlatformType::STATIC] - (int)(score / 200);
+    std::cout << platformTypeChances[PlatformType::STATIC] << std::endl;
+    if (platformTypeChances[PlatformType::STATIC] <
+        Utils::minStaticPlatformChance) {
+      platformTypeChances[PlatformType::STATIC] =
+          Utils::minStaticPlatformChance;
     }
-    if (platformTypeChances[PlatformType::HORIZONTAL] != Utils::maxHorizontalPlatformChance) {
-        platformTypeChances[PlatformType::HORIZONTAL] = originalChances[PlatformType::HORIZONTAL] + (int)(score / 200);
-        if (platformTypeChances[PlatformType::HORIZONTAL] > Utils::maxHorizontalPlatformChance) {
-            platformTypeChances[PlatformType::HORIZONTAL] = Utils::maxHorizontalPlatformChance;
-        }
+  }
+  if (platformTypeChances[PlatformType::HORIZONTAL] !=
+      Utils::maxHorizontalPlatformChance) {
+    platformTypeChances[PlatformType::HORIZONTAL] =
+        originalChances[PlatformType::HORIZONTAL] + (int)(score / 200);
+    if (platformTypeChances[PlatformType::HORIZONTAL] >
+        Utils::maxHorizontalPlatformChance) {
+      platformTypeChances[PlatformType::HORIZONTAL] =
+          Utils::maxHorizontalPlatformChance;
     }
-    if (platformTypeChances[PlatformType::VERTICAL] != Utils::maxVerticalPlatformChance) {
-        platformTypeChances[PlatformType::VERTICAL] = originalChances[PlatformType::VERTICAL] + (int)(score / 500);
-        if (platformTypeChances[PlatformType::VERTICAL] > Utils::maxVerticalPlatformChance) {
-            platformTypeChances[PlatformType::VERTICAL] = Utils::maxVerticalPlatformChance;
-        }
+  }
+  if (platformTypeChances[PlatformType::VERTICAL] !=
+      Utils::maxVerticalPlatformChance) {
+    platformTypeChances[PlatformType::VERTICAL] =
+        originalChances[PlatformType::VERTICAL] + (int)(score / 500);
+    if (platformTypeChances[PlatformType::VERTICAL] >
+        Utils::maxVerticalPlatformChance) {
+      platformTypeChances[PlatformType::VERTICAL] =
+          Utils::maxVerticalPlatformChance;
     }
-    if (platformTypeChances[PlatformType::TEMPORARY] != Utils::maxTemporaryPlatformChance) {
-        platformTypeChances[PlatformType::TEMPORARY] = originalChances[PlatformType::TEMPORARY] + (int)(score / 750);
-        if (platformTypeChances[PlatformType::TEMPORARY] > Utils::maxTemporaryPlatformChance) {
-            platformTypeChances[PlatformType::TEMPORARY] = Utils::maxTemporaryPlatformChance;
-        }
+  }
+  if (platformTypeChances[PlatformType::TEMPORARY] !=
+      Utils::maxTemporaryPlatformChance) {
+    platformTypeChances[PlatformType::TEMPORARY] =
+        originalChances[PlatformType::TEMPORARY] + (int)(score / 750);
+    if (platformTypeChances[PlatformType::TEMPORARY] >
+        Utils::maxTemporaryPlatformChance) {
+      platformTypeChances[PlatformType::TEMPORARY] =
+          Utils::maxTemporaryPlatformChance;
     }
-
+  }
 }

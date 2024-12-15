@@ -18,22 +18,22 @@ void Draw::loadTextures() {
   platformTexture1->loadFromFile("../assets/" + Utils::greenPlatformImage);
   platformTextures[Utils::greenPlatformImage] = std::move(platformTexture1);
 
-    std::unique_ptr<sf::Texture> platformTexture2 =
-        std::make_unique<sf::Texture>();
-    platformTexture2->loadFromFile("../assets/" + Utils::bluePlatformImage);
-    platformTextures[Utils::bluePlatformImage] = std::move(platformTexture2);
+  std::unique_ptr<sf::Texture> platformTexture2 =
+      std::make_unique<sf::Texture>();
+  platformTexture2->loadFromFile("../assets/" + Utils::bluePlatformImage);
+  platformTextures[Utils::bluePlatformImage] = std::move(platformTexture2);
 
-    std::unique_ptr<sf::Texture> platformTexture3 =
-        std::make_unique<sf::Texture>();
-    platformTexture3->loadFromFile("../assets/" + Utils::yellowPlatformImage);
-    platformTextures[Utils::yellowPlatformImage] = std::move(platformTexture3);
+  std::unique_ptr<sf::Texture> platformTexture3 =
+      std::make_unique<sf::Texture>();
+  platformTexture3->loadFromFile("../assets/" + Utils::yellowPlatformImage);
+  platformTextures[Utils::yellowPlatformImage] = std::move(platformTexture3);
 
-    std::unique_ptr<sf::Texture> platformTexture4 =
-        std::make_unique<sf::Texture>();
-    platformTexture4->loadFromFile("../assets/" + Utils::whitePlatformImage);
-    platformTextures[Utils::whitePlatformImage] = std::move(platformTexture4);
+  std::unique_ptr<sf::Texture> platformTexture4 =
+      std::make_unique<sf::Texture>();
+  platformTexture4->loadFromFile("../assets/" + Utils::whitePlatformImage);
+  platformTextures[Utils::whitePlatformImage] = std::move(platformTexture4);
 
-    // Load bgTile textures
+  // Load bgTile textures
   std::unique_ptr<sf::Texture> bgTileTexture = std::make_unique<sf::Texture>();
   bgTileTexture->loadFromFile("../assets/" + Utils::bgTileImage);
   bgTileTextures[Utils::bgTileImage] = std::move(bgTileTexture);
