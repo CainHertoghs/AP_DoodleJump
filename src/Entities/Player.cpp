@@ -37,10 +37,10 @@ void Player::update(double elapsedTime) {
     }
   }
   if (getHitBox().right < 0) {
-    setCoordinates(Utils::windowWidth, getY());
+    setCoordinates(Utils::windowWidth - 0.5 * getWidth() , getY());
   }
   if (getHitBox().left > Utils::windowWidth) {
-    setCoordinates(0, getY());
+    setCoordinates(0 - 0.5 * getWidth(), getY());
   }
   if (getHitBox().top > Utils::windowHeight) {
     underScreen = true;
@@ -79,8 +79,8 @@ void Player::reset() {
 bool Player::isUnderScreen() const { return underScreen; }
 
 void Player::updateHitBox() {
-  float NoseRight = !facingLeft ? 0.25 * getWidth() : 0;
-  float NoseLeft = facingLeft ? 0.25 * getWidth() : 0;
+  float NoseRight = !facingLeft ? 0.3 * getWidth() : 0.25 * getWidth();
+  float NoseLeft = facingLeft ? 0.3 * getWidth() : 0.25 * getWidth();
   setHitBox(getY(), getY() + getHeight(), getX() + NoseLeft,
             getX() + getWidth() - NoseRight);
 }

@@ -13,6 +13,8 @@
 #include <chrono>
 #include <memory>
 #include <vector>
+#include <unordered_map>
+#include "../Enums/Enums.h"
 
 class Player;
 class Platform;
@@ -41,6 +43,19 @@ private:
   int platformCount = 0;
   int startPlatformCount = 0;
   int minPlatformCount = 0;
+  std::unordered_map<PlatformType,int> platformTypeChances = {
+      {PlatformType::STATIC, 100},
+      {PlatformType::HORIZONTAL, 0},
+      {PlatformType::VERTICAL, 0},
+        {PlatformType::TEMPORARY, 0}
+  };
+
+  std::unordered_map<PlatformType, int> originalChances = {
+      {PlatformType::STATIC, 100},
+      {PlatformType::HORIZONTAL, 0},
+      {PlatformType::VERTICAL, 0},
+      {PlatformType::TEMPORARY, 0}
+  };
 
 public:
   /**

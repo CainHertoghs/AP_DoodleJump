@@ -11,6 +11,8 @@
  */
 
 #include <random>
+#include <stdexcept>
+#include <unordered_map>
 
 /**
  * @class Random
@@ -46,6 +48,34 @@ public:
     dis = std::uniform_real_distribution<double>(min, max);
     return dis(gen);
   }
+
+  /**
+   * @brief Select a variable based on chances
+   * @tparam T The type of the variable
+   * @param pairs The pairs of variable and its chance
+   * @return
+   */
+    template <typename T>
+    T selectWithChance(const std::unordered_map<T, int>& pairs) {
+        // Check total chance
+        int totalChance = 0;
+        for (const auto& pair : pairs) {
+            totalChance += pair.second;
+        }
+
+        // Generate a random number in the range [1, totalChance]
+        int randomValue = randNumber(1, totalChance);
+
+        // Determine which variable to select based on chances
+        int cumulativeChance = 0;
+        for (const auto& pair : pairs) {
+            cumulativeChance += pair.second;
+            if (randomValue <= cumulativeChance) {
+                return pair.first;
+            }
+        }
+      throw std::invalid_argument("No variable selected");
+    }
 };
 
 #endif // DOODLEJUMP_RANDOM_H

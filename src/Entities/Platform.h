@@ -16,6 +16,10 @@ private:
 
   bool hasBonus = false;
 
+  int jumpCount = 0;
+
+  bool isObsolete = false;
+
 public:
   void update(double elapsedTime) override;
 
@@ -31,7 +35,15 @@ public:
 
   virtual ~Platform() = default;
 
-  bool isUnderScreen() const;
+  [[nodiscard]] bool isUnderScreen() const;
+
+    virtual void JumpedOn();
+
+    [[nodiscard]] int getJumpCount() const;
+
+    [[nodiscard]] bool isObsoletePlatform() const;
+
+    void setObsolete();
 };
 
 class staticPlatform : public Platform {
@@ -44,21 +56,28 @@ public:
 class horizontalPlatform : public Platform {
 private:
   double speed = 0;
+  bool movingRight = true;
+  double distanceReached = 0;
 
 public:
   horizontalPlatform(double width, double height, double x, double y);
 
   ~horizontalPlatform() override = default;
+
+    void update(double elapsedTime) override;
 };
 
 class verticalPlatform : public Platform {
 private:
   double speed = 0;
-
+    bool movingDown = true;
+    double distanceReached = 0;
 public:
   verticalPlatform(double width, double height, double x, double y);
 
   ~verticalPlatform() override = default;
+
+  void update(double elapsedTime) override;
 };
 
 class temporaryPlatform : public Platform {
@@ -66,6 +85,8 @@ public:
   temporaryPlatform(double width, double height, double x, double y);
 
   ~temporaryPlatform() override = default;
+
+    void JumpedOn() override;
 };
 
 #endif // DOODLEJUMP_PLATFORM_H
