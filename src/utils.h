@@ -49,6 +49,17 @@ const std::string playerImageLeft = "blue-lik-left.png";
 const std::string playerImageRight = "blue-lik-right.png";
 const std::string playerJumpLeft = "blue-lik-left-odskok.png";
 const std::string playerJumpRight = "blue-lik-right-odskok.png";
+
+const float jetpackTime = 5;
+const float jetpackBoost = 1.5;
+const float springBoost = 5;
+const std::string jetpackImage = "jetpack.png";
+const std::string springImage = "spring.png";
+const float springWidth = 17;
+const float springHeight = 12;
+const float jetpackWidth = 26;
+const float jetpackHeight = 36;
+const int maxBonusChance = 5;
 } // namespace Utils
 
 #endif // DOODLEJUMP_UTILS_H

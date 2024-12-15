@@ -43,6 +43,7 @@ private:
   int platformCount = 0;
   int startPlatformCount = 0;
   int minPlatformCount = 0;
+  int bonusChance = 0;
   std::unordered_map<PlatformType, int> platformTypeChances = {
       {PlatformType::STATIC, 100},
       {PlatformType::HORIZONTAL, 0},

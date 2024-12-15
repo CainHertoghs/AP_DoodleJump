@@ -3,18 +3,37 @@
 //
 
 #include "Bonus.h"
+#include "../utils.h"
 
 Bonus::Bonus(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {}
 
-void Bonus::update(double elapsedTime) { setCoordinates(getX(), getY() + 1); }
+void Bonus::update(double elapsedTime) {
+    updateViews();
+    updateHitBox();
+    if (getY() > Utils::windowHeight) {
+        underScreen = true;
+    }
+}
 
 void Bonus::updateHitBox() {
   setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
+bool Bonus::isUnderScreen() const {
+    return underScreen;
+}
+
 Spring::Spring(double width, double height, double x, double y)
     : Bonus(width, height, x, y) {}
 
+BonusType Spring::getBonusType() const {
+    return BonusType::SPRING;
+}
+
 Jetpack::Jetpack(double width, double height, double x, double y)
     : Bonus(width, height, x, y) {}
+
+BonusType Jetpack::getBonusType() const {
+    return BonusType::JETPACK;
+}

@@ -110,6 +110,10 @@ void Game::run() {
                           platform->getType());
     }
 
+    for (const auto &bonus : bonuses) {
+      sfml.renderBonus(bonus->getX(), bonus->getY(), bonus->getType());
+    }
+
     // Render the score
     sfml.renderScore("Score: " + std::to_string(score->getScore()),
                      Utils::score_x, Utils::score_y);

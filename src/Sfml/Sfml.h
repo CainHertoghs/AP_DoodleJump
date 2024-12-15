@@ -55,6 +55,8 @@ public:
 
   void renderBGTile(float x, float y);
 
+    void renderBonus(float x, float y, BonusType type);
+
 private:
   Sfml();
 

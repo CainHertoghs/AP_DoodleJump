@@ -22,7 +22,7 @@ public:
 
   virtual std::shared_ptr<BGTile> createBGTile(float x, float y) = 0;
 
-  virtual std::shared_ptr<Bonus> createBonus(BonusType bonusType) = 0;
+  virtual std::shared_ptr<Bonus> createBonus(float x, float y, BonusType bonusType) = 0;
 };
 
 #endif // DOODLEJUMP_ENTITYFACTORY_H

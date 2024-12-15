@@ -17,9 +17,12 @@ private:
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>>
       platformTextures;
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>> bgTileTextures;
+  std::unordered_map<std::string, std::unique_ptr<sf::Texture>> bonusTextures;
   std::unique_ptr<sf::Sprite> playerSprite;
   std::unique_ptr<sf::Sprite> platformSprite;
   std::unique_ptr<sf::Sprite> bgTileSprite;
+    std::unique_ptr<sf::Sprite> jetpackSprite;
+    std::unique_ptr<sf::Sprite> springSprite;
 
 public:
   void loadTextures();
@@ -30,6 +33,8 @@ public:
                     sf::RenderWindow &window);
 
   void drawBGTile(float x, float y, sf::RenderWindow &window);
+
+    void drawBonus(float x, float y, BonusType type, sf::RenderWindow &window);
 };
 
 #endif // DOODLEJUMP_DRAW_H

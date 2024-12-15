@@ -3,6 +3,7 @@
 //
 
 #include "Player.h"
+#include <cmath>
 #include "../utils.h"
 
 Player::Player(double width, double height, double x, double y)
@@ -17,10 +18,30 @@ void Player::update(double elapsedTime) {
   setCoordinates(getX() + velocityX * elapsedTime,
                  getY() + velocityY * elapsedTime);
   if (isJumping) {
-    velocityY = jumpSpeed;
-    isJumping = false;
+      if (boost > 0) {
+          // Jump height is proportional to the square of the jump speed
+          velocityY = jumpSpeed * std::sqrt(boost);
+          boost = 0;
+          isJumping = false;
+      } else {
+          velocityY = jumpSpeed;
+          isJumping = false;
+      }
   } else {
-    velocityY += accelerationY * static_cast<float>(elapsedTime);
+      float decelerationTime = elapsedTime;
+      if (usingJetpack) {
+          if (jetpackTime > 5) {
+                usingJetpack = false;
+                jetpackTime = 0;
+          } else if (jetpackTime + elapsedTime > 5) {
+                decelerationTime = jetpackTime + elapsedTime - 5;
+                jetpackTime = 5;
+          } else {
+                decelerationTime = 0;
+                jetpackTime += elapsedTime;
+          }
+      }
+    velocityY += accelerationY * decelerationTime;
   }
 
   if (!horizontalMovement) {
@@ -79,8 +100,19 @@ void Player::reset() {
 bool Player::isUnderScreen() const { return underScreen; }
 
 void Player::updateHitBox() {
-  float NoseRight = !facingLeft ? 0.3 * getWidth() : 0.25 * getWidth();
-  float NoseLeft = facingLeft ? 0.3 * getWidth() : 0.25 * getWidth();
+  float NoseRight = !facingLeft ? 0.25 * getWidth() : 0.20 * getWidth();
+  float NoseLeft = facingLeft ? 0.25 * getWidth() : 0.20 * getWidth();
   setHitBox(getY(), getY() + getHeight(), getX() + NoseLeft,
             getX() + getWidth() - NoseRight);
+}
+
+void Player::useBoost(BonusType type) {
+    switch (type) {
+        case BonusType::JETPACK:
+            boost = Utils::jetpackBoost;
+            break;
+        case BonusType::SPRING:
+            boost = Utils::springBoost;
+            break;
+    }
 }

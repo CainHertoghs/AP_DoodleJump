@@ -38,6 +38,15 @@ void Draw::loadTextures() {
   bgTileTexture->loadFromFile("../assets/" + Utils::bgTileImage);
   bgTileTextures[Utils::bgTileImage] = std::move(bgTileTexture);
   bgTileTextures[Utils::bgTileImage]->setSmooth(true);
+
+    // Load bonus textures
+    std::unique_ptr<sf::Texture> bonusTexture = std::make_unique<sf::Texture>();
+    bonusTexture->loadFromFile("../assets/" + Utils::springImage);
+    bonusTextures[Utils::springImage] = std::move(bonusTexture);
+
+    std::unique_ptr<sf::Texture> bonusTexture2 = std::make_unique<sf::Texture>();
+    bonusTexture2->loadFromFile("../assets/" + Utils::jetpackImage);
+    bonusTextures[Utils::jetpackImage] = std::move(bonusTexture2);
 }
 
 void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
@@ -100,4 +109,25 @@ void Draw::drawBGTile(float x, float y, sf::RenderWindow &window) {
 
   bgTileSprite->setPosition(x, y);
   window.draw(*bgTileSprite);
+}
+
+void Draw::drawBonus(float x, float y, BonusType type, sf::RenderWindow &window) {
+    switch (type) {
+        case BonusType::SPRING:
+            if (springSprite == nullptr) {
+                springSprite = std::make_unique<sf::Sprite>();
+                springSprite->setTexture(*bonusTextures[Utils::springImage]);
+            }
+            springSprite->setPosition(x, y);
+            window.draw(*springSprite);
+            break;
+        case BonusType::JETPACK:
+            if (jetpackSprite == nullptr) {
+                jetpackSprite = std::make_unique<sf::Sprite>();
+                jetpackSprite->setTexture(*bonusTextures[Utils::jetpackImage]);
+            }
+            jetpackSprite->setPosition(x, y);
+            window.draw(*jetpackSprite);
+            break;
+    }
 }

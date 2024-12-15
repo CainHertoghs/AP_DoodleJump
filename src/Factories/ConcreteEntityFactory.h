@@ -16,7 +16,7 @@ public:
 
   std::shared_ptr<BGTile> createBGTile(float x, float y) override;
 
-  std::shared_ptr<Bonus> createBonus(BonusType bonusType) override;
+  std::shared_ptr<Bonus> createBonus(float x, float y, BonusType bonusType) override;
 };
 
 #endif // DOODLEJUMP_CONCRETEENTITYFACTORY_H

@@ -6,6 +6,7 @@
 #define DOODLEJUMP_PLAYER_H
 
 #include "EntityModel.h"
+#include "../Enums/Enums.h"
 
 class Player : public EntityModel {
 private:
@@ -15,6 +16,12 @@ private:
   float accelerationX = 0;
   float velocityY = 0;
   float velocityX = 0;
+  /**
+   * Boost is the amount that the player will jump higher
+   */
+  float boost = 0;
+  float jetpackTime = 0;
+  bool usingJetpack = false;
   bool isJumping = false;
   bool horizontalMovement = false;
   bool underScreen = false;
@@ -42,6 +49,8 @@ public:
   void reset();
 
   bool isUnderScreen() const;
+
+  void useBoost(BonusType type);
 };
 
 #endif // DOODLEJUMP_PLAYER_H

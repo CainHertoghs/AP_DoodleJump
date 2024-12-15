@@ -53,6 +53,10 @@ void horizontalPlatform::update(double elapsedTime) {
   Platform::update(elapsedTime);
   int direction = movingRight ? 1 : -1;
   setCoordinates(getX() + speed * direction * elapsedTime, getY());
+  if (hasBonusOnPlatform()) {
+    getBonus()->setCoordinates(getBonus()->getX() + speed * direction * elapsedTime,
+                               getBonus()->getY());
+  }
   distanceReached += speed * elapsedTime;
   if (distanceReached > Utils::platformMoveDistance || getX() < 0 ||
       getX() + getWidth() > Utils::windowWidth) {
@@ -71,6 +75,9 @@ void verticalPlatform::update(double elapsedTime) {
   Platform::update(elapsedTime);
   int direction = movingDown ? 1 : -1;
   setCoordinates(getX(), getY() + speed * direction * elapsedTime);
+    if (hasBonusOnPlatform()) {
+        getBonus()->setCoordinates(getBonus()->getX(), getBonus()->getY() + speed * direction * elapsedTime);
+    }
   distanceReached += speed * elapsedTime;
   if (distanceReached > Utils::platformMoveDistance || getY() < 0 ||
       getY() + getHeight() > Utils::windowHeight) {
