@@ -22,6 +22,14 @@ void Bonus::updateHitBox() {
 
 bool Bonus::isUnderScreen() const { return underScreen; }
 
+void Bonus::setObsolete() {
+    Obsolete = true;
+}
+
+bool Bonus::isObsolete() const {
+    return Obsolete;
+}
+
 Spring::Spring(double width, double height, double x, double y)
     : Bonus(width, height, x, y) {}
 

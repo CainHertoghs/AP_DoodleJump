@@ -11,6 +11,7 @@
 class Bonus : public EntityModel {
 private:
   bool underScreen = false;
+  bool Obsolete = false;
 
 public:
   Bonus(double width, double height, double x, double y);
@@ -24,6 +25,10 @@ public:
   [[nodiscard]] virtual BonusType getBonusType() const = 0;
 
   [[nodiscard]] bool isUnderScreen() const;
+
+    void setObsolete();
+
+    [[nodiscard]] bool isObsolete() const;
 };
 
 class Spring : public Bonus {

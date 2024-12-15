@@ -161,4 +161,17 @@ void Game::removeObsoleteViews() {
       ++it; // Continue to the next platform if it's not obsolete
     }
   }
+
+    // Iterate through the bonuses vector using an iterator
+    for (auto it = bonuses.begin(); it != bonuses.end();) {
+        if (*it == nullptr) {
+            it = bonuses.erase(
+                it); // Erase the view from the vector and update the iterator
+        } else if ((*it)->hasNoPurpose()) {
+            it = bonuses.erase(
+                it); // Erase the view from the vector and update the iterator
+        } else {
+            ++it; // Continue to the next bonus if it's not obsolete
+        }
+    }
 }

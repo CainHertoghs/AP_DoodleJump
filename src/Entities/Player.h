@@ -38,7 +38,7 @@ public:
 
   void jump();
 
-  bool isFalling() const;
+  [[nodiscard]] bool isFalling() const;
 
   void moveLeft();
 
@@ -48,9 +48,13 @@ public:
 
   void reset();
 
-  bool isUnderScreen() const;
+  [[nodiscard]] bool isUnderScreen() const;
 
   void useBoost(BonusType type);
+
+  [[nodiscard]] bool usingBoost();
+
+  void setNotJumping();
 };
 
 #endif // DOODLEJUMP_PLAYER_H

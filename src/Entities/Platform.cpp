@@ -38,7 +38,12 @@ int Platform::getJumpCount() const { return jumpCount; }
 
 bool Platform::isObsoletePlatform() const { return isObsolete; }
 
-void Platform::setObsolete() { isObsolete = true; }
+void Platform::setObsolete() {
+    isObsolete = true;
+    if (hasBonusOnPlatform()) {
+        getBonus()->setObsolete();
+    }
+}
 
 staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
