@@ -164,6 +164,7 @@ void World::makePlatforms(int amount) {
       }
       bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
       platforms[platforms.size() - 1]->setBonus(bonuses[bonuses.size() - 1]);
+      height -= bonuses[bonuses.size() - 1]->getHeight();
     }
   }
 }
