@@ -26,9 +26,9 @@ public:
 
   [[nodiscard]] bool isUnderScreen() const;
 
-    void setObsolete();
+  void setObsolete();
 
-    [[nodiscard]] bool isObsolete() const;
+  [[nodiscard]] bool isObsolete() const;
 };
 
 class Spring : public Bonus {

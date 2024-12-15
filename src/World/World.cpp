@@ -52,29 +52,33 @@ void World::update(double elapsedTime) {
     if (player->getHitBox().isColliding(platform->getHitBox()) &&
         player->isFalling() &&
         player->getHitBox().bottom < platform->getHitBox().bottom) {
-        if (platform->hasBonusOnPlatform()) {
-            if (player->getHitBox().isColliding(platform->getBonus()->getHitBox()) && !player->usingBoost()) {
-                switch (platform->getBonus()->getBonusType()) {
-                    case BonusType::SPRING:
-                        player->useBoost(BonusType::SPRING);
-                        player->jump();
-                        player->setCoordinates(player->getX(),
-                                               platform->getHitBox().top - player->getHeight());
-                        platform->JumpedOn();
-                        break;
-                    case BonusType::JETPACK:
-                        player->setNotJumping();
-                        player->useBoost(BonusType::JETPACK);
-                        break;
-                }
-                std::find(bonuses.begin(), bonuses.end(), platform->getBonus())->get()->setObsolete();
-            }
-        } else {
+      if (platform->hasBonusOnPlatform()) {
+        if (player->getHitBox().isColliding(
+                platform->getBonus()->getHitBox()) &&
+            !player->usingBoost()) {
+          switch (platform->getBonus()->getBonusType()) {
+          case BonusType::SPRING:
+            player->useBoost(BonusType::SPRING);
             player->jump();
-            player->setCoordinates(player->getX(),
-                                   platform->getHitBox().top - player->getHeight());
+            player->setCoordinates(player->getX(), platform->getHitBox().top -
+                                                       player->getHeight());
             platform->JumpedOn();
+            break;
+          case BonusType::JETPACK:
+            player->setNotJumping();
+            player->useBoost(BonusType::JETPACK);
+            break;
+          }
+          std::find(bonuses.begin(), bonuses.end(), platform->getBonus())
+              ->get()
+              ->setObsolete();
         }
+      } else {
+        player->jump();
+        player->setCoordinates(player->getX(),
+                               platform->getHitBox().top - player->getHeight());
+        platform->JumpedOn();
+      }
     }
     platform->update(elapsedTime);
   }
@@ -101,7 +105,7 @@ void World::update(double elapsedTime) {
       bonuses[i]->removeViews();
       bonuses.erase(bonuses.begin() + i);
     } else {
-        i++;
+      i++;
     }
   }
 
@@ -206,10 +210,10 @@ void World::reset() {
     platforms[i]->removeViews();
     platforms.erase(platforms.begin() + i);
   }
-    for (size_t i = 0; i < bonuses.size();) {
-        bonuses[i]->removeViews();
-        bonuses.erase(bonuses.begin() + i);
-    }
+  for (size_t i = 0; i < bonuses.size();) {
+    bonuses[i]->removeViews();
+    bonuses.erase(bonuses.begin() + i);
+  }
   height = 0;
   player->reset();
   camera->reset();

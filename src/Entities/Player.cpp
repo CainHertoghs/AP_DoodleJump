@@ -30,7 +30,7 @@ void Player::update(double elapsedTime) {
   } else {
     float decelerationTime = elapsedTime;
     if (usingJetpack) {
-        velocityY = jumpSpeed * std::sqrt(boost);
+      velocityY = jumpSpeed * std::sqrt(boost);
       if (jetpackTime > 3) {
         usingJetpack = false;
         jetpackTime = 0;
@@ -122,10 +122,6 @@ void Player::useBoost(BonusType type) {
   }
 }
 
-bool Player::usingBoost() {
-    return boost > 0;
-}
+bool Player::usingBoost() { return boost > 0; }
 
-void Player::setNotJumping() {
-    isJumping = false;
-}
+void Player::setNotJumping() { isJumping = false; }
