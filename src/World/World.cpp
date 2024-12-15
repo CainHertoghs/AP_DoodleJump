@@ -121,7 +121,7 @@ void World::stopHorizontalMovement() { player->stopHorizontalMovement(); }
 void World::makePlatforms(int amount) {
   float averageDistance = (Utils::playerJumpHeight + height) / amount;
   if (averageDistance < Utils::platformheight) {
-      return;
+    return;
   }
   float margin = averageDistance * 0.1;
   float playerJumpHeight = Utils::playerJumpHeight;
