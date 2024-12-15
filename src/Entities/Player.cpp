@@ -3,8 +3,8 @@
 //
 
 #include "Player.h"
-#include <cmath>
 #include "../utils.h"
+#include <cmath>
 
 Player::Player(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {
@@ -18,29 +18,29 @@ void Player::update(double elapsedTime) {
   setCoordinates(getX() + velocityX * elapsedTime,
                  getY() + velocityY * elapsedTime);
   if (isJumping) {
-      if (boost > 0) {
-          // Jump height is proportional to the square of the jump speed
-          velocityY = jumpSpeed * std::sqrt(boost);
-          boost = 0;
-          isJumping = false;
-      } else {
-          velocityY = jumpSpeed;
-          isJumping = false;
-      }
+    if (boost > 0) {
+      // Jump height is proportional to the square of the jump speed
+      velocityY = jumpSpeed * std::sqrt(boost);
+      boost = 0;
+      isJumping = false;
+    } else {
+      velocityY = jumpSpeed;
+      isJumping = false;
+    }
   } else {
-      float decelerationTime = elapsedTime;
-      if (usingJetpack) {
-          if (jetpackTime > 5) {
-                usingJetpack = false;
-                jetpackTime = 0;
-          } else if (jetpackTime + elapsedTime > 5) {
-                decelerationTime = jetpackTime + elapsedTime - 5;
-                jetpackTime = 5;
-          } else {
-                decelerationTime = 0;
-                jetpackTime += elapsedTime;
-          }
+    float decelerationTime = elapsedTime;
+    if (usingJetpack) {
+      if (jetpackTime > 5) {
+        usingJetpack = false;
+        jetpackTime = 0;
+      } else if (jetpackTime + elapsedTime > 5) {
+        decelerationTime = jetpackTime + elapsedTime - 5;
+        jetpackTime = 5;
+      } else {
+        decelerationTime = 0;
+        jetpackTime += elapsedTime;
       }
+    }
     velocityY += accelerationY * decelerationTime;
   }
 
@@ -107,12 +107,12 @@ void Player::updateHitBox() {
 }
 
 void Player::useBoost(BonusType type) {
-    switch (type) {
-        case BonusType::JETPACK:
-            boost = Utils::jetpackBoost;
-            break;
-        case BonusType::SPRING:
-            boost = Utils::springBoost;
-            break;
-    }
+  switch (type) {
+  case BonusType::JETPACK:
+    boost = Utils::jetpackBoost;
+    break;
+  case BonusType::SPRING:
+    boost = Utils::springBoost;
+    break;
+  }
 }

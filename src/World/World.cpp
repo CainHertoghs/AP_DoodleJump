@@ -104,9 +104,9 @@ void World::update(double elapsedTime) {
         bgTile->setCoordinates(bgTile->getX(), bgTile->getY() + deltaY);
       }
       player->setCoordinates(player->getX(), player->getY() + deltaY);
-        for (auto &bonus : bonuses) {
-            bonus->setCoordinates(bonus->getX(), bonus->getY() + deltaY);
-        }
+      for (auto &bonus : bonuses) {
+        bonus->setCoordinates(bonus->getX(), bonus->getY() + deltaY);
+      }
     }
   }
   setDifficulty(score->getScore());
@@ -139,26 +139,28 @@ void World::makePlatforms(int amount) {
 
     // Add bonus if chance is met
     if (Random::getInstance().randNumber(0, 100) < bonusChance) {
-        auto bonusType = Random::getInstance().selectWithChance<BonusType>(
-            {{BonusType::SPRING, 50},
-             {BonusType::JETPACK, 50}});
-        float bonusX;
-        float bonusY;
-        switch (bonusType) {
-            case BonusType::SPRING:
-                bonusX = Random::getInstance().randNumber(
-                        platforms[platforms.size()-1]->getX(), platforms[platforms.size()-1]->getX() + Utils::platformwidth - Utils::springWidth);
-                bonusY = platforms[platforms.size()-1]->getY() - Utils::springHeight;
-                break;
-            case BonusType::JETPACK:
-                bonusX = Random::getInstance().randNumber(
-                        platforms[platforms.size()-1]->getX(), platforms[platforms.size()-1]->getX() + Utils::platformwidth - Utils::jetpackWidth);
-                bonusY = platforms[platforms.size()-1]->getY() - Utils::jetpackHeight;
-                break;
-
-        }
-        bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
-        platforms[platforms.size()-1]->setBonus(bonuses[bonuses.size()-1]);
+      auto bonusType = Random::getInstance().selectWithChance<BonusType>(
+          {{BonusType::SPRING, 50}, {BonusType::JETPACK, 50}});
+      float bonusX;
+      float bonusY;
+      switch (bonusType) {
+      case BonusType::SPRING:
+        bonusX = Random::getInstance().randNumber(
+            platforms[platforms.size() - 1]->getX(),
+            platforms[platforms.size() - 1]->getX() + Utils::platformwidth -
+                Utils::springWidth);
+        bonusY = platforms[platforms.size() - 1]->getY() - Utils::springHeight;
+        break;
+      case BonusType::JETPACK:
+        bonusX = Random::getInstance().randNumber(
+            platforms[platforms.size() - 1]->getX(),
+            platforms[platforms.size() - 1]->getX() + Utils::platformwidth -
+                Utils::jetpackWidth);
+        bonusY = platforms[platforms.size() - 1]->getY() - Utils::jetpackHeight;
+        break;
+      }
+      bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
+      platforms[platforms.size() - 1]->setBonus(bonuses[bonuses.size() - 1]);
     }
   }
 }
@@ -180,7 +182,7 @@ void World::reset() {
                          {PlatformType::HORIZONTAL, 0},
                          {PlatformType::VERTICAL, 0},
                          {PlatformType::TEMPORARY, 0}};
-    bonusChance = 0;
+  bonusChance = 0;
   createWorld();
 }
 
@@ -233,6 +235,6 @@ void World::setDifficulty(int score) {
   }
 
   if (bonusChance < Utils::maxBonusChance) {
-      bonusChance = (int) (score / 1000);
+    bonusChance = (int)(score / 1000);
   }
 }

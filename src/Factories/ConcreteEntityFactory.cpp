@@ -9,9 +9,9 @@
 #include "../Entities/Player.h"
 #include "../Game/Game.h"
 #include "../Views/BGTileView.h"
+#include "../Views/BonusView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
-#include "../Views/BonusView.h"
 #include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
@@ -73,19 +73,21 @@ std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
   return bgTile;
 }
 
-std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(float x, float y, BonusType bonusType) {
-    std::shared_ptr<Bonus> bonus;
-    std::shared_ptr<BonusView> bonusView = std::make_shared<BonusView>(bonusType);
-    Game::getInstance().addBonusView(bonusView);
+std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(float x, float y,
+                                                          BonusType bonusType) {
+  std::shared_ptr<Bonus> bonus;
+  std::shared_ptr<BonusView> bonusView = std::make_shared<BonusView>(bonusType);
+  Game::getInstance().addBonusView(bonusView);
   switch (bonusType) {
   case SPRING:
-      bonus = std::make_shared<Spring>(Utils::platformwidth, Utils::platformheight, x, y);
-        bonus->addView(bonusView);
-        bonus->updateViews();
-        return bonus;
-  case JETPACK:
-    bonus =  std::make_shared<Jetpack>(Utils::platformwidth,
+    bonus = std::make_shared<Spring>(Utils::platformwidth,
                                      Utils::platformheight, x, y);
+    bonus->addView(bonusView);
+    bonus->updateViews();
+    return bonus;
+  case JETPACK:
+    bonus = std::make_shared<Jetpack>(Utils::platformwidth,
+                                      Utils::platformheight, x, y);
     bonus->addView(bonusView);
     bonus->updateViews();
     return bonus;

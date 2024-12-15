@@ -52,5 +52,5 @@ Sfml::Sfml() {
 void Sfml::renderBGTile(float x, float y) { draw->drawBGTile(x, y, window); }
 
 void Sfml::renderBonus(float x, float y, BonusType type) {
-    draw->drawBonus(x, y, type, window);
+  draw->drawBonus(x, y, type, window);
 }

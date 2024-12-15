@@ -21,8 +21,8 @@ private:
   std::unique_ptr<sf::Sprite> playerSprite;
   std::unique_ptr<sf::Sprite> platformSprite;
   std::unique_ptr<sf::Sprite> bgTileSprite;
-    std::unique_ptr<sf::Sprite> jetpackSprite;
-    std::unique_ptr<sf::Sprite> springSprite;
+  std::unique_ptr<sf::Sprite> jetpackSprite;
+  std::unique_ptr<sf::Sprite> springSprite;
 
 public:
   void loadTextures();
@@ -34,7 +34,7 @@ public:
 
   void drawBGTile(float x, float y, sf::RenderWindow &window);
 
-    void drawBonus(float x, float y, BonusType type, sf::RenderWindow &window);
+  void drawBonus(float x, float y, BonusType type, sf::RenderWindow &window);
 };
 
 #endif // DOODLEJUMP_DRAW_H

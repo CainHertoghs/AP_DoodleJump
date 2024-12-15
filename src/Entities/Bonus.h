@@ -5,12 +5,13 @@
 #ifndef DOODLEJUMP_BONUS_H
 #define DOODLEJUMP_BONUS_H
 
-#include "EntityModel.h"
 #include "../Enums/Enums.h"
+#include "EntityModel.h"
 
 class Bonus : public EntityModel {
 private:
-    bool underScreen = false;
+  bool underScreen = false;
+
 public:
   Bonus(double width, double height, double x, double y);
 
@@ -22,14 +23,14 @@ public:
 
   [[nodiscard]] virtual BonusType getBonusType() const = 0;
 
-    [[nodiscard]] bool isUnderScreen() const;
+  [[nodiscard]] bool isUnderScreen() const;
 };
 
 class Spring : public Bonus {
 public:
   Spring(double width, double height, double x, double y);
 
-    [[nodiscard]] BonusType getBonusType() const override;
+  [[nodiscard]] BonusType getBonusType() const override;
 
   ~Spring() override = default;
 };
@@ -38,7 +39,7 @@ class Jetpack : public Bonus {
 public:
   Jetpack(double width, double height, double x, double y);
 
-    [[nodiscard]] BonusType getBonusType() const override;
+  [[nodiscard]] BonusType getBonusType() const override;
 
   ~Jetpack() override = default;
 };

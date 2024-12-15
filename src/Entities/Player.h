@@ -5,8 +5,8 @@
 #ifndef DOODLEJUMP_PLAYER_H
 #define DOODLEJUMP_PLAYER_H
 
-#include "EntityModel.h"
 #include "../Enums/Enums.h"
+#include "EntityModel.h"
 
 class Player : public EntityModel {
 private:
