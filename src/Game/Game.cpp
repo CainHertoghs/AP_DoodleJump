@@ -43,11 +43,11 @@ void Game::run() {
   bool rightReleased = true;
   bool leftReleased = true;
   while (sfml.window.isOpen()) {
-        if (static_cast<double>(Stopwatch::getInstance()
-                                    .getDuration<std::chrono::nanoseconds>()
-                                    .count()) <= minimumFrameTime) {
-          continue;
-        }
+    if (static_cast<double>(Stopwatch::getInstance()
+                                .getDuration<std::chrono::nanoseconds>()
+                                .count()) <= minimumFrameTime) {
+      continue;
+    }
     auto elapsedTime =
         Stopwatch::getInstance().getDuration<std::chrono::nanoseconds>();
     Stopwatch::getInstance().reset();
