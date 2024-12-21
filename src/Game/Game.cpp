@@ -35,7 +35,7 @@ void Game::run() {
 
   // Set up the world
   World &world = World::getInstance();
-    world.attachScore(score);
+  world.attachScore(score);
   world.createWorld();
 
   bool right = false;
@@ -43,11 +43,11 @@ void Game::run() {
   bool rightReleased = true;
   bool leftReleased = true;
   while (sfml.window.isOpen()) {
-//    if (static_cast<double>(Stopwatch::getInstance()
-//                                .getDuration<std::chrono::nanoseconds>()
-//                                .count()) <= minimumFrameTime) {
-//      continue;
-//    }
+    //    if (static_cast<double>(Stopwatch::getInstance()
+    //                                .getDuration<std::chrono::nanoseconds>()
+    //                                .count()) <= minimumFrameTime) {
+    //      continue;
+    //    }
     auto elapsedTime =
         Stopwatch::getInstance().getDuration<std::chrono::nanoseconds>();
     Stopwatch::getInstance().reset();
@@ -115,14 +115,19 @@ void Game::run() {
     }
 
     // Render the score
-    sfml.renderScore("Score: " + std::to_string(static_cast<int>(score->getScore())),
+    sfml.renderScore("Score: " +
+                         std::to_string(static_cast<int>(score->getScore())),
                      Utils::score_x, Utils::score_y);
 
     // Render the high score
-    sfml.renderScore("Highscore: " + std::to_string(static_cast<int>(score->getHighScore())),
-                     Utils::highScore_x, Utils::highScore_y);
+    sfml.renderScore(
+        "Highscore: " + std::to_string(static_cast<int>(score->getHighScore())),
+        Utils::highScore_x, Utils::highScore_y);
 
-    sfml.renderFps("FPS: " + std::to_string(static_cast<int>(1.0 / (elapsedTime.count() / 1000000000.0)) + 1));
+    sfml.renderFps(
+        "FPS: " +
+        std::to_string(
+            static_cast<int>(1.0 / (elapsedTime.count() / 1000000000.0)) + 1));
 
     if (player) {
       sfml.renderPlayer(player->getX(), player->getY());

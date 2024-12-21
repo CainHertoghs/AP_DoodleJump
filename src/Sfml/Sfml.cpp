@@ -56,21 +56,21 @@ void Sfml::renderBonus(float x, float y, BonusType type) {
 }
 
 void Sfml::renderFps(const std::string &fps) {
-    if (!fontLoaded) {
-        if (!font.loadFromFile("../assets/arial.ttf")) {
-            throw std::runtime_error("Could not load font");
-        }
-        fontLoaded = true;
+  if (!fontLoaded) {
+    if (!font.loadFromFile("../assets/arial.ttf")) {
+      throw std::runtime_error("Could not load font");
     }
+    fontLoaded = true;
+  }
 
-    sf::Text text;
-    text.setFont(font);
-    text.setString(fps);
-    text.setCharacterSize(24);
-    text.setFillColor(sf::Color::Yellow);
-    text.setOutlineColor(sf::Color::Black);
-    text.setOutlineThickness(1);
-    text.setPosition(330, 20);
+  sf::Text text;
+  text.setFont(font);
+  text.setString(fps);
+  text.setCharacterSize(24);
+  text.setFillColor(sf::Color::Yellow);
+  text.setOutlineColor(sf::Color::Black);
+  text.setOutlineThickness(1);
+  text.setPosition(330, 20);
 
-    window.draw(text);
+  window.draw(text);
 }

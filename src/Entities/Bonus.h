@@ -41,7 +41,7 @@ public:
 
   ~Spring() override = default;
 
-    void bonusUsed() override;
+  void bonusUsed() override;
 };
 
 class Jetpack : public Bonus {
@@ -52,7 +52,7 @@ public:
 
   ~Jetpack() override = default;
 
-    void bonusUsed() override;
+  void bonusUsed() override;
 };
 
 #endif // DOODLEJUMP_BONUS_H

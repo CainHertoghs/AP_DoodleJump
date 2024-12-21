@@ -31,15 +31,11 @@ Spring::Spring(double width, double height, double x, double y)
 
 BonusType Spring::getBonusType() const { return BonusType::SPRING; }
 
-void Spring::bonusUsed() {
-    notify(Utils::springScoreChange);
-}
+void Spring::bonusUsed() { notify(Utils::springScoreChange); }
 
 Jetpack::Jetpack(double width, double height, double x, double y)
     : Bonus(width, height, x, y) {}
 
 BonusType Jetpack::getBonusType() const { return BonusType::JETPACK; }
 
-void Jetpack::bonusUsed() {
-    notify(Utils::jetpackScoreChange);
-}
+void Jetpack::bonusUsed() { notify(Utils::jetpackScoreChange); }

@@ -5,11 +5,11 @@
 #ifndef DOODLEJUMP_CAMERA_H
 #define DOODLEJUMP_CAMERA_H
 
-#include "../utils.h"
 #include "../Entities/Subject.h"
+#include "../utils.h"
 #include <memory>
 
-class Camera : public Subject{
+class Camera : public Subject {
 private:
   float height = Utils::windowHeight / 2.0;
 

@@ -52,7 +52,7 @@ public:
 
   ~staticPlatform() override = default;
 
-    void JumpedOn() override;
+  void JumpedOn() override;
 };
 
 class horizontalPlatform : public Platform {
@@ -84,7 +84,7 @@ public:
 
   void update(double elapsedTime) override;
 
-    void JumpedOn() override;
+  void JumpedOn() override;
 };
 
 class temporaryPlatform : public Platform {

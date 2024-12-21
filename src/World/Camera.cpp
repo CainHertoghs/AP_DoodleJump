@@ -8,7 +8,7 @@
 float Camera::getDeltaY(float playerY) {
   float delta = height - playerY;
   if (delta > 0) {
-      notify(delta);
+    notify(delta);
     return delta;
   }
   return 0;

@@ -35,9 +35,7 @@ void Platform::updateHitBox() {
   setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
-void Platform::JumpedOn() {
-    jumpCount++;
-}
+void Platform::JumpedOn() { jumpCount++; }
 
 int Platform::getJumpCount() const { return jumpCount; }
 
@@ -54,10 +52,10 @@ staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
 
 void staticPlatform::JumpedOn() {
-    Platform::JumpedOn();
-    if (getJumpCount() > 1) {
-        notify(-Utils::staticPlatformScoreChange);
-    }
+  Platform::JumpedOn();
+  if (getJumpCount() > 1) {
+    notify(-Utils::staticPlatformScoreChange);
+  }
 }
 
 horizontalPlatform::horizontalPlatform(double width, double height, double x,
@@ -84,10 +82,10 @@ void horizontalPlatform::update(double elapsedTime) {
 }
 
 void horizontalPlatform::JumpedOn() {
-    Platform::JumpedOn();
-    if (getJumpCount() > 1) {
-        notify(-Utils::horizontalPlatformScoreChange);
-    }
+  Platform::JumpedOn();
+  if (getJumpCount() > 1) {
+    notify(-Utils::horizontalPlatformScoreChange);
+  }
 }
 
 verticalPlatform::verticalPlatform(double width, double height, double x,
@@ -114,10 +112,10 @@ void verticalPlatform::update(double elapsedTime) {
 }
 
 void verticalPlatform::JumpedOn() {
-    Platform::JumpedOn();
-    if (getJumpCount() > 1) {
-        notify(-Utils::verticalPlatformScoreChange);
-    }
+  Platform::JumpedOn();
+  if (getJumpCount() > 1) {
+    notify(-Utils::verticalPlatformScoreChange);
+  }
 }
 
 temporaryPlatform::temporaryPlatform(double width, double height, double x,

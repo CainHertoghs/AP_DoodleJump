@@ -53,8 +53,8 @@ void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
   if (playerSprite == nullptr) {
     playerSprite = std::make_unique<sf::Sprite>();
     playerSprite->setTexture(*playerTextures[Utils::playerImageLeft]);
-      playerSprite->setTextureRect(
-              sf::IntRect(0, 0, Utils::playerWidth, Utils::playerHeight));
+    playerSprite->setTextureRect(
+        sf::IntRect(0, 0, Utils::playerWidth, Utils::playerHeight));
   }
   playerSprite->setPosition(x, y);
   window.draw(*playerSprite);
