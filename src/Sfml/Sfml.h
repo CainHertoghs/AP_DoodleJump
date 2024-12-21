@@ -57,6 +57,8 @@ public:
 
   void renderBonus(float x, float y, BonusType type);
 
+  void renderFps(const std::string &fps);
+
 private:
   Sfml();
 

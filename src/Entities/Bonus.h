@@ -22,6 +22,8 @@ public:
 
   virtual ~Bonus() = default;
 
+  virtual void bonusUsed() = 0;
+
   [[nodiscard]] virtual BonusType getBonusType() const = 0;
 
   [[nodiscard]] bool isUnderScreen() const;
@@ -38,6 +40,8 @@ public:
   [[nodiscard]] BonusType getBonusType() const override;
 
   ~Spring() override = default;
+
+    void bonusUsed() override;
 };
 
 class Jetpack : public Bonus {
@@ -47,6 +51,8 @@ public:
   [[nodiscard]] BonusType getBonusType() const override;
 
   ~Jetpack() override = default;
+
+    void bonusUsed() override;
 };
 
 #endif // DOODLEJUMP_BONUS_H

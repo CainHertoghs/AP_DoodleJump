@@ -18,9 +18,9 @@
  */
 class Score : public Observer {
 private:
-  int score;
+  double score;
 
-  int highScore;
+  double highScore;
 
 public:
   Score();
@@ -31,13 +31,13 @@ public:
    * @brief Get the current score
    * @return The current score
    */
-  [[nodiscard]] int getScore() const;
+  [[nodiscard]] double getScore() const;
 
   /**
    * @brief Increase the score by a certain amount
    * @param amount The amount to increase the score by
    */
-  void increaseScore(int amount);
+  void increaseScore(double amount);
 
   /**
    * @brief Reset the score
@@ -48,20 +48,20 @@ public:
    * @brief Get the high score
    * @return The high score
    */
-  [[nodiscard]] int getHighScore() const;
+  [[nodiscard]] double getHighScore() const;
 
   /**
    * @brief Set the score
    * @param i The score to set
    */
-  void setScore(int i);
+  void setScore(double i);
 
   /**
    * @brief Reset the high score
    */
   void resetHighScore();
 
-  void update(int scoreChange) override;
+  void update(double scoreChange) override;
 };
 
 #endif // DOODLEJUMP_SCORE_H

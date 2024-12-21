@@ -6,9 +6,10 @@
 #define DOODLEJUMP_CAMERA_H
 
 #include "../utils.h"
+#include "../Entities/Subject.h"
 #include <memory>
 
-class Camera {
+class Camera : public Subject{
 private:
   float height = Utils::windowHeight / 2.0;
 
@@ -16,7 +17,7 @@ public:
   Camera() = default;
   ~Camera() = default;
 
-  [[nodiscard]] float getDeltaY(float playerY) const;
+  [[nodiscard]] float getDeltaY(float playerY);
 
   void reset();
 };

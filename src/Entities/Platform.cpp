@@ -23,6 +23,9 @@ void Platform::update(double elapsedTime) {
   updateHitBox();
   if (isUnderScreen()) {
     isObsolete = true;
+    if (hasBonusOnPlatform()) {
+      getBonus()->setObsolete();
+    }
   }
 }
 
@@ -32,7 +35,9 @@ void Platform::updateHitBox() {
   setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
-void Platform::JumpedOn() { jumpCount++; }
+void Platform::JumpedOn() {
+    jumpCount++;
+}
 
 int Platform::getJumpCount() const { return jumpCount; }
 
@@ -47,6 +52,13 @@ void Platform::setObsolete() {
 
 staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
+
+void staticPlatform::JumpedOn() {
+    Platform::JumpedOn();
+    if (getJumpCount() > 1) {
+        notify(-Utils::staticPlatformScoreChange);
+    }
+}
 
 horizontalPlatform::horizontalPlatform(double width, double height, double x,
                                        double y)
@@ -71,6 +83,13 @@ void horizontalPlatform::update(double elapsedTime) {
   }
 }
 
+void horizontalPlatform::JumpedOn() {
+    Platform::JumpedOn();
+    if (getJumpCount() > 1) {
+        notify(-Utils::horizontalPlatformScoreChange);
+    }
+}
+
 verticalPlatform::verticalPlatform(double width, double height, double x,
                                    double y)
     : Platform(width, height, x, y) {
@@ -92,6 +111,13 @@ void verticalPlatform::update(double elapsedTime) {
     movingDown = !movingDown;
     distanceReached = 0;
   }
+}
+
+void verticalPlatform::JumpedOn() {
+    Platform::JumpedOn();
+    if (getJumpCount() > 1) {
+        notify(-Utils::verticalPlatformScoreChange);
+    }
 }
 
 temporaryPlatform::temporaryPlatform(double width, double height, double x,

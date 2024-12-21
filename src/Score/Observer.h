@@ -7,7 +7,7 @@
 
 class Observer {
 public:
-  virtual void update(int scoreChange) = 0;
+  virtual void update(double scoreChange) = 0;
   virtual ~Observer() = default;
 };
 

@@ -5,9 +5,10 @@
 #include "Camera.h"
 #include "../Views/PlayerView.h"
 
-float Camera::getDeltaY(float playerY) const {
+float Camera::getDeltaY(float playerY) {
   float delta = height - playerY;
   if (delta > 0) {
+      notify(delta);
     return delta;
   }
   return 0;

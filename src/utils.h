@@ -14,8 +14,7 @@ const float score_y = 10;
 const float score_x = 10;
 const float highScore_x = 10;
 const float highScore_y = 40;
-const int font_size = 20;
-const int fps = 60;
+const int fps = 240;
 
 const std::string bgTileImage = "bgTile.png";
 const float bgTileHeight = 800;
@@ -60,6 +59,14 @@ const float springHeight = 12;
 const float jetpackWidth = 26;
 const float jetpackHeight = 36;
 const int maxBonusChance = 5;
+
+const double staticPlatformScoreChange = 20;
+const double horizontalPlatformScoreChange = 25;
+const double verticalPlatformScoreChange = 1;
+
+const double jetpackScoreChange = 1000;
+const double springScoreChange = 2000;
+
 } // namespace Utils
 
 #endif // DOODLEJUMP_UTILS_H

@@ -6,9 +6,9 @@
 #include <fstream>
 #include <iostream>
 
-int Score::getScore() const { return score; }
+double Score::getScore() const { return score; }
 
-void Score::increaseScore(int amount) {
+void Score::increaseScore(double amount) {
   score += amount;
   if (score > highScore) {
     highScore = score;
@@ -17,9 +17,9 @@ void Score::increaseScore(int amount) {
 
 void Score::reset() { score = 0; }
 
-int Score::getHighScore() const { return highScore; }
+double Score::getHighScore() const { return highScore; }
 
-void Score::setScore(int i) {
+void Score::setScore(double i) {
   this->score = i;
   if (score > highScore) {
     highScore = score;
@@ -54,4 +54,4 @@ void Score::resetHighScore() {
   }
 }
 
-void Score::update(int scoreChange) { increaseScore(scoreChange); }
+void Score::update(double scoreChange) { increaseScore(scoreChange); }

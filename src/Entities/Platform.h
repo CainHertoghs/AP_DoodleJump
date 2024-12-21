@@ -51,6 +51,8 @@ public:
   staticPlatform(double width, double height, double x, double y);
 
   ~staticPlatform() override = default;
+
+    void JumpedOn() override;
 };
 
 class horizontalPlatform : public Platform {
@@ -65,6 +67,8 @@ public:
   ~horizontalPlatform() override = default;
 
   void update(double elapsedTime) override;
+
+  void JumpedOn() override;
 };
 
 class verticalPlatform : public Platform {
@@ -79,6 +83,8 @@ public:
   ~verticalPlatform() override = default;
 
   void update(double elapsedTime) override;
+
+    void JumpedOn() override;
 };
 
 class temporaryPlatform : public Platform {

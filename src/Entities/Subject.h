@@ -7,15 +7,17 @@
 
 #include "../Score/Observer.h"
 #include <vector>
+#include <memory>
 
 class Subject {
 private:
-  std::vector<Observer *> observers;
-
+  std::vector<std::shared_ptr<Observer>> observers;
 public:
-  void attach(Observer *observer);
+  void attach(const std::shared_ptr<Observer>& observer);
 
-  void detach(Observer *observer);
+  void detach(const std::shared_ptr<Observer>& observer);
+
+    void notify(double scoreChange);
 };
 
 #endif // DOODLEJUMP_SUBJECT_H

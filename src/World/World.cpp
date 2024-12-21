@@ -23,6 +23,7 @@ World &World::getInstance() {
 void World::createWorld() {
   platforms.push_back(factory->createPlatform(
       Utils::platformStartX, Utils::platformStartY, PlatformType::STATIC));
+  platforms.front()->attach(score);
   height = Utils::platformStartY;
   int offscreenPlatformCount =
       static_cast<int>(Utils::startPlatformCount *
@@ -69,9 +70,8 @@ void World::update(double elapsedTime) {
             player->useBoost(BonusType::JETPACK);
             break;
           }
-          std::find(bonuses.begin(), bonuses.end(), platform->getBonus())
-              ->get()
-              ->setObsolete();
+          platform->getBonus()->bonusUsed();
+          platform->getBonus()->setObsolete();
         }
       } else {
         player->jump();
@@ -86,6 +86,7 @@ void World::update(double elapsedTime) {
   for (size_t i = 0; i < platforms.size();) {
     if (platforms[i]->isObsoletePlatform()) {
       platforms[i]->removeViews();
+      platforms[i]->detach(score);
       platforms.erase(platforms.begin() + i);
     } else {
       i++;
@@ -103,6 +104,7 @@ void World::update(double elapsedTime) {
   for (size_t i = 0; i < bonuses.size();) {
     if (bonuses[i]->isUnderScreen() || bonuses[i]->isObsolete()) {
       bonuses[i]->removeViews();
+        bonuses[i]->detach(score);
       bonuses.erase(bonuses.begin() + i);
     } else {
       i++;
@@ -128,7 +130,6 @@ void World::update(double elapsedTime) {
         makePlatforms(platformCount - (int)platforms.size());
       }
       height += deltaY;
-      score->update((int)deltaY);
       for (auto &platform : platforms) {
         platform->setCoordinates(platform->getX(), platform->getY() + deltaY);
       }
@@ -156,7 +157,6 @@ void World::makePlatforms(int amount) {
     return;
   }
   float margin = averageDistance * 0.1;
-  float playerJumpHeight = Utils::playerJumpHeight;
   if (averageDistance + margin > Utils::playerJumpHeight) {
     averageDistance = Utils::playerJumpHeight;
     margin = 0;
@@ -170,6 +170,7 @@ void World::makePlatforms(int amount) {
         platformTypeChances);
     platforms.push_back(factory->createPlatform(
         nextPlatformX, height - nextPlatformYDelta, type));
+    platforms.back()->attach(score);
     height -= nextPlatformYDelta;
 
     // Add bonus if chance is met
@@ -195,6 +196,7 @@ void World::makePlatforms(int amount) {
         break;
       }
       bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
+      bonuses.back()->attach(score);
       platforms[platforms.size() - 1]->setBonus(bonuses[bonuses.size() - 1]);
       height -= bonuses[bonuses.size() - 1]->getHeight();
     }
@@ -203,15 +205,18 @@ void World::makePlatforms(int amount) {
 
 void World::attachScore(const std::shared_ptr<Score> &score) {
   this->score = score;
+  camera->attach(score);
 }
 
 void World::reset() {
     while (!platforms.empty()) {
         platforms[0]->removeViews();
+        platforms[0]->detach(score);
         platforms.erase(platforms.begin());
     }
     while (!bonuses.empty()) {
         bonuses[0]->removeViews();
+        bonuses[0]->detach(score);
         bonuses.erase(bonuses.begin());
     }
     while (!bgTiles.empty()) {
