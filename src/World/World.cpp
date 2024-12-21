@@ -206,14 +206,18 @@ void World::attachScore(const std::shared_ptr<Score> &score) {
 }
 
 void World::reset() {
-  for (size_t i = 0; i < platforms.size();) {
-    platforms[i]->removeViews();
-    platforms.erase(platforms.begin() + i);
-  }
-  for (size_t i = 0; i < bonuses.size();) {
-    bonuses[i]->removeViews();
-    bonuses.erase(bonuses.begin() + i);
-  }
+    while (!platforms.empty()) {
+        platforms[0]->removeViews();
+        platforms.erase(platforms.begin());
+    }
+    while (!bonuses.empty()) {
+        bonuses[0]->removeViews();
+        bonuses.erase(bonuses.begin());
+    }
+    while (!bgTiles.empty()) {
+        bgTiles[0]->removeViews();
+        bgTiles.erase(bgTiles.begin());
+    }
   height = 0;
   player->reset();
   camera->reset();
