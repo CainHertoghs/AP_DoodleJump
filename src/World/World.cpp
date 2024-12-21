@@ -104,7 +104,7 @@ void World::update(double elapsedTime) {
   for (size_t i = 0; i < bonuses.size();) {
     if (bonuses[i]->isUnderScreen() || bonuses[i]->isObsolete()) {
       bonuses[i]->removeViews();
-        bonuses[i]->detach(score);
+      bonuses[i]->detach(score);
       bonuses.erase(bonuses.begin() + i);
     } else {
       i++;
@@ -209,20 +209,20 @@ void World::attachScore(const std::shared_ptr<Score> &score) {
 }
 
 void World::reset() {
-    while (!platforms.empty()) {
-        platforms[0]->removeViews();
-        platforms[0]->detach(score);
-        platforms.erase(platforms.begin());
-    }
-    while (!bonuses.empty()) {
-        bonuses[0]->removeViews();
-        bonuses[0]->detach(score);
-        bonuses.erase(bonuses.begin());
-    }
-    while (!bgTiles.empty()) {
-        bgTiles[0]->removeViews();
-        bgTiles.erase(bgTiles.begin());
-    }
+  while (!platforms.empty()) {
+    platforms[0]->removeViews();
+    platforms[0]->detach(score);
+    platforms.erase(platforms.begin());
+  }
+  while (!bonuses.empty()) {
+    bonuses[0]->removeViews();
+    bonuses[0]->detach(score);
+    bonuses.erase(bonuses.begin());
+  }
+  while (!bgTiles.empty()) {
+    bgTiles[0]->removeViews();
+    bgTiles.erase(bgTiles.begin());
+  }
   height = 0;
   player->reset();
   camera->reset();
