@@ -17,10 +17,10 @@ void World::createWorld() {
       Utils::platformStartX, Utils::platformStartY, PlatformType::STATIC));
   platforms.front()->attach(score);
   height = Utils::platformStartY;
-  int offscreenPlatformCount =
-      static_cast<int>(std::round(Utils::startPlatformCount *
-                       (Utils::playerJumpHeight /
-                        (Utils::windowHeight + Utils::playerJumpHeight))));
+  int offscreenPlatformCount = static_cast<int>(
+      std::round(Utils::startPlatformCount *
+                 (Utils::playerJumpHeight /
+                  (Utils::windowHeight + Utils::playerJumpHeight))));
   startPlatformCount = Utils::startPlatformCount + offscreenPlatformCount;
   platformCount = startPlatformCount;
   minPlatformCount = static_cast<int>(std::round(
