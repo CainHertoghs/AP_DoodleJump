@@ -25,7 +25,7 @@ void Game::run() {
 
   // Set up the error handling
   std::string errorMessage;
-  std::string warningMessage = "Score could not be loaded";
+  std::string warningMessage;
 
   // Set up the window
   sfml = std::make_unique<Sfml>();

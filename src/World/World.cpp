@@ -9,7 +9,6 @@
 #include "../Entities/Player.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Random.h"
-#include "../utils.h"
 #include <algorithm>
 #include <thread>
 
@@ -19,13 +18,13 @@ void World::createWorld() {
   platforms.front()->attach(score);
   height = Utils::platformStartY;
   int offscreenPlatformCount =
-      static_cast<int>(Utils::startPlatformCount *
+      static_cast<int>(std::round(Utils::startPlatformCount *
                        (Utils::playerJumpHeight /
-                        (Utils::windowHeight + Utils::playerJumpHeight)));
+                        (Utils::windowHeight + Utils::playerJumpHeight))));
   startPlatformCount = Utils::startPlatformCount + offscreenPlatformCount;
   platformCount = startPlatformCount;
-  minPlatformCount = static_cast<int>(
-      ((height + Utils::playerJumpHeight) / Utils::playerJumpHeight));
+  minPlatformCount = static_cast<int>(std::round(
+      ((height + Utils::playerJumpHeight) / Utils::playerJumpHeight)));
   if (platformCount < minPlatformCount) {
     platformCount = minPlatformCount;
   }
