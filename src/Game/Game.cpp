@@ -196,11 +196,11 @@ void Game::handleEvent(sf::Event event) {
     sfml->window.close();
   }
   if (event.type == sf::Event::KeyPressed) {
-    if (event.key.code == sf::Keyboard::Left) {
+    if (event.key.code == sf::Keyboard::Left || event.key.code == sf::Keyboard::A) {
       leftReleased = false;
       left = true;
       right = false;
-    } else if (event.key.code == sf::Keyboard::Right) {
+    } else if (event.key.code == sf::Keyboard::Right || event.key.code == sf::Keyboard::D) {
       rightReleased = false;
       right = true;
       left = false;
@@ -208,7 +208,7 @@ void Game::handleEvent(sf::Event event) {
   }
 
   if (event.type == sf::Event::KeyReleased) {
-    if (event.key.code == sf::Keyboard::Left) {
+    if (event.key.code == sf::Keyboard::Left || event.key.code == sf::Keyboard::A) {
       leftReleased = true;
       left = false;
       if (rightReleased) {
@@ -216,7 +216,7 @@ void Game::handleEvent(sf::Event event) {
       } else {
         right = true;
       }
-    } else if (event.key.code == sf::Keyboard::Right) {
+    } else if (event.key.code == sf::Keyboard::Right || event.key.code == sf::Keyboard::D) {
       rightReleased = true;
       right = false;
       if (leftReleased) {

@@ -9,8 +9,11 @@ Bonus::Bonus(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {}
 
 void Bonus::update(double elapsedTime) {
+    // update the views and hitbox
   updateViews();
   updateHitBox();
+
+  // check if the bonus is under the screen
   if (getY() > Utils::windowHeight) {
     underScreen = true;
   }

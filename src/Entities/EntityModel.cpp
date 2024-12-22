@@ -4,10 +4,6 @@
 
 #include "EntityModel.h"
 
-void EntityModel::setWidth(double width) { this->width = width; }
-
-void EntityModel::setHeight(double height) { this->height = height; }
-
 void EntityModel::setCoordinates(double x, double y) {
   this->x = x;
   this->y = y;
@@ -29,10 +25,12 @@ void EntityModel::addView(const std::shared_ptr<EntityView> &view) {
 }
 
 void EntityModel::removeViews() {
+    // Set the view to obsolete so the game loop can remove it
   for (const auto &view : views) {
     view->remove();
   }
-  views.clear();
+
+  views.clear(); // Clear the views vector
 }
 
 void EntityModel::updateViews() {
@@ -42,13 +40,6 @@ void EntityModel::updateViews() {
 }
 
 const EntityHitBox &EntityModel::getHitBox() const { return hitBox; }
-
-std::shared_ptr<EntityView> EntityModel::getView() const {
-  if (views.empty()) {
-    return nullptr;
-  }
-  return views[0];
-}
 
 void EntityModel::setHitBox(double top, double bottom, double left,
                             double right) {
