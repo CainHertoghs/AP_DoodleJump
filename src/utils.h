@@ -60,12 +60,12 @@ const float jetpackWidth = 26;
 const float jetpackHeight = 36;
 const int maxBonusChance = 5;
 
-const double staticPlatformScoreChange = 20;
-const double horizontalPlatformScoreChange = 25;
-const double verticalPlatformScoreChange = 1;
+const double staticPlatformScoreChange = 50;
+const double horizontalPlatformScoreChange = 100;
+const double verticalPlatformScoreChange = 20;
 
-const double jetpackScoreChange = 1000;
-const double springScoreChange = 2000;
+const double jetpackScoreChange = 200;
+const double springScoreChange = 100;
 
 } // namespace Utils
 
