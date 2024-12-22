@@ -25,7 +25,7 @@ private:
 public:
   Score();
 
-  ~Score() override;
+  ~Score() override = default;
 
   /**
    * @brief Get the current score
@@ -51,17 +51,15 @@ public:
   [[nodiscard]] double getHighScore() const;
 
   /**
-   * @brief Set the score
-   * @param i The score to set
-   */
-  void setScore(double i);
-
-  /**
    * @brief Reset the high score
    */
   void resetHighScore();
 
   void update(double scoreChange) override;
+
+  void loadHighScore();
+
+    void saveHighScore();
 };
 
 #endif // DOODLEJUMP_SCORE_H

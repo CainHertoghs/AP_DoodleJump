@@ -11,6 +11,8 @@
  */
 
 #include "../Enums/Enums.h"
+#include "Camera.h"
+#include "../Factories/ConcreteEntityFactory.h"
 #include <chrono>
 #include <memory>
 #include <unordered_map>
@@ -20,8 +22,6 @@ class Player;
 class Platform;
 class Bonus;
 class BGTile;
-class Camera;
-class ConcreteEntityFactory;
 class Score;
 
 /**
@@ -30,8 +30,6 @@ class Score;
  */
 class World {
 private:
-  World();
-  ~World() = default;
   std::shared_ptr<Player> player;
   std::vector<std::shared_ptr<Platform>> platforms;
   std::vector<std::shared_ptr<Bonus>> bonuses;
@@ -57,14 +55,8 @@ private:
       {PlatformType::TEMPORARY, 0}};
 
 public:
-  /**
-   * @brief Get the instance of the World class
-   * @return The instance of the World class
-   */
-  static World &getInstance();
-
-  World(const World &) = delete;
-  World &operator=(const World &) = delete;
+    World();
+    ~World() = default;
 
   void createWorld();
 

@@ -7,18 +7,11 @@
 #include "../Entities/Bonus.h"
 #include "../Entities/Platform.h"
 #include "../Entities/Player.h"
-#include "../Factories/ConcreteEntityFactory.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Random.h"
 #include "../utils.h"
-#include "Camera.h"
 #include <algorithm>
 #include <thread>
-
-World &World::getInstance() {
-  static World instance;
-  return instance;
-}
 
 void World::createWorld() {
   platforms.push_back(factory->createPlatform(

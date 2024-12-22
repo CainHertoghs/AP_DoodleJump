@@ -12,6 +12,7 @@
 
 #include "../Enums/Enums.h"
 #include <SFML/Graphics.hpp>
+#include "Draw.h"
 #include <memory>
 
 class Draw;
@@ -22,15 +23,6 @@ class Draw;
  */
 class Sfml {
 public:
-  /**
-   * @brief Get the instance of the Sfml class
-   * @return The instance of the Sfml class
-   */
-  static Sfml &getInstance();
-
-  Sfml(const Sfml &) = delete;
-
-  Sfml &operator=(const Sfml &) = delete;
 
   /**
    * @brief Create a window
@@ -49,6 +41,14 @@ public:
 
   sf::RenderWindow window;
 
+  sf::RenderWindow errorWindow;
+
+    sf::RenderWindow warningWindow;
+
+    void displayError(const std::string &errorMessage);
+
+    void displayWarning(const std::string &warningMessage);
+
   void renderPlayer(float x, float y);
 
   void renderPlatform(float x, float y, PlatformType type);
@@ -59,11 +59,13 @@ public:
 
   void renderFps(const std::string &fps);
 
+  void loadTextures();
+
+    Sfml();
+
+    ~Sfml() = default;
+
 private:
-  Sfml();
-
-  ~Sfml() = default;
-
   sf::Font font;
 
   bool fontLoaded = false;

@@ -12,6 +12,10 @@
 
 #include <memory>
 #include <vector>
+#include "SFML/Graphics.hpp"
+#include "../Sfml/Sfml.h"
+#include "../World/World.h"
+
 
 class PlayerView;
 
@@ -38,6 +42,15 @@ private:
   std::vector<std::shared_ptr<BonusView>> bonuses;
   std::vector<std::shared_ptr<BGTileView>> bgTiles;
 
+  bool right = false;
+    bool left = false;
+    bool rightReleased = true;
+    bool leftReleased = true;
+
+    std::unique_ptr<Sfml> sfml = nullptr;
+
+    std::unique_ptr<World> world = nullptr;
+
 public:
   /**
    * @brief Get the instance of the Game class
@@ -60,6 +73,8 @@ public:
   void addBGTileView(const std::shared_ptr<BGTileView> &bgTileView);
 
   void removeObsoleteViews();
+
+  void handleEvent(sf::Event event);
 };
 
 #endif // DOODLEJUMP_GAME_H
