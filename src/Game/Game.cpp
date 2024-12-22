@@ -17,7 +17,7 @@ Game &Game::getInstance() {
 }
 
 void Game::run() {
-    // Make sure the stopwatch is reset
+  // Make sure the stopwatch is reset
   Stopwatch::getInstance().reset();
 
   // Calculate the minimum frame time
@@ -32,7 +32,7 @@ void Game::run() {
   try {
     sfml->loadTextures();
   } catch (const std::runtime_error &e) {
-      // Error loading the textures. Game cannot run
+    // Error loading the textures. Game cannot run
     errorMessage = e.what();
   }
   sfml->createWindow(Utils::windowWidth, Utils::windowHeight);
@@ -43,7 +43,7 @@ void Game::run() {
   try {
     score->loadHighScore();
   } catch (const std::runtime_error &e) {
-      // Error loading the high score, show a warning. Game can still run
+    // Error loading the high score, show a warning. Game can still run
     warningMessage = e.what();
   }
 
@@ -53,36 +53,36 @@ void Game::run() {
   world->createWorld();
 
   // Check for errors and warnings
-    if (!errorMessage.empty()) {
-        sfml->window.close();
-        sfml->displayError(errorMessage);
-        while (sfml->errorWindow.isOpen()) {
-            sf::Event event{};
-            while (sfml->errorWindow.pollEvent(event)) {
-                if (event.type == sf::Event::Closed) {
-                    sfml->errorWindow.close();
-                    return;
-                }
-            }
+  if (!errorMessage.empty()) {
+    sfml->window.close();
+    sfml->displayError(errorMessage);
+    while (sfml->errorWindow.isOpen()) {
+      sf::Event event{};
+      while (sfml->errorWindow.pollEvent(event)) {
+        if (event.type == sf::Event::Closed) {
+          sfml->errorWindow.close();
+          return;
         }
+      }
     }
+  }
 
-    // Check for warnings
-    if (!warningMessage.empty()) {
-        sfml->displayWarning(warningMessage);
-        while (sfml->warningWindow.isOpen()) {
-            sf::Event event{};
-            while (sfml->warningWindow.pollEvent(event)) {
-                if (event.type == sf::Event::Closed) {
-                    sfml->warningWindow.close();
-                }
-            }
+  // Check for warnings
+  if (!warningMessage.empty()) {
+    sfml->displayWarning(warningMessage);
+    while (sfml->warningWindow.isOpen()) {
+      sf::Event event{};
+      while (sfml->warningWindow.pollEvent(event)) {
+        if (event.type == sf::Event::Closed) {
+          sfml->warningWindow.close();
         }
+      }
     }
+  }
 
   // Game loop
   while (sfml->window.isOpen()) {
-      // Check if the frame time is less than the minimum frame time, busy wait.
+    // Check if the frame time is less than the minimum frame time, busy wait.
     if (static_cast<double>(Stopwatch::getInstance()
                                 .getDuration<std::chrono::nanoseconds>()
                                 .count()) <= minimumFrameTime) {
@@ -97,7 +97,7 @@ void Game::run() {
     // Handle events
     sf::Event event{};
     while (sfml->window.pollEvent(event)) {
-        handleEvent(event);
+      handleEvent(event);
     }
 
     // Update the world, given the elapsed time
@@ -115,7 +115,7 @@ void Game::run() {
 
     for (const auto &platform : platforms) {
       sfml->renderPlatform(platform->getX(), platform->getY(),
-                          platform->getType());
+                           platform->getType());
     }
 
     for (const auto &bonus : bonuses) {
@@ -124,8 +124,8 @@ void Game::run() {
 
     // Render the score
     sfml->renderScore("Score: " +
-                         std::to_string(static_cast<int>(score->getScore())),
-                     Utils::score_x, Utils::score_y);
+                          std::to_string(static_cast<int>(score->getScore())),
+                      Utils::score_x, Utils::score_y);
 
     // Render the high score
     sfml->renderScore(
@@ -192,44 +192,44 @@ void Game::removeObsoleteViews() {
 }
 
 void Game::handleEvent(sf::Event event) {
-    if (event.type == sf::Event::Closed) {
-        sfml->window.close();
+  if (event.type == sf::Event::Closed) {
+    sfml->window.close();
+  }
+  if (event.type == sf::Event::KeyPressed) {
+    if (event.key.code == sf::Keyboard::Left) {
+      leftReleased = false;
+      left = true;
+      right = false;
+    } else if (event.key.code == sf::Keyboard::Right) {
+      rightReleased = false;
+      right = true;
+      left = false;
     }
-    if (event.type == sf::Event::KeyPressed) {
-        if (event.key.code == sf::Keyboard::Left) {
-            leftReleased = false;
-            left = true;
-            right = false;
-        } else if (event.key.code == sf::Keyboard::Right) {
-            rightReleased = false;
-            right = true;
-            left = false;
-        }
-    }
+  }
 
-    if (event.type == sf::Event::KeyReleased) {
-        if (event.key.code == sf::Keyboard::Left) {
-            leftReleased = true;
-            left = false;
-            if (rightReleased) {
-                world->stopHorizontalMovement();
-            } else {
-                right = true;
-            }
-        } else if (event.key.code == sf::Keyboard::Right) {
-            rightReleased = true;
-            right = false;
-            if (leftReleased) {
-                world->stopHorizontalMovement();
-            } else {
-                left = true;
-            }
-        }
+  if (event.type == sf::Event::KeyReleased) {
+    if (event.key.code == sf::Keyboard::Left) {
+      leftReleased = true;
+      left = false;
+      if (rightReleased) {
+        world->stopHorizontalMovement();
+      } else {
+        right = true;
+      }
+    } else if (event.key.code == sf::Keyboard::Right) {
+      rightReleased = true;
+      right = false;
+      if (leftReleased) {
+        world->stopHorizontalMovement();
+      } else {
+        left = true;
+      }
     }
+  }
 
-    if (left) {
-        world->movePlayerLeft();
-    } else if (right) {
-        world->movePlayerRight();
-    }
+  if (left) {
+    world->movePlayerLeft();
+  } else if (right) {
+    world->movePlayerRight();
+  }
 }

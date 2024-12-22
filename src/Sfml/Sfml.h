@@ -11,8 +11,8 @@
  */
 
 #include "../Enums/Enums.h"
-#include <SFML/Graphics.hpp>
 #include "Draw.h"
+#include <SFML/Graphics.hpp>
 #include <memory>
 
 class Draw;
@@ -23,7 +23,6 @@ class Draw;
  */
 class Sfml {
 public:
-
   /**
    * @brief Create a window
    * @param width The width of the window
@@ -43,11 +42,11 @@ public:
 
   sf::RenderWindow errorWindow;
 
-    sf::RenderWindow warningWindow;
+  sf::RenderWindow warningWindow;
 
-    void displayError(const std::string &errorMessage);
+  void displayError(const std::string &errorMessage);
 
-    void displayWarning(const std::string &warningMessage);
+  void displayWarning(const std::string &warningMessage);
 
   void renderPlayer(float x, float y);
 
@@ -61,9 +60,9 @@ public:
 
   void loadTextures();
 
-    Sfml();
+  Sfml();
 
-    ~Sfml() = default;
+  ~Sfml() = default;
 
 private:
   sf::Font font;

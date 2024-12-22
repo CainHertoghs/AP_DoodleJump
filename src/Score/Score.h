@@ -59,7 +59,7 @@ public:
 
   void loadHighScore();
 
-    void saveHighScore();
+  void saveHighScore();
 };
 
 #endif // DOODLEJUMP_SCORE_H

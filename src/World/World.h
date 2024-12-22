@@ -11,8 +11,8 @@
  */
 
 #include "../Enums/Enums.h"
-#include "Camera.h"
 #include "../Factories/ConcreteEntityFactory.h"
+#include "Camera.h"
 #include <chrono>
 #include <memory>
 #include <unordered_map>
@@ -55,8 +55,8 @@ private:
       {PlatformType::TEMPORARY, 0}};
 
 public:
-    World();
-    ~World() = default;
+  World();
+  ~World() = default;
 
   void createWorld();
 

@@ -3,9 +3,9 @@
 //
 
 #include "Score.h"
+#include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <filesystem>
 
 double Score::getScore() const { return score; }
 
@@ -20,8 +20,7 @@ void Score::reset() { score = 0; }
 
 double Score::getHighScore() const { return highScore; }
 
-Score::Score() : score(0), highScore(0) {
-}
+Score::Score() : score(0), highScore(0) {}
 
 void Score::resetHighScore() {
   highScore = 0;
@@ -38,25 +37,25 @@ void Score::resetHighScore() {
 void Score::update(double scoreChange) { increaseScore(scoreChange); }
 
 void Score::loadHighScore() {
-    // Check if the file exists
-    if (!std::filesystem::exists("../saveFiles/highscore.txt")) {
-        return;
-    }
+  // Check if the file exists
+  if (!std::filesystem::exists("../saveFiles/highscore.txt")) {
+    return;
+  }
 
-    // Load the high score
-    if (std::ifstream file{"../saveFiles/highscore.txt"}) {
-        file >> highScore;
-    } else {
-        throw std::runtime_error("Could not load high score");
-    }
+  // Load the high score
+  if (std::ifstream file{"../saveFiles/highscore.txt"}) {
+    file >> highScore;
+  } else {
+    throw std::runtime_error("Could not load high score");
+  }
 }
 
 void Score::saveHighScore() {
-    std::ofstream file{"../saveFiles/highscore.txt"};
-    file.clear();
-    if (file.is_open()) {
-        file << highScore;
-    } else {
-        throw std::runtime_error("Could not save high score");
-    }
+  std::ofstream file{"../saveFiles/highscore.txt"};
+  file.clear();
+  if (file.is_open()) {
+    file << highScore;
+  } else {
+    throw std::runtime_error("Could not save high score");
+  }
 }

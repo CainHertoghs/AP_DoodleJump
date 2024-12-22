@@ -10,12 +10,11 @@
  * @brief Singleton class for the game
  */
 
-#include <memory>
-#include <vector>
-#include "SFML/Graphics.hpp"
 #include "../Sfml/Sfml.h"
 #include "../World/World.h"
-
+#include "SFML/Graphics.hpp"
+#include <memory>
+#include <vector>
 
 class PlayerView;
 
@@ -43,13 +42,13 @@ private:
   std::vector<std::shared_ptr<BGTileView>> bgTiles;
 
   bool right = false;
-    bool left = false;
-    bool rightReleased = true;
-    bool leftReleased = true;
+  bool left = false;
+  bool rightReleased = true;
+  bool leftReleased = true;
 
-    std::unique_ptr<Sfml> sfml = nullptr;
+  std::unique_ptr<Sfml> sfml = nullptr;
 
-    std::unique_ptr<World> world = nullptr;
+  std::unique_ptr<World> world = nullptr;
 
 public:
   /**
