@@ -9,7 +9,7 @@ BGTile::BGTile(double width, double height, double x, double y)
     : EntityModel(width, height, x, y) {}
 
 void BGTile::update(double elapsedTime) {
-    // set underScreen to false, because world can move the tile up
+  // set underScreen to false, because world can move the tile up
   underScreen = false;
 
   // update the views and hitbox

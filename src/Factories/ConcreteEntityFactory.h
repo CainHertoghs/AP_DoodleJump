@@ -18,19 +18,19 @@
  */
 class ConcreteEntityFactory : public EntityFactory {
 public:
-    /**
-     * @brief Create a player
-     * @return The player
-     */
+  /**
+   * @brief Create a player
+   * @return The player
+   */
   std::shared_ptr<Player> createPlayer() override;
 
-    /**
-     * @brief Create a platform
-     * @param x The x position of the platform
-     * @param y The y position of the platform
-     * @param platformType The type of the platform
-     * @return The platform
-     */
+  /**
+   * @brief Create a platform
+   * @param x The x position of the platform
+   * @param y The y position of the platform
+   * @param platformType The type of the platform
+   * @return The platform
+   */
   std::shared_ptr<Platform> createPlatform(float x, float y,
                                            PlatformType platformType) override;
 
@@ -42,13 +42,13 @@ public:
    */
   std::shared_ptr<BGTile> createBGTile(float x, float y) override;
 
-    /**
-     * @brief Create a bonus
-     * @param x The x position of the bonus
-     * @param y The y position of the bonus
-     * @param bonusType The type of the bonus
-     * @return The bonus
-     */
+  /**
+   * @brief Create a bonus
+   * @param x The x position of the bonus
+   * @param y The y position of the bonus
+   * @param bonusType The type of the bonus
+   * @return The bonus
+   */
   std::shared_ptr<Bonus> createBonus(float x, float y,
                                      BonusType bonusType) override;
 };

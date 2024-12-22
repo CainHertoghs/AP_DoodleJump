@@ -15,39 +15,41 @@
 
 /**
  * @class Bonus
- * @brief The abstract class that represents a bonus in the game. Inherits from EntityModel
+ * @brief The abstract class that represents a bonus in the game. Inherits from
+ * EntityModel
  */
 class Bonus : public EntityModel {
 private:
-    /**
-     * @brief Whether the bonus is under the screen
-     */
+  /**
+   * @brief Whether the bonus is under the screen
+   */
   bool underScreen = false;
 
-    /**
-     * @brief Whether the bonus is obsolete, i.e. it has been used
-     */
+  /**
+   * @brief Whether the bonus is obsolete, i.e. it has been used
+   */
   bool Obsolete = false;
 
 public:
-    /**
-     * @brief Construct a new Bonus object
-     * @param width The width of the bonus
-     * @param height The height of the bonus
-     * @param x The x coordinate of the bonus
-     * @param y The y coordinate of the bonus
-     */
+  /**
+   * @brief Construct a new Bonus object
+   * @param width The width of the bonus
+   * @param height The height of the bonus
+   * @param x The x coordinate of the bonus
+   * @param y The y coordinate of the bonus
+   */
   Bonus(double width, double height, double x, double y);
 
-    /**
-     * @brief Update the bonus. Check if it is under the screen and update the views and hitbox
-     * @param elapsedTime The time elapsed since the last update
-     */
+  /**
+   * @brief Update the bonus. Check if it is under the screen and update the
+   * views and hitbox
+   * @param elapsedTime The time elapsed since the last update
+   */
   void update(double elapsedTime) override;
 
-    /**
-     * @brief Update the hitbox of the bonus
-     */
+  /**
+   * @brief Update the hitbox of the bonus
+   */
   void updateHitBox() override;
 
   /**
@@ -55,9 +57,9 @@ public:
    */
   ~Bonus() override = default;
 
-    /**
-     * @brief Notify the observers that the bonus has been used. (Pure virtual)
-     */
+  /**
+   * @brief Notify the observers that the bonus has been used. (Pure virtual)
+   */
   virtual void bonusUsed() = 0;
 
   /**
@@ -66,21 +68,21 @@ public:
    */
   [[nodiscard]] virtual BonusType getBonusType() const = 0;
 
-    /**
-     * @brief Check if the bonus is under the screen
-     * @return True if the bonus is under the screen, false otherwise
-     */
+  /**
+   * @brief Check if the bonus is under the screen
+   * @return True if the bonus is under the screen, false otherwise
+   */
   [[nodiscard]] bool isUnderScreen() const;
 
-    /**
-     * @brief Set the bonus as obsolete
-     */
+  /**
+   * @brief Set the bonus as obsolete
+   */
   void setObsolete();
 
-    /**
-     * @brief Check if the bonus is obsolete
-     * @return True if the bonus is obsolete, false otherwise
-     */
+  /**
+   * @brief Check if the bonus is obsolete
+   * @return True if the bonus is obsolete, false otherwise
+   */
   [[nodiscard]] bool isObsolete() const;
 };
 
@@ -90,29 +92,29 @@ public:
  */
 class Spring : public Bonus {
 public:
-    /**
-     * @brief Construct a new Spring object
-     * @param width The width of the spring
-     * @param height The height of the spring
-     * @param x The x coordinate of the spring
-     * @param y The y coordinate of the spring
-     */
+  /**
+   * @brief Construct a new Spring object
+   * @param width The width of the spring
+   * @param height The height of the spring
+   * @param x The x coordinate of the spring
+   * @param y The y coordinate of the spring
+   */
   Spring(double width, double height, double x, double y);
 
-    /**
-     * @brief Get the type of the bonus
-     * @return The type of the bonus
-     */
+  /**
+   * @brief Get the type of the bonus
+   * @return The type of the bonus
+   */
   [[nodiscard]] BonusType getBonusType() const override;
 
-    /**
-     * @brief Destroy the Spring object
-     */
+  /**
+   * @brief Destroy the Spring object
+   */
   ~Spring() override = default;
 
-    /**
-     * @brief Notify the observers that the spring has been used
-     */
+  /**
+   * @brief Notify the observers that the spring has been used
+   */
   void bonusUsed() override;
 };
 
@@ -122,29 +124,29 @@ public:
  */
 class Jetpack : public Bonus {
 public:
-    /**
-     * @brief Construct a new Jetpack object
-     * @param width The width of the jetpack
-     * @param height The height of the jetpack
-     * @param x The x coordinate of the jetpack
-     * @param y The y coordinate of the jetpack
-     */
+  /**
+   * @brief Construct a new Jetpack object
+   * @param width The width of the jetpack
+   * @param height The height of the jetpack
+   * @param x The x coordinate of the jetpack
+   * @param y The y coordinate of the jetpack
+   */
   Jetpack(double width, double height, double x, double y);
 
-    /**
-     * @brief Get the type of the bonus
-     * @return The type of the bonus
-     */
+  /**
+   * @brief Get the type of the bonus
+   * @return The type of the bonus
+   */
   [[nodiscard]] BonusType getBonusType() const override;
 
-    /**
-     * @brief Destroy the Jetpack object
-     */
+  /**
+   * @brief Destroy the Jetpack object
+   */
   ~Jetpack() override = default;
 
-    /**
-     * @brief Notify the observers that the jetpack has been used
-     */
+  /**
+   * @brief Notify the observers that the jetpack has been used
+   */
   void bonusUsed() override;
 };
 

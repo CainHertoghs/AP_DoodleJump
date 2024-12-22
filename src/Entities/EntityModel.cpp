@@ -25,7 +25,7 @@ void EntityModel::addView(const std::shared_ptr<EntityView> &view) {
 }
 
 void EntityModel::removeViews() {
-    // Set the view to obsolete so the game loop can remove it
+  // Set the view to obsolete so the game loop can remove it
   for (const auto &view : views) {
     view->remove();
   }

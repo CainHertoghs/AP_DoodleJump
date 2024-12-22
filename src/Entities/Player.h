@@ -19,24 +19,24 @@
  */
 class Player : public EntityModel {
 private:
-    /**
-     * The speed at which the player will jump
-     */
+  /**
+   * The speed at which the player will jump
+   */
   double jumpSpeed = 0;
 
-    /**
-     * The speed at which the player will move horizontally
-     */
+  /**
+   * The speed at which the player will move horizontally
+   */
   double horizontalSpeed = 0;
 
-    /**
-     * The acceleration of the player in the y direction ("gravity")
-     */
+  /**
+   * The acceleration of the player in the y direction ("gravity")
+   */
   double accelerationY = 0;
 
-    /**
-     * The acceleration of the player in the x direction ("air resistance")
-     */
+  /**
+   * The acceleration of the player in the x direction ("air resistance")
+   */
   double accelerationX = 0;
 
   /**
@@ -44,9 +44,9 @@ private:
    */
   double velocityY = 0;
 
-    /**
-     * The current velocity of the player in the x direction
-     */
+  /**
+   * The current velocity of the player in the x direction
+   */
   double velocityX = 0;
 
   /**
@@ -59,9 +59,9 @@ private:
    */
   double jetpackTime = 0;
 
-    /**
-     * If the player is using the jetpack
-     */
+  /**
+   * If the player is using the jetpack
+   */
   bool usingJetpack = false;
 
   /**
@@ -69,44 +69,45 @@ private:
    */
   bool isJumping = false;
 
-    /**
-     * If the player is moving horizontally
-     */
+  /**
+   * If the player is moving horizontally
+   */
   bool horizontalMovement = false;
 
-    /**
-     * If the player is falling
-     */
+  /**
+   * If the player is falling
+   */
   bool underScreen = false;
 
-    /**
-     * If the player is facing left (for animation). Ignore if not using animation
-     */
+  /**
+   * If the player is facing left (for animation). Ignore if not using animation
+   */
   bool facingLeft = true;
+
 public:
-    /**
-     * @brief The constructor for the Player class
-     * @param width The width of the player
-     * @param height The height of the player
-     * @param x The x position of the player
-     * @param y The y position of the player
-     */
+  /**
+   * @brief The constructor for the Player class
+   * @param width The width of the player
+   * @param height The height of the player
+   * @param x The x position of the player
+   * @param y The y position of the player
+   */
   Player(double width, double height, double x, double y);
 
-    /**
-     * @brief The destructor for the Player class
-     */
+  /**
+   * @brief The destructor for the Player class
+   */
   ~Player() override = default;
 
-    /**
-     * @brief Update the player position
-     * @param elapsedTime The time that has passed
-     */
+  /**
+   * @brief Update the player position
+   * @param elapsedTime The time that has passed
+   */
   void update(double elapsedTime) override;
 
-    /**
-     * @brief Update the hitbox of the player
-     */
+  /**
+   * @brief Update the hitbox of the player
+   */
   void updateHitBox() override;
 
   /**
@@ -114,40 +115,40 @@ public:
    */
   void jump();
 
-    /**
-     * @brief Check if the player is falling
-     */
+  /**
+   * @brief Check if the player is falling
+   */
   [[nodiscard]] bool isFalling() const;
 
-    /**
-     * @brief Move the player left
-     */
+  /**
+   * @brief Move the player left
+   */
   void moveLeft();
 
-    /**
-     * @brief Move the player right
-     */
+  /**
+   * @brief Move the player right
+   */
   void moveRight();
 
-    /**
-     * @brief Decelerate the player's horizontal movement until it stops
-     */
+  /**
+   * @brief Decelerate the player's horizontal movement until it stops
+   */
   void stopHorizontalMovement();
 
-    /**
-     * @brief Reset the player object
-     */
+  /**
+   * @brief Reset the player object
+   */
   void reset();
 
-    /**
-     * @brief Check if the player is under the screen
-     */
+  /**
+   * @brief Check if the player is under the screen
+   */
   [[nodiscard]] bool isUnderScreen() const;
 
-    /**
-     * @brief Set the player's boost
-     * @param boost The amount of boost
-     */
+  /**
+   * @brief Set the player's boost
+   * @param boost The amount of boost
+   */
   void useBoost(BonusType type);
 
   /**

@@ -15,7 +15,7 @@
 #include "../utils.h"
 
 std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
-    // Create a player
+  // Create a player
   std::shared_ptr<Player> player =
       std::make_shared<Player>(Utils::playerWidth, Utils::playerHeight,
                                Utils::playerStartX, Utils::playerStartY);
@@ -23,10 +23,10 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
   // Create a player view
   std::shared_ptr<PlayerView> playerView = std::make_shared<PlayerView>();
 
-    // Add the player view to the game
+  // Add the player view to the game
   Game::getInstance().setPlayerView(playerView);
 
-    // Add the player view to the player and update the views and hitbox
+  // Add the player view to the player and update the views and hitbox
   player->addView(playerView);
   player->updateViews();
   player->updateHitBox();
@@ -37,14 +37,14 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
 std::shared_ptr<Platform>
 ConcreteEntityFactory::createPlatform(float x, float y,
                                       PlatformType platformType) {
-    // Create a platform
+  // Create a platform
   std::shared_ptr<Platform> platform = nullptr;
 
-    // Create a platform view
+  // Create a platform view
   std::shared_ptr<PlatformView> platformView =
       std::make_shared<PlatformView>(platformType);
 
-    // Add the platform view to the game
+  // Add the platform view to the game
   Game::getInstance().addPlatformView(platformView);
 
   // Create a platform based on the platform type
@@ -74,23 +74,23 @@ ConcreteEntityFactory::createPlatform(float x, float y,
     platform->updateViews();
     return platform;
   default:
-      // Should never reach here
+    // Should never reach here
     return nullptr;
   }
 }
 
 std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
-    // Create a background tile
+  // Create a background tile
   std::shared_ptr<BGTile> bgTile =
       std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);
 
-    // Create a background tile view
+  // Create a background tile view
   std::shared_ptr<BGTileView> bgTileView = std::make_shared<BGTileView>();
 
-    // Add the background tile view to the game
+  // Add the background tile view to the game
   Game::getInstance().addBGTileView(bgTileView);
 
-    // Add the background tile view to the background tile and update the views
+  // Add the background tile view to the background tile and update the views
   bgTile->addView(bgTileView);
   bgTile->updateViews();
 
@@ -99,16 +99,16 @@ std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
 
 std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(float x, float y,
                                                           BonusType bonusType) {
-    // Create a bonus
+  // Create a bonus
   std::shared_ptr<Bonus> bonus;
 
-    // Create a bonus view
+  // Create a bonus view
   std::shared_ptr<BonusView> bonusView = std::make_shared<BonusView>(bonusType);
 
-    // Add the bonus view to the game
+  // Add the bonus view to the game
   Game::getInstance().addBonusView(bonusView);
 
-    // Create a bonus based on the bonus type
+  // Create a bonus based on the bonus type
   switch (bonusType) {
   case SPRING:
     bonus = std::make_shared<Spring>(Utils::platformwidth,
@@ -123,7 +123,7 @@ std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(float x, float y,
     bonus->updateViews();
     return bonus;
   default:
-        // Should never reach here
+    // Should never reach here
     return nullptr;
   }
 }

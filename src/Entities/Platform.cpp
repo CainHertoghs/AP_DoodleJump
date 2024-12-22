@@ -19,7 +19,7 @@ void Platform::setBonus(std::shared_ptr<Bonus> bonus) {
 std::shared_ptr<Bonus> Platform::getBonus() const { return bonus; }
 
 void Platform::update(double elapsedTime) {
-    // Update the views and hitbox
+  // Update the views and hitbox
   updateViews();
   updateHitBox();
 
@@ -44,7 +44,8 @@ bool Platform::isObsoletePlatform() const { return isObsolete; }
 void Platform::setObsolete() {
   isObsolete = true;
   if (hasBonusOnPlatform()) {
-      // Set the bonus to obsolete to prevent player trying to use it without a platform to jump on
+    // Set the bonus to obsolete to prevent player trying to use it without a
+    // platform to jump on
     getBonus()->setObsolete();
   }
 }
@@ -55,7 +56,8 @@ staticPlatform::staticPlatform(double width, double height, double x, double y)
 void staticPlatform::JumpedOn() {
   Platform::JumpedOn();
   if (getJumpCount() > 1) {
-      // Notify the observers of the score change, because the player jumped on the platform more than once
+    // Notify the observers of the score change, because the player jumped on
+    // the platform more than once
     notify(-Utils::staticPlatformScoreChange);
   }
 }
@@ -80,7 +82,8 @@ void horizontalPlatform::update(double elapsedTime) {
                                getBonus()->getY());
   }
 
-    // Check if the platform has reached the maximum distance it can move, or if it has reached the window's edge. If so, change the direction of movement
+  // Check if the platform has reached the maximum distance it can move, or if
+  // it has reached the window's edge. If so, change the direction of movement
   distanceReached += speed * elapsedTime;
   if (distanceReached > Utils::platformMoveDistance || getX() < 0 ||
       getX() + getWidth() > Utils::windowWidth) {
@@ -92,7 +95,8 @@ void horizontalPlatform::update(double elapsedTime) {
 void horizontalPlatform::JumpedOn() {
   Platform::JumpedOn();
   if (getJumpCount() > 1) {
-      // Notify the observers of the score change, because the player jumped on the platform more than once
+    // Notify the observers of the score change, because the player jumped on
+    // the platform more than once
     notify(-Utils::horizontalPlatformScoreChange);
   }
 }
@@ -109,7 +113,7 @@ void verticalPlatform::update(double elapsedTime) {
   // check if the platform is moving up or down
   int direction = movingDown ? 1 : -1;
 
-    // Update the platform and the bonus if it exists
+  // Update the platform and the bonus if it exists
   setCoordinates(getX(), getY() + speed * direction * elapsedTime);
   if (hasBonusOnPlatform()) {
     getBonus()->setCoordinates(getBonus()->getX(),
@@ -117,7 +121,8 @@ void verticalPlatform::update(double elapsedTime) {
                                    speed * direction * elapsedTime);
   }
 
-  // Check if the platform has reached the maximum distance it can move, or if it has reached the window's edge. If so, change the direction of movement
+  // Check if the platform has reached the maximum distance it can move, or if
+  // it has reached the window's edge. If so, change the direction of movement
   distanceReached += speed * elapsedTime;
   if (distanceReached > Utils::platformMoveDistance || getY() < 0 ||
       getY() + getHeight() > Utils::windowHeight) {
@@ -129,7 +134,8 @@ void verticalPlatform::update(double elapsedTime) {
 void verticalPlatform::JumpedOn() {
   Platform::JumpedOn();
   if (getJumpCount() > 1) {
-        // Notify the observers of the score change, because the player jumped on the platform more than once
+    // Notify the observers of the score change, because the player jumped on
+    // the platform more than once
     notify(-Utils::verticalPlatformScoreChange);
   }
 }

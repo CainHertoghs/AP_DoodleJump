@@ -18,30 +18,31 @@
  */
 class BGTile : public EntityModel {
 private:
-    /**
-     * @brief Boolean that indicates if the tile is under the screen
-     */
+  /**
+   * @brief Boolean that indicates if the tile is under the screen
+   */
   bool underScreen = false;
 
 public:
-    /**
-     * @brief Constructor for the BGTile
-     * @param width The width of the tile
-     * @param height The height of the tile
-     * @param x The x coordinate of the tile
-     * @param y The y coordinate of the tile
-     */
+  /**
+   * @brief Constructor for the BGTile
+   * @param width The width of the tile
+   * @param height The height of the tile
+   * @param x The x coordinate of the tile
+   * @param y The y coordinate of the tile
+   */
   BGTile(double width, double height, double x, double y);
 
-    /**
-     * @brief Update the tile. Checks if the tile is under the screen and updates hitbox and views.
-     * @param elapsedTime The time elapsed
-     */
+  /**
+   * @brief Update the tile. Checks if the tile is under the screen and updates
+   * hitbox and views.
+   * @param elapsedTime The time elapsed
+   */
   void update(double elapsedTime) override;
 
-    /**
-     * @brief Destructor for the BGTile
-     */
+  /**
+   * @brief Destructor for the BGTile
+   */
   ~BGTile() override = default;
 
   /**
@@ -50,9 +51,9 @@ public:
    */
   bool isUnderScreen() const;
 
-    /**
-     * @brief Update the hitbox of the tile
-     */
+  /**
+   * @brief Update the hitbox of the tile
+   */
   void updateHitBox() override;
 };
 
