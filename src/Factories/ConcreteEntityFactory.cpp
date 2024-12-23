@@ -57,7 +57,7 @@ ConcreteEntityFactory::createPlatform(double x, double y,
     return platform;
   case PlatformType::HORIZONTAL:
     platform = std::make_shared<horizontalPlatform>(
-            Utils::platformWidth, Utils::platformHeight, x, y);
+        Utils::platformWidth, Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;

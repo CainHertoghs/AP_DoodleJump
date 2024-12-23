@@ -215,15 +215,15 @@ void World::makePlatforms(int amount) {
       case BonusType::SPRING:
         bonusX = Random::getInstance().randNumber(platforms.back()->getX(),
                                                   platforms.back()->getX() +
-                                                  Utils::platformWidth -
-                                                  Utils::springWidth);
+                                                      Utils::platformWidth -
+                                                      Utils::springWidth);
         bonusY = platforms.back()->getY() - Utils::springHeight;
         break;
       case BonusType::JETPACK:
         bonusX = Random::getInstance().randNumber(platforms.back()->getX(),
                                                   platforms.back()->getX() +
-                                                  Utils::platformWidth -
-                                                  Utils::jetpackWidth);
+                                                      Utils::platformWidth -
+                                                      Utils::jetpackWidth);
         bonusY = platforms.back()->getY() - Utils::jetpackHeight;
         break;
       }
