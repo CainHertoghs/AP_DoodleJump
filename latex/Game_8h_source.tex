@@ -1,0 +1,77 @@
+\doxysection{Game.\+h}
+\hypertarget{Game_8h_source}{}\label{Game_8h_source}\index{src/Game/Game.h@{src/Game/Game.h}}
+\mbox{\hyperlink{Game_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ cain\ on\ 24/11/24.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOODLEJUMP\_GAME\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOODLEJUMP\_GAME\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}../Sfml/Sfml.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}../World/World.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}SFML/Graphics.hpp"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ Forward\ declarations}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayerView}{PlayerView}};}
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlatformView}{PlatformView}};}
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBonusView}{BonusView}};}
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBGTileView}{BGTileView}};}
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEntityView}{EntityView}};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGame}{Game}}\ \{}
+\DoxyCodeLine{00031\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00035\ \ \ \mbox{\hyperlink{classGame}{Game}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00040\ \ \ \mbox{\hyperlink{classGame}{\string~Game}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00045\ \ \ std::shared\_ptr<PlayerView>\ player\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00050\ \ \ std::vector<std::shared\_ptr<PlatformView>>\ platforms;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00055\ \ \ std::vector<std::shared\_ptr<BonusView>>\ bonuses;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00060\ \ \ std::vector<std::shared\_ptr<BGTileView>>\ bgTiles;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00065\ \ \ \textcolor{keywordtype}{bool}\ right\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00070\ \ \ \textcolor{keywordtype}{bool}\ left\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00075\ \ \ \textcolor{keywordtype}{bool}\ rightReleased\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00080\ \ \ \textcolor{keywordtype}{bool}\ leftReleased\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00085\ \ \ std::unique\_ptr<Sfml>\ sfml\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00091\ \ \ std::unique\_ptr<World>\ world\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00096\ \ \ std::shared\_ptr<Score>\ score\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00103\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classGame}{Game}}\ \&\mbox{\hyperlink{classGame_a115e2c272c91e4ecbd6115d1eda70f38}{getInstance}}();}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00108\ \ \ \mbox{\hyperlink{classGame_abb28875d74d25fa9e0dcdbe37c6ad89c}{Game}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classGame}{Game}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00113\ \ \ \mbox{\hyperlink{classGame}{Game}}\ \&\mbox{\hyperlink{classGame_aead5d069ae11b86a22857d9e7be2f184}{operator=}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classGame}{Game}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00118\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a1ab78f5ed0d5ea879157357cf2fb2afa}{run}}();}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00124\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_af67659a1372640c581a22b52c3211f78}{setPlayerView}}(\textcolor{keyword}{const}\ std::shared\_ptr<PlayerView>\ \&playerView);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00129\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a8acf859e3081a3ea94ce404b395de1e2}{addPlatformView}}(\textcolor{keyword}{const}\ std::shared\_ptr<PlatformView>\ \&platformView);}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a0c833375a6868aeb7178f6189c8717b1}{addBonusView}}(\textcolor{keyword}{const}\ std::shared\_ptr<BonusView>\ \&bonusView);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00139\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a2472394f48ac00a063064ac630dca53b}{addBGTileView}}(\textcolor{keyword}{const}\ std::shared\_ptr<BGTileView>\ \&bgTileView);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00144\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a2f9cc0ff463531818031872d9b64e0b5}{removeObsoleteViews}}();}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00150\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_adacc30e092bf3ad590fdbeb599646544}{handleEvent}}(sf::Event\ event);}
+\DoxyCodeLine{00151\ \};}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOODLEJUMP\_GAME\_H}}
+
+\end{DoxyCode}

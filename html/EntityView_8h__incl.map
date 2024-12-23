@@ -1,0 +1,9 @@
+<map id="src/Views/EntityView.h" name="src/Views/EntityView.h">
+<area shape="rect" id="Node000001" title="The header file for the EntityView class." alt="" coords="122,5,291,31"/>
+<area shape="rect" id="Node000002" href="$Observer_8h.html" title="The header file for the Observer class." alt="" coords="5,79,149,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,33,112,74,110,69,185,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="173,79,240,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,31,209,65,204,65,204,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="265,79,325,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,29,271,68,268,72,219,33"/>
+</map>

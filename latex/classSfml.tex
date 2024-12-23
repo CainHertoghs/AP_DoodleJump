@@ -1,0 +1,201 @@
+\doxysection{Sfml Class Reference}
+\hypertarget{classSfml}{}\label{classSfml}\index{Sfml@{Sfml}}
+
+
+Class used to render the game using SFML.  
+
+
+
+
+{\ttfamily \#include $<$Sfml.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSfml_a12cf8b6190e5173b3698293c628b32dd}{create\+Window}} (int width, int height)
+\begin{DoxyCompactList}\small\item\em Create a window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_a8920c32e172c9abb4063a0a934e836f4}{render\+Text}} (const std\+::string \&str\+To\+Render, float text\+\_\+x, float text\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Render text. Used for rendering score, high score and fps. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_a42536e262ea932abb39ef19774024d16}{display\+Error}} (const std\+::string \&error\+Message)
+\begin{DoxyCompactList}\small\item\em Display the error window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_a6393388016003516bf8a73ede5726b07}{display\+Warning}} (const std\+::string \&warning\+Message)
+\begin{DoxyCompactList}\small\item\em Display the warning window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_a194e195a79296c4248fef58be3e6c327}{render\+Player}} (float x, float y)
+\begin{DoxyCompactList}\small\item\em Render the player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_a1db9fcea29d3f9a50af933f2dce2e5fb}{render\+Platform}} (float x, float y, \mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Render the platform. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_aabfdd30784845e7893b62730b08477c8}{render\+BGTile}} (float x, float y)
+\begin{DoxyCompactList}\small\item\em Render the background tile. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSfml_ac2ae6ef413d084d58f5199d823bb2e4b}{render\+Bonus}} (float x, float y, \mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{Bonus\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Render the bonus. \end{DoxyCompactList}\item 
+\Hypertarget{classSfml_a044336ea647112376a327859b51ea7d3}\label{classSfml_a044336ea647112376a327859b51ea7d3} 
+void {\bfseries load\+Textures} ()
+\begin{DoxyCompactList}\small\item\em Make the draw class load the textures. \end{DoxyCompactList}\item 
+\Hypertarget{classSfml_aebb51521fb26da73b24012e042e3dae1}\label{classSfml_aebb51521fb26da73b24012e042e3dae1} 
+{\bfseries Sfml} ()
+\begin{DoxyCompactList}\small\item\em The constructor for the \doxylink{classSfml}{Sfml} class. Makes the draw object. \end{DoxyCompactList}\item 
+\Hypertarget{classSfml_aca5338ae16075281355cfcfe39fa55a4}\label{classSfml_aca5338ae16075281355cfcfe39fa55a4} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Sfml} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classSfml}{Sfml} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSfml_a4becca0746de051d4939fd651ffdb741}\label{classSfml_a4becca0746de051d4939fd651ffdb741} 
+sf\+::\+Render\+Window {\bfseries window}
+\begin{DoxyCompactList}\small\item\em The window to render the game. \end{DoxyCompactList}\item 
+\Hypertarget{classSfml_ae025ece327a6c3bb09dd5df487159831}\label{classSfml_ae025ece327a6c3bb09dd5df487159831} 
+sf\+::\+Render\+Window {\bfseries error\+Window}
+\begin{DoxyCompactList}\small\item\em The window to render errors. \end{DoxyCompactList}\item 
+\Hypertarget{classSfml_af636869109a28f8575e71c5a723016bd}\label{classSfml_af636869109a28f8575e71c5a723016bd} 
+sf\+::\+Render\+Window {\bfseries warning\+Window}
+\begin{DoxyCompactList}\small\item\em The window to render warnings. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class used to render the game using SFML. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSfml_a12cf8b6190e5173b3698293c628b32dd}\label{classSfml_a12cf8b6190e5173b3698293c628b32dd} 
+\index{Sfml@{Sfml}!createWindow@{createWindow}}
+\index{createWindow@{createWindow}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{createWindow()}{createWindow()}}
+{\footnotesize\ttfamily void Sfml\+::create\+Window (\begin{DoxyParamCaption}\item[{int}]{width,  }\item[{int}]{height }\end{DoxyParamCaption})}
+
+
+
+Create a window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & The width of the window \\
+\hline
+{\em height} & The height of the window \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_a42536e262ea932abb39ef19774024d16}\label{classSfml_a42536e262ea932abb39ef19774024d16} 
+\index{Sfml@{Sfml}!displayError@{displayError}}
+\index{displayError@{displayError}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{displayError()}{displayError()}}
+{\footnotesize\ttfamily void Sfml\+::display\+Error (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{error\+Message }\end{DoxyParamCaption})}
+
+
+
+Display the error window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em error\+Message} & The error message to display \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_a6393388016003516bf8a73ede5726b07}\label{classSfml_a6393388016003516bf8a73ede5726b07} 
+\index{Sfml@{Sfml}!displayWarning@{displayWarning}}
+\index{displayWarning@{displayWarning}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{displayWarning()}{displayWarning()}}
+{\footnotesize\ttfamily void Sfml\+::display\+Warning (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{warning\+Message }\end{DoxyParamCaption})}
+
+
+
+Display the warning window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em warning\+Message} & The warning message to display \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_aabfdd30784845e7893b62730b08477c8}\label{classSfml_aabfdd30784845e7893b62730b08477c8} 
+\index{Sfml@{Sfml}!renderBGTile@{renderBGTile}}
+\index{renderBGTile@{renderBGTile}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{renderBGTile()}{renderBGTile()}}
+{\footnotesize\ttfamily void Sfml\+::render\+BGTile (\begin{DoxyParamCaption}\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
+
+
+
+Render the background tile. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x position of the background tile \\
+\hline
+{\em y} & The y position of the background tile \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_ac2ae6ef413d084d58f5199d823bb2e4b}\label{classSfml_ac2ae6ef413d084d58f5199d823bb2e4b} 
+\index{Sfml@{Sfml}!renderBonus@{renderBonus}}
+\index{renderBonus@{renderBonus}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{renderBonus()}{renderBonus()}}
+{\footnotesize\ttfamily void Sfml\+::render\+Bonus (\begin{DoxyParamCaption}\item[{float}]{x,  }\item[{float}]{y,  }\item[{\mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{Bonus\+Type}}}]{type }\end{DoxyParamCaption})}
+
+
+
+Render the bonus. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x position of the bonus \\
+\hline
+{\em y} & The y position of the bonus \\
+\hline
+{\em type} & The type of the bonus \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_a1db9fcea29d3f9a50af933f2dce2e5fb}\label{classSfml_a1db9fcea29d3f9a50af933f2dce2e5fb} 
+\index{Sfml@{Sfml}!renderPlatform@{renderPlatform}}
+\index{renderPlatform@{renderPlatform}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{renderPlatform()}{renderPlatform()}}
+{\footnotesize\ttfamily void Sfml\+::render\+Platform (\begin{DoxyParamCaption}\item[{float}]{x,  }\item[{float}]{y,  }\item[{\mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}}}]{type }\end{DoxyParamCaption})}
+
+
+
+Render the platform. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x position of the platform \\
+\hline
+{\em y} & The y position of the platform \\
+\hline
+{\em type} & The type of the platform \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_a194e195a79296c4248fef58be3e6c327}\label{classSfml_a194e195a79296c4248fef58be3e6c327} 
+\index{Sfml@{Sfml}!renderPlayer@{renderPlayer}}
+\index{renderPlayer@{renderPlayer}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{renderPlayer()}{renderPlayer()}}
+{\footnotesize\ttfamily void Sfml\+::render\+Player (\begin{DoxyParamCaption}\item[{float}]{x,  }\item[{float}]{y }\end{DoxyParamCaption})}
+
+
+
+Render the player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x position of the player \\
+\hline
+{\em y} & The y position of the player \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classSfml_a8920c32e172c9abb4063a0a934e836f4}\label{classSfml_a8920c32e172c9abb4063a0a934e836f4} 
+\index{Sfml@{Sfml}!renderText@{renderText}}
+\index{renderText@{renderText}!Sfml@{Sfml}}
+\doxysubsubsection{\texorpdfstring{renderText()}{renderText()}}
+{\footnotesize\ttfamily void Sfml\+::render\+Text (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{str\+To\+Render,  }\item[{float}]{text\+\_\+x,  }\item[{float}]{text\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Render text. Used for rendering score, high score and fps. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em str\+To\+Render} & The text to render \\
+\hline
+{\em text\+\_\+x} & The x position of the text \\
+\hline
+{\em text\+\_\+y} & The y position of the text \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Sfml/\mbox{\hyperlink{Sfml_8h}{Sfml.\+h}}\item 
+src/\+Sfml/Sfml.\+cpp\end{DoxyCompactItemize}

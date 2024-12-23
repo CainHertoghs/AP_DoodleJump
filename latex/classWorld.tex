@@ -1,0 +1,101 @@
+\doxysection{World Class Reference}
+\hypertarget{classWorld}{}\label{classWorld}\index{World@{World}}
+
+
+Class that represents the world of the game. Implements the game logic.  
+
+
+
+
+{\ttfamily \#include $<$World.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classWorld_afa39d4e6f714a7a3691ac0c656f5e8a8}\label{classWorld_afa39d4e6f714a7a3691ac0c656f5e8a8} 
+{\bfseries World} ()
+\begin{DoxyCompactList}\small\item\em The constructor for the \doxylink{classWorld}{World} class. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_a3d07ed2f713c3946fbbaa3a1b7b7f8c0}\label{classWorld_a3d07ed2f713c3946fbbaa3a1b7b7f8c0} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+World} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classWorld}{World} class. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_a7f790475fc1492b7a418d3a2d4436516}\label{classWorld_a7f790475fc1492b7a418d3a2d4436516} 
+void {\bfseries create\+World} ()
+\begin{DoxyCompactList}\small\item\em Sets everything up for the world. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classWorld_a778abf590cbba4f217c8cbc323504430}{update}} (double elapsed\+Time)
+\begin{DoxyCompactList}\small\item\em Updates the world. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_ac39addb5a11cad188db6a4984ad89717}\label{classWorld_ac39addb5a11cad188db6a4984ad89717} 
+void {\bfseries move\+Player\+Left} ()
+\begin{DoxyCompactList}\small\item\em Makes the player move left. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_adf30ef99253bcc3f4212c59f1859c12f}\label{classWorld_adf30ef99253bcc3f4212c59f1859c12f} 
+void {\bfseries move\+Player\+Right} ()
+\begin{DoxyCompactList}\small\item\em Makes the player move right. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_afa6747ac03bb1f353229e0d53564b350}\label{classWorld_afa6747ac03bb1f353229e0d53564b350} 
+void {\bfseries stop\+Horizontal\+Movement} ()
+\begin{DoxyCompactList}\small\item\em Makes the player stop moving horizontally. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classWorld_a12f7ef13f14c9e96087560d58001305a}{make\+Platforms}} (int amount)
+\begin{DoxyCompactList}\small\item\em Makes platforms from height to jump\+Height above screen for smooth transition. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_a231521659296732f470d7051166c7a05}\label{classWorld_a231521659296732f470d7051166c7a05} 
+void {\bfseries attach\+Score} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classScore}{Score}} $>$ \&score\+Object)
+\begin{DoxyCompactList}\small\item\em Attaches score object to the world. \end{DoxyCompactList}\item 
+\Hypertarget{classWorld_a9ea86b3faa211bac0cc1f8beec534672}\label{classWorld_a9ea86b3faa211bac0cc1f8beec534672} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Resets the world. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classWorld_ae1a13fd00a0d31369564fcd9719706bf}{set\+Difficulty}} (int score)
+\begin{DoxyCompactList}\small\item\em Sets the difficulty of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that represents the world of the game. Implements the game logic. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classWorld_a12f7ef13f14c9e96087560d58001305a}\label{classWorld_a12f7ef13f14c9e96087560d58001305a} 
+\index{World@{World}!makePlatforms@{makePlatforms}}
+\index{makePlatforms@{makePlatforms}!World@{World}}
+\doxysubsubsection{\texorpdfstring{makePlatforms()}{makePlatforms()}}
+{\footnotesize\ttfamily void World\+::make\+Platforms (\begin{DoxyParamCaption}\item[{int}]{amount }\end{DoxyParamCaption})}
+
+
+
+Makes platforms from height to jump\+Height above screen for smooth transition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & The amount of platforms to make \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWorld_ae1a13fd00a0d31369564fcd9719706bf}\label{classWorld_ae1a13fd00a0d31369564fcd9719706bf} 
+\index{World@{World}!setDifficulty@{setDifficulty}}
+\index{setDifficulty@{setDifficulty}!World@{World}}
+\doxysubsubsection{\texorpdfstring{setDifficulty()}{setDifficulty()}}
+{\footnotesize\ttfamily void World\+::set\+Difficulty (\begin{DoxyParamCaption}\item[{int}]{score }\end{DoxyParamCaption})}
+
+
+
+Sets the difficulty of the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em score} & The score on which the difficulty should be based \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classWorld_a778abf590cbba4f217c8cbc323504430}\label{classWorld_a778abf590cbba4f217c8cbc323504430} 
+\index{World@{World}!update@{update}}
+\index{update@{update}!World@{World}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void World\+::update (\begin{DoxyParamCaption}\item[{double}]{elapsed\+Time }\end{DoxyParamCaption})}
+
+
+
+Updates the world. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+Time} & The time that has passed since the last update \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+World/\mbox{\hyperlink{World_8h}{World.\+h}}\item 
+src/\+World/World.\+cpp\end{DoxyCompactItemize}

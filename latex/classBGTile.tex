@@ -1,0 +1,161 @@
+\doxysection{BGTile Class Reference}
+\hypertarget{classBGTile}{}\label{classBGTile}\index{BGTile@{BGTile}}
+
+
+Class that represents the background tiles, inherits from \doxylink{classEntityModel}{Entity\+Model}.  
+
+
+
+
+{\ttfamily \#include $<$BGTile.\+h$>$}
+
+
+
+Inheritance diagram for BGTile\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{classBGTile__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for BGTile\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{classBGTile__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBGTile_ab8eb4f850c1e4d9dfdc96639244a2d32}{BGTile}} (double width, double height, double x, double y)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{classBGTile}{BGTile}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBGTile_a0643f0b2dd7af78e28f65c36cc1b5f45}{update}} (double elapsed\+Time) override
+\begin{DoxyCompactList}\small\item\em Update the tile. Checks if the tile is under the screen and updates hitbox and views. \end{DoxyCompactList}\item 
+\Hypertarget{classBGTile_a5c901026612c3d1dd087b31b4432b636}\label{classBGTile_a5c901026612c3d1dd087b31b4432b636} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+BGTile} () override=default
+\begin{DoxyCompactList}\small\item\em Destructor for the \doxylink{classBGTile}{BGTile}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBGTile_a315d6175c78474edcac5836b159301e0}{is\+Under\+Screen}} () const
+\begin{DoxyCompactList}\small\item\em Check if the tile is under the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBGTile_a325f5503ac237ccf4335d81a24cc11f6}{update\+Hit\+Box}} () override
+\begin{DoxyCompactList}\small\item\em Update the hitbox of the tile. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityModel}{Entity\+Model}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEntityModel_a0a4d00afcab17c659c3b391e5a0f7247}{Entity\+Model}} (double width, double height, double x, double y)
+\begin{DoxyCompactList}\small\item\em The constructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_af310f0ef063da8e6d0dd5ea2f610603c}{get\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Get the width of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a15aa5afa7a1b8ac8dec57473883ac2e0}{get\+Height}} () const
+\begin{DoxyCompactList}\small\item\em Get the height of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a328e889b7c67bc625391ad56a196db91}{set\+Coordinates}} (double x, double y)
+\begin{DoxyCompactList}\small\item\em Set the coordinates of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a2b1024e5e326e98f4dd524e95ca5a91b}{getX}} () const
+\begin{DoxyCompactList}\small\item\em Get the x coordinate of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_ae9cdc884db4d9db2f22b4680e6f80384}{getY}} () const
+\begin{DoxyCompactList}\small\item\em Get the y coordinate of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a57c8ebf8ef43ed9b1d2d4b9a7f4cb9d4}{add\+View}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEntityView}{Entity\+View}} $>$ \&view)
+\begin{DoxyCompactList}\small\item\em Add a view to the entity. \end{DoxyCompactList}\item 
+void {\bfseries remove\+Views} ()
+\begin{DoxyCompactList}\small\item\em Remove all views from the entity. \end{DoxyCompactList}\item 
+void {\bfseries update\+Views} ()
+\begin{DoxyCompactList}\small\item\em Update the views of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_aec9bda44807bcba283536a0a14070115}{set\+Hit\+Box}} (double top, double bottom, double left, double right)
+\begin{DoxyCompactList}\small\item\em Set the hitbox of the entity. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structEntityHitBox}{Entity\+Hit\+Box}} \& \mbox{\hyperlink{classEntityModel_a6ee604291b151901bba2547865a4070b}{get\+Hit\+Box}} () const
+\begin{DoxyCompactList}\small\item\em Get the hitbox of the entity. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Entity\+Model} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSubject}{Subject}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSubject_a62a415ccc278f93b40f386a10a669d50}{attach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Attach an observer to the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_a867eae02dd2392c01ee949a5fdb8099d}{detach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Detach an observer from the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_ae6fc9623f1e739b06c7b863f395651a2}{notify}} (double score\+Change)
+\begin{DoxyCompactList}\small\item\em Notify the observers of a change. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that represents the background tiles, inherits from \doxylink{classEntityModel}{Entity\+Model}. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBGTile_ab8eb4f850c1e4d9dfdc96639244a2d32}\label{classBGTile_ab8eb4f850c1e4d9dfdc96639244a2d32} 
+\index{BGTile@{BGTile}!BGTile@{BGTile}}
+\index{BGTile@{BGTile}!BGTile@{BGTile}}
+\doxysubsubsection{\texorpdfstring{BGTile()}{BGTile()}}
+{\footnotesize\ttfamily BGTile\+::\+BGTile (\begin{DoxyParamCaption}\item[{double}]{width,  }\item[{double}]{height,  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \doxylink{classBGTile}{BGTile}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & The width of the tile \\
+\hline
+{\em height} & The height of the tile \\
+\hline
+{\em x} & The x coordinate of the tile \\
+\hline
+{\em y} & The y coordinate of the tile \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBGTile_a315d6175c78474edcac5836b159301e0}\label{classBGTile_a315d6175c78474edcac5836b159301e0} 
+\index{BGTile@{BGTile}!isUnderScreen@{isUnderScreen}}
+\index{isUnderScreen@{isUnderScreen}!BGTile@{BGTile}}
+\doxysubsubsection{\texorpdfstring{isUnderScreen()}{isUnderScreen()}}
+{\footnotesize\ttfamily bool BGTile\+::is\+Under\+Screen (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Check if the tile is under the screen. 
+
+\begin{DoxyReturn}{Returns}
+True if the tile is under the screen, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classBGTile_a0643f0b2dd7af78e28f65c36cc1b5f45}\label{classBGTile_a0643f0b2dd7af78e28f65c36cc1b5f45} 
+\index{BGTile@{BGTile}!update@{update}}
+\index{update@{update}!BGTile@{BGTile}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void BGTile\+::update (\begin{DoxyParamCaption}\item[{double}]{elapsed\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the tile. Checks if the tile is under the screen and updates hitbox and views. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+Time} & The time elapsed \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classEntityModel_afdf175eddadf34e56814d17e9ec09f90}{Entity\+Model}}.
+
+\Hypertarget{classBGTile_a325f5503ac237ccf4335d81a24cc11f6}\label{classBGTile_a325f5503ac237ccf4335d81a24cc11f6} 
+\index{BGTile@{BGTile}!updateHitBox@{updateHitBox}}
+\index{updateHitBox@{updateHitBox}!BGTile@{BGTile}}
+\doxysubsubsection{\texorpdfstring{updateHitBox()}{updateHitBox()}}
+{\footnotesize\ttfamily void BGTile\+::update\+Hit\+Box (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the hitbox of the tile. 
+
+
+
+Implements \mbox{\hyperlink{classEntityModel_af891aee0a0f16a87435c754b5f2d939a}{Entity\+Model}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Entities/\mbox{\hyperlink{BGTile_8h}{BGTile.\+h}}\item 
+src/\+Entities/BGTile.\+cpp\end{DoxyCompactItemize}

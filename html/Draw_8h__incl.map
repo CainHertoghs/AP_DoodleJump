@@ -1,0 +1,13 @@
+<map id="src/Sfml/Draw.h" name="src/Sfml/Draw.h">
+<area shape="rect" id="Node000001" title="The header file for the Draw class." alt="" coords="315,5,439,31"/>
+<area shape="rect" id="Node000002" href="$Enums_8h.html" title="Enums for the game." alt="" coords="5,79,144,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,33,137,78,136,73,328,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="168,79,315,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="357,33,277,75,274,70,354,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="339,79,416,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="380,31,380,65,375,65,375,31"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="440,79,499,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="394,29,445,68,442,72,390,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="523,79,647,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="412,28,539,72,538,77,410,33"/>
+</map>

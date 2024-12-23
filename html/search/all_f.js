@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['savehighscore_0',['saveHighScore',['../classScore.html#a82ad5883f38f25ec50a8df1122ad96ea',1,'Score']]],
+  ['score_1',['score',['../classScore.html',1,'Score'],['../classScore.html#a039c99843551e5e4b512ecee99e46617',1,'Score::Score()']]],
+  ['score_2eh_2',['Score.h',['../Score_8h.html',1,'']]],
+  ['selectwithchance_3',['selectWithChance',['../classRandom.html#ae47ed071bf8377a016fb9496692f80c1',1,'Random']]],
+  ['setbonus_4',['setBonus',['../classPlatform.html#a2eb9375a2671fd572d0d8232764ff4ae',1,'Platform']]],
+  ['setcoordinates_5',['setCoordinates',['../classEntityModel.html#a328e889b7c67bc625391ad56a196db91',1,'EntityModel']]],
+  ['setdifficulty_6',['setDifficulty',['../classWorld.html#ae1a13fd00a0d31369564fcd9719706bf',1,'World']]],
+  ['sethitbox_7',['setHitBox',['../classEntityModel.html#aec9bda44807bcba283536a0a14070115',1,'EntityModel']]],
+  ['setnotjumping_8',['setNotJumping',['../classPlayer.html#a95a19592da694dbd50724f9b75f01205',1,'Player']]],
+  ['setobsolete_9',['setobsolete',['../classPlatform.html#a01de286014bac279b6d46fd340dec9dd',1,'Platform::setObsolete()'],['../classBonus.html#a25ec77e7ff11fc08a5749cc22ce72b18',1,'Bonus::setObsolete()']]],
+  ['setplayerview_10',['setPlayerView',['../classGame.html#af67659a1372640c581a22b52c3211f78',1,'Game']]],
+  ['sfml_11',['sfml',['../classSfml.html',1,'Sfml'],['../classSfml.html#aebb51521fb26da73b24012e042e3dae1',1,'Sfml::Sfml()']]],
+  ['sfml_2eh_12',['Sfml.h',['../Sfml_8h.html',1,'']]],
+  ['spring_13',['spring',['../classSpring.html',1,'Spring'],['../classSpring.html#a394314700fa29dbc0d85fe878bce0266',1,'Spring::Spring()']]],
+  ['staticplatform_14',['staticplatform',['../classstaticPlatform.html',1,'staticPlatform'],['../classstaticPlatform.html#aa92c94fa2d4dc3f31c30dda0c76fb944',1,'staticPlatform::staticPlatform()']]],
+  ['stophorizontalmovement_15',['stophorizontalmovement',['../classPlayer.html#a611381050989954b8c04d425d0c2edab',1,'Player::stopHorizontalMovement()'],['../classWorld.html#afa6747ac03bb1f353229e0d53564b350',1,'World::stopHorizontalMovement()']]],
+  ['stopwatch_16',['stopwatch',['../classStopwatch.html',1,'Stopwatch'],['../classStopwatch.html#a2b5f9e517a005b1afb8293c0eeea7ae2',1,'Stopwatch::Stopwatch()']]],
+  ['stopwatch_2eh_17',['Stopwatch.h',['../Stopwatch_8h.html',1,'']]],
+  ['subject_18',['Subject',['../classSubject.html',1,'']]],
+  ['subject_2eh_19',['Subject.h',['../Subject_8h.html',1,'']]]
+];

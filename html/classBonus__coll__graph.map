@@ -1,0 +1,7 @@
+<map id="Bonus" name="Bonus">
+<area shape="rect" id="Node000001" title="The abstract class that represents a bonus in the game. Inherits from EntityModel." alt="" coords="24,152,87,177"/>
+<area shape="rect" id="Node000002" href="$classEntityModel.html" title="Represents the abstract model of an entity in the game. Inherited from the Subject class." alt="" coords="5,79,105,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,118,58,152,53,152,53,118"/>
+<area shape="rect" id="Node000003" href="$classSubject.html" title="The class that serves as the subject in the observer pattern." alt="" coords="20,5,91,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="58,44,58,79,53,79,53,44"/>
+</map>

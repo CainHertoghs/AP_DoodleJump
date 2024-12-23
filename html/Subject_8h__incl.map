@@ -1,0 +1,9 @@
+<map id="src/Entities/Subject.h" name="src/Entities/Subject.h">
+<area shape="rect" id="Node000001" title="The header file for the Subject class." alt="" coords="133,5,291,31"/>
+<area shape="rect" id="Node000002" href="$Observer_8h.html" title="The header file for the Observer class." alt="" coords="5,79,149,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,33,113,74,110,70,189,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="173,79,251,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,31,215,65,209,65,209,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="275,79,338,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="229,29,282,68,279,72,226,33"/>
+</map>

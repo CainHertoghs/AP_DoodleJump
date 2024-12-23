@@ -1,0 +1,104 @@
+\doxysection{Random Class Reference}
+\hypertarget{classRandom}{}\label{classRandom}\index{Random@{Random}}
+
+
+Singleton that is a random generator for the game.  
+
+
+
+
+{\ttfamily \#include $<$Random.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRandom_a649b59f8ec026bdc1ec5aab2d8d5f98e}\label{classRandom_a649b59f8ec026bdc1ec5aab2d8d5f98e} 
+{\bfseries Random} (\mbox{\hyperlink{classRandom}{Random}} const \&)=delete
+\begin{DoxyCompactList}\small\item\em Delete the copy constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classRandom_a59cbda814c850f3653e7619590263687}\label{classRandom_a59cbda814c850f3653e7619590263687} 
+\mbox{\hyperlink{classRandom}{Random}} \& {\bfseries operator=} (\mbox{\hyperlink{classRandom}{Random}} const \&)=delete
+\begin{DoxyCompactList}\small\item\em Delete the assignment operator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Number $>$ }\\Number \mbox{\hyperlink{classRandom_a75020efe683f114a9502939b315ee3dd}{rand\+Number}} (Number min, Number max)
+\begin{DoxyCompactList}\small\item\em Generate a random number between min and max. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\T \mbox{\hyperlink{classRandom_ae47ed071bf8377a016fb9496692f80c1}{select\+With\+Chance}} (const std\+::unordered\+\_\+map$<$ T, int $>$ \&pairs)
+\begin{DoxyCompactList}\small\item\em Select a variable based on chances. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classRandom}{Random}} \& \mbox{\hyperlink{classRandom_a2aa30d2f678fc76f75efc60356c6ea4d}{get\+Instance}} ()
+\begin{DoxyCompactList}\small\item\em Get the instance of the \doxylink{classRandom}{Random} generator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Singleton that is a random generator for the game. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRandom_a2aa30d2f678fc76f75efc60356c6ea4d}\label{classRandom_a2aa30d2f678fc76f75efc60356c6ea4d} 
+\index{Random@{Random}!getInstance@{getInstance}}
+\index{getInstance@{getInstance}!Random@{Random}}
+\doxysubsubsection{\texorpdfstring{getInstance()}{getInstance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRandom}{Random}} \& Random\+::get\+Instance (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the instance of the \doxylink{classRandom}{Random} generator. 
+
+\begin{DoxyReturn}{Returns}
+The instance of the \doxylink{classRandom}{Random} generator 
+\end{DoxyReturn}
+\Hypertarget{classRandom_a75020efe683f114a9502939b315ee3dd}\label{classRandom_a75020efe683f114a9502939b315ee3dd} 
+\index{Random@{Random}!randNumber@{randNumber}}
+\index{randNumber@{randNumber}!Random@{Random}}
+\doxysubsubsection{\texorpdfstring{randNumber()}{randNumber()}}
+{\footnotesize\ttfamily template$<$class Number $>$ \\
+Number Random\+::rand\+Number (\begin{DoxyParamCaption}\item[{Number}]{min,  }\item[{Number}]{max }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Generate a random number between min and max. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Number} & The type of the number \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em min} & The minimum value \\
+\hline
+{\em max} & The maximum value \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The random number 
+\end{DoxyReturn}
+\Hypertarget{classRandom_ae47ed071bf8377a016fb9496692f80c1}\label{classRandom_ae47ed071bf8377a016fb9496692f80c1} 
+\index{Random@{Random}!selectWithChance@{selectWithChance}}
+\index{selectWithChance@{selectWithChance}!Random@{Random}}
+\doxysubsubsection{\texorpdfstring{selectWithChance()}{selectWithChance()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+T Random\+::select\+With\+Chance (\begin{DoxyParamCaption}\item[{const std\+::unordered\+\_\+map$<$ T, int $>$ \&}]{pairs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Select a variable based on chances. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of the variable \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em pairs} & The pairs of variable and its chance \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Toolbox/\mbox{\hyperlink{Random_8h}{Random.\+h}}\item 
+src/\+Toolbox/Random.\+cpp\end{DoxyCompactItemize}

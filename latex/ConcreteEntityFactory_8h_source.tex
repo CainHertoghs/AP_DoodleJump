@@ -1,0 +1,29 @@
+\doxysection{Concrete\+Entity\+Factory.\+h}
+\hypertarget{ConcreteEntityFactory_8h_source}{}\label{ConcreteEntityFactory_8h_source}\index{src/Factories/ConcreteEntityFactory.h@{src/Factories/ConcreteEntityFactory.h}}
+\mbox{\hyperlink{ConcreteEntityFactory_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ cain\ on\ 8/12/24.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOODLEJUMP\_CONCRETEENTITYFACTORY\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOODLEJUMP\_CONCRETEENTITYFACTORY\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{EntityFactory_8h}{EntityFactory.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classConcreteEntityFactory}{ConcreteEntityFactory}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classEntityFactory}{EntityFactory}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ std::shared\_ptr<Player>\ \mbox{\hyperlink{classConcreteEntityFactory_a26ce78a12b3cbd9fac87cd606c99744c}{createPlayer}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00034\ \ \ std::shared\_ptr<Platform>\ \mbox{\hyperlink{classConcreteEntityFactory_a2b3839b669470cecb19ad36a889a96fc}{createPlatform}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{PlatformType}}\ platformType)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00043\ \ \ std::shared\_ptr<BGTile>\ \mbox{\hyperlink{classConcreteEntityFactory_a36650c2f14378df96e22606e4e74331d}{createBGTile}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00052\ \ \ std::shared\_ptr<Bonus>\ \mbox{\hyperlink{classConcreteEntityFactory_a34cac6b7d324281d8d67f20d3757f70d}{createBonus}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{BonusType}}\ bonusType)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00054\ \};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOODLEJUMP\_CONCRETEENTITYFACTORY\_H}}
+
+\end{DoxyCode}

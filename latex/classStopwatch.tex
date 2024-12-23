@@ -1,0 +1,74 @@
+\doxysection{Stopwatch Class Reference}
+\hypertarget{classStopwatch}{}\label{classStopwatch}\index{Stopwatch@{Stopwatch}}
+
+
+Singleton that serves as stopwatch for the game.  
+
+
+
+
+{\ttfamily \#include $<$Stopwatch.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classStopwatch_a2b5f9e517a005b1afb8293c0eeea7ae2}\label{classStopwatch_a2b5f9e517a005b1afb8293c0eeea7ae2} 
+{\bfseries Stopwatch} (\mbox{\hyperlink{classStopwatch}{Stopwatch}} const \&)=delete
+\begin{DoxyCompactList}\small\item\em Delete the copy constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classStopwatch_aad7bacbbcb09734cd0eb8dad0d903f3c}\label{classStopwatch_aad7bacbbcb09734cd0eb8dad0d903f3c} 
+\mbox{\hyperlink{classStopwatch}{Stopwatch}} \& {\bfseries operator=} (\mbox{\hyperlink{classStopwatch}{Stopwatch}} const \&)=delete
+\begin{DoxyCompactList}\small\item\em Delete the assignment operator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Time $>$ }\\Time \mbox{\hyperlink{classStopwatch_a5ec91626239c9cdaa6d0d34ff243d4d5}{get\+Duration}} ()
+\begin{DoxyCompactList}\small\item\em Get the duration of the stopwatch. \end{DoxyCompactList}\item 
+\Hypertarget{classStopwatch_a42c7014e7fffcf4c56ca6fb07f8eb31c}\label{classStopwatch_a42c7014e7fffcf4c56ca6fb07f8eb31c} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Reset the stopwatch. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classStopwatch}{Stopwatch}} \& \mbox{\hyperlink{classStopwatch_ae8cfd6ad5161541a7dc62fe3b3e1ca6b}{get\+Instance}} ()
+\begin{DoxyCompactList}\small\item\em Get the instance of the \doxylink{classStopwatch}{Stopwatch}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Singleton that serves as stopwatch for the game. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classStopwatch_a5ec91626239c9cdaa6d0d34ff243d4d5}\label{classStopwatch_a5ec91626239c9cdaa6d0d34ff243d4d5} 
+\index{Stopwatch@{Stopwatch}!getDuration@{getDuration}}
+\index{getDuration@{getDuration}!Stopwatch@{Stopwatch}}
+\doxysubsubsection{\texorpdfstring{getDuration()}{getDuration()}}
+{\footnotesize\ttfamily template$<$class Time $>$ \\
+Time Stopwatch\+::get\+Duration (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the duration of the stopwatch. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Time} & The type of the duration \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The duration of the stopwatch 
+\end{DoxyReturn}
+\Hypertarget{classStopwatch_ae8cfd6ad5161541a7dc62fe3b3e1ca6b}\label{classStopwatch_ae8cfd6ad5161541a7dc62fe3b3e1ca6b} 
+\index{Stopwatch@{Stopwatch}!getInstance@{getInstance}}
+\index{getInstance@{getInstance}!Stopwatch@{Stopwatch}}
+\doxysubsubsection{\texorpdfstring{getInstance()}{getInstance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classStopwatch}{Stopwatch}} \& Stopwatch\+::get\+Instance (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the instance of the \doxylink{classStopwatch}{Stopwatch}. 
+
+\begin{DoxyReturn}{Returns}
+The instance of the \doxylink{classStopwatch}{Stopwatch} 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Toolbox/\mbox{\hyperlink{Stopwatch_8h}{Stopwatch.\+h}}\item 
+src/\+Toolbox/Stopwatch.\+cpp\end{DoxyCompactItemize}

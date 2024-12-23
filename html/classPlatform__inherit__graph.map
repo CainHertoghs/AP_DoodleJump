@@ -1,0 +1,15 @@
+<map id="Platform" name="Platform">
+<area shape="rect" id="Node000001" title="The abstract class that represents the platforms in the game. Inherits from EntityModel." alt="" coords="268,152,347,177"/>
+<area shape="rect" id="Node000004" href="$classhorizontalPlatform.html" title="The class that represents the horizontal moving platforms in the game. Inherits from Platform." alt="" coords="5,225,148,251"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="258,184,115,228,113,223,256,179"/>
+<area shape="rect" id="Node000005" href="$classstaticPlatform.html" title="The class that represents the static platforms in the game. Inherits from Platform." alt="" coords="173,225,287,251"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="287,189,244,227,241,223,283,185"/>
+<area shape="rect" id="Node000006" href="$classtemporaryPlatform.html" title="The class that represents the temporary platforms in the game. Inherits from Platform." alt="" coords="311,225,458,251"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="332,185,374,223,370,227,328,189"/>
+<area shape="rect" id="Node000007" href="$classverticalPlatform.html" title="The class that represents the vertical moving platforms in the game. Inherits from Platform." alt="" coords="483,225,609,251"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="360,179,508,223,507,228,358,184"/>
+<area shape="rect" id="Node000002" href="$classEntityModel.html" title="Represents the abstract model of an entity in the game. Inherited from the Subject class." alt="" coords="257,79,357,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="310,118,310,152,305,152,305,118"/>
+<area shape="rect" id="Node000003" href="$classSubject.html" title="The class that serves as the subject in the observer pattern." alt="" coords="272,5,343,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,44,310,79,305,79,305,44"/>
+</map>

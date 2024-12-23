@@ -1,0 +1,214 @@
+\doxysection{Bonus Class Reference}
+\hypertarget{classBonus}{}\label{classBonus}\index{Bonus@{Bonus}}
+
+
+The abstract class that represents a bonus in the game. Inherits from \doxylink{classEntityModel}{Entity\+Model}.  
+
+
+
+
+{\ttfamily \#include $<$Bonus.\+h$>$}
+
+
+
+Inheritance diagram for Bonus\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=198pt]{classBonus__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Bonus\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{classBonus__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBonus_ae89c285fee644a4dd083df681ddc7a52}{Bonus}} (double width, double height, double x, double y)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{classBonus}{Bonus} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBonus_acfe968fd24c809968da49af7d4ad6fc9}{update}} (double elapsed\+Time) override
+\begin{DoxyCompactList}\small\item\em Update the bonus. Check if it is under the screen and update the views and hitbox. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBonus_a80ab0423080b1b6e7d6eaa0a41c7a3a3}{update\+Hit\+Box}} () override
+\begin{DoxyCompactList}\small\item\em Update the hitbox of the bonus. \end{DoxyCompactList}\item 
+\Hypertarget{classBonus_ab14f9d424054adf6aa56d4c85a96c462}\label{classBonus_ab14f9d424054adf6aa56d4c85a96c462} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Bonus} () override=default
+\begin{DoxyCompactList}\small\item\em Destroy the \doxylink{classBonus}{Bonus} object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classBonus_a674e07595feec4ebb4112af14f0723fe}{bonus\+Used}} ()=0
+\begin{DoxyCompactList}\small\item\em Notify the observers that the bonus has been used. (Pure virtual) \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{Bonus\+Type}} \mbox{\hyperlink{classBonus_ad44a3ce4e8aa90b4af715b9fe2edce2b}{get\+Bonus\+Type}} () const =0
+\begin{DoxyCompactList}\small\item\em Get the type of the bonus (Pure virtual) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBonus_aa4655dfb221bc67319c2ac412ab824da}{is\+Under\+Screen}} () const
+\begin{DoxyCompactList}\small\item\em Check if the bonus is under the screen. \end{DoxyCompactList}\item 
+\Hypertarget{classBonus_a25ec77e7ff11fc08a5749cc22ce72b18}\label{classBonus_a25ec77e7ff11fc08a5749cc22ce72b18} 
+void {\bfseries set\+Obsolete} ()
+\begin{DoxyCompactList}\small\item\em Set the bonus as obsolete. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBonus_ab6037977baf303c13e36859ea3c6bc4c}{is\+Obsolete}} () const
+\begin{DoxyCompactList}\small\item\em Check if the bonus is obsolete. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityModel}{Entity\+Model}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEntityModel_a0a4d00afcab17c659c3b391e5a0f7247}{Entity\+Model}} (double width, double height, double x, double y)
+\begin{DoxyCompactList}\small\item\em The constructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_af310f0ef063da8e6d0dd5ea2f610603c}{get\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Get the width of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a15aa5afa7a1b8ac8dec57473883ac2e0}{get\+Height}} () const
+\begin{DoxyCompactList}\small\item\em Get the height of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a328e889b7c67bc625391ad56a196db91}{set\+Coordinates}} (double x, double y)
+\begin{DoxyCompactList}\small\item\em Set the coordinates of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a2b1024e5e326e98f4dd524e95ca5a91b}{getX}} () const
+\begin{DoxyCompactList}\small\item\em Get the x coordinate of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_ae9cdc884db4d9db2f22b4680e6f80384}{getY}} () const
+\begin{DoxyCompactList}\small\item\em Get the y coordinate of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a57c8ebf8ef43ed9b1d2d4b9a7f4cb9d4}{add\+View}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEntityView}{Entity\+View}} $>$ \&view)
+\begin{DoxyCompactList}\small\item\em Add a view to the entity. \end{DoxyCompactList}\item 
+void {\bfseries remove\+Views} ()
+\begin{DoxyCompactList}\small\item\em Remove all views from the entity. \end{DoxyCompactList}\item 
+void {\bfseries update\+Views} ()
+\begin{DoxyCompactList}\small\item\em Update the views of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_aec9bda44807bcba283536a0a14070115}{set\+Hit\+Box}} (double top, double bottom, double left, double right)
+\begin{DoxyCompactList}\small\item\em Set the hitbox of the entity. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structEntityHitBox}{Entity\+Hit\+Box}} \& \mbox{\hyperlink{classEntityModel_a6ee604291b151901bba2547865a4070b}{get\+Hit\+Box}} () const
+\begin{DoxyCompactList}\small\item\em Get the hitbox of the entity. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Entity\+Model} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSubject}{Subject}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSubject_a62a415ccc278f93b40f386a10a669d50}{attach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Attach an observer to the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_a867eae02dd2392c01ee949a5fdb8099d}{detach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Detach an observer from the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_ae6fc9623f1e739b06c7b863f395651a2}{notify}} (double score\+Change)
+\begin{DoxyCompactList}\small\item\em Notify the observers of a change. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The abstract class that represents a bonus in the game. Inherits from \doxylink{classEntityModel}{Entity\+Model}. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBonus_ae89c285fee644a4dd083df681ddc7a52}\label{classBonus_ae89c285fee644a4dd083df681ddc7a52} 
+\index{Bonus@{Bonus}!Bonus@{Bonus}}
+\index{Bonus@{Bonus}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{Bonus()}{Bonus()}}
+{\footnotesize\ttfamily Bonus\+::\+Bonus (\begin{DoxyParamCaption}\item[{double}]{width,  }\item[{double}]{height,  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{classBonus}{Bonus} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & The width of the bonus \\
+\hline
+{\em height} & The height of the bonus \\
+\hline
+{\em x} & The x coordinate of the bonus \\
+\hline
+{\em y} & The y coordinate of the bonus \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBonus_a674e07595feec4ebb4112af14f0723fe}\label{classBonus_a674e07595feec4ebb4112af14f0723fe} 
+\index{Bonus@{Bonus}!bonusUsed@{bonusUsed}}
+\index{bonusUsed@{bonusUsed}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{bonusUsed()}{bonusUsed()}}
+{\footnotesize\ttfamily virtual void Bonus\+::bonus\+Used (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Notify the observers that the bonus has been used. (Pure virtual) 
+
+
+
+Implemented in \mbox{\hyperlink{classSpring_ad76e44cb57f26aa95858b0cebe6a613d}{Spring}}, and \mbox{\hyperlink{classJetpack_a0bcf46a9c3ea48a036765695172ba4bf}{Jetpack}}.
+
+\Hypertarget{classBonus_ad44a3ce4e8aa90b4af715b9fe2edce2b}\label{classBonus_ad44a3ce4e8aa90b4af715b9fe2edce2b} 
+\index{Bonus@{Bonus}!getBonusType@{getBonusType}}
+\index{getBonusType@{getBonusType}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{getBonusType()}{getBonusType()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{Bonus\+Type}} Bonus\+::get\+Bonus\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Get the type of the bonus (Pure virtual) 
+
+\begin{DoxyReturn}{Returns}
+The type of the bonus 
+\end{DoxyReturn}
+
+
+Implemented in \mbox{\hyperlink{classSpring_a0ef892a7b62556c214fe3962b266de1c}{Spring}}, and \mbox{\hyperlink{classJetpack_a1eacf703d6010dca1391fbf1676bb67c}{Jetpack}}.
+
+\Hypertarget{classBonus_ab6037977baf303c13e36859ea3c6bc4c}\label{classBonus_ab6037977baf303c13e36859ea3c6bc4c} 
+\index{Bonus@{Bonus}!isObsolete@{isObsolete}}
+\index{isObsolete@{isObsolete}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{isObsolete()}{isObsolete()}}
+{\footnotesize\ttfamily bool Bonus\+::is\+Obsolete (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Check if the bonus is obsolete. 
+
+\begin{DoxyReturn}{Returns}
+True if the bonus is obsolete, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classBonus_aa4655dfb221bc67319c2ac412ab824da}\label{classBonus_aa4655dfb221bc67319c2ac412ab824da} 
+\index{Bonus@{Bonus}!isUnderScreen@{isUnderScreen}}
+\index{isUnderScreen@{isUnderScreen}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{isUnderScreen()}{isUnderScreen()}}
+{\footnotesize\ttfamily bool Bonus\+::is\+Under\+Screen (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Check if the bonus is under the screen. 
+
+\begin{DoxyReturn}{Returns}
+True if the bonus is under the screen, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classBonus_acfe968fd24c809968da49af7d4ad6fc9}\label{classBonus_acfe968fd24c809968da49af7d4ad6fc9} 
+\index{Bonus@{Bonus}!update@{update}}
+\index{update@{update}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void Bonus\+::update (\begin{DoxyParamCaption}\item[{double}]{elapsed\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the bonus. Check if it is under the screen and update the views and hitbox. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+Time} & The time elapsed since the last update \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classEntityModel_afdf175eddadf34e56814d17e9ec09f90}{Entity\+Model}}.
+
+\Hypertarget{classBonus_a80ab0423080b1b6e7d6eaa0a41c7a3a3}\label{classBonus_a80ab0423080b1b6e7d6eaa0a41c7a3a3} 
+\index{Bonus@{Bonus}!updateHitBox@{updateHitBox}}
+\index{updateHitBox@{updateHitBox}!Bonus@{Bonus}}
+\doxysubsubsection{\texorpdfstring{updateHitBox()}{updateHitBox()}}
+{\footnotesize\ttfamily void Bonus\+::update\+Hit\+Box (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the hitbox of the bonus. 
+
+
+
+Implements \mbox{\hyperlink{classEntityModel_af891aee0a0f16a87435c754b5f2d939a}{Entity\+Model}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Entities/\mbox{\hyperlink{Bonus_8h}{Bonus.\+h}}\item 
+src/\+Entities/Bonus.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,124 @@
+\doxysection{Platform\+View Class Reference}
+\hypertarget{classPlatformView}{}\label{classPlatformView}\index{PlatformView@{PlatformView}}
+
+
+Class that represents the view of a platform. Inherits from \doxylink{classEntityView}{Entity\+View}.  
+
+
+
+
+{\ttfamily \#include $<$Platform\+View.\+h$>$}
+
+
+
+Inheritance diagram for Platform\+View\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{classPlatformView__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Platform\+View\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{classPlatformView__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPlatformView_ae85bf17d4baf4515395b9b3daecaf216}{Platform\+View}} (\mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}} type)
+\begin{DoxyCompactList}\small\item\em Constructor for the \doxylink{classPlatformView}{Platform\+View}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlatformView_ae3fa2fad6d1cdc2851c9bed4eb857bce}{update}} (std\+::pair$<$ float, float $>$ position) override
+\begin{DoxyCompactList}\small\item\em Update the platform view. \end{DoxyCompactList}\item 
+\Hypertarget{classPlatformView_a08bd7827aa2df114c9094b95ab68f245}\label{classPlatformView_a08bd7827aa2df114c9094b95ab68f245} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Platform\+View} () override=default
+\begin{DoxyCompactList}\small\item\em Destructor for the \doxylink{classPlatformView}{Platform\+View}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}} \mbox{\hyperlink{classPlatformView_aac6ceb57a3b0408b0eadb2165aaaef29}{get\+Type}} () const
+\begin{DoxyCompactList}\small\item\em Get the type of the platform. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityView}{Entity\+View}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Entity\+View} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classEntityView}{Entity\+View} class. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityView_a5441abf8c84126e75fc033d3b2e6c245}{getX}} () const
+\begin{DoxyCompactList}\small\item\em Get the x coordinate of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityView_a1a5b20534fba0da23300168635aafd85}{getY}} () const
+\begin{DoxyCompactList}\small\item\em Get the y coordinate of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityView_a7e713866c2df87e641038a14625f1f46}{remove}} ()
+\item 
+bool \mbox{\hyperlink{classEntityView_abcc78f9447f0caad128c423cf14abad8}{has\+No\+Purpose}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classEntityView}{Entity\+View}}}
+\begin{DoxyCompactItemize}
+\item 
+double {\bfseries x} = 0
+\begin{DoxyCompactList}\small\item\em The x coordinate of the entity. \end{DoxyCompactList}\item 
+double {\bfseries y} = 0
+\begin{DoxyCompactList}\small\item\em The y coordinate of the entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Class that represents the view of a platform. Inherits from \doxylink{classEntityView}{Entity\+View}. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPlatformView_ae85bf17d4baf4515395b9b3daecaf216}\label{classPlatformView_ae85bf17d4baf4515395b9b3daecaf216} 
+\index{PlatformView@{PlatformView}!PlatformView@{PlatformView}}
+\index{PlatformView@{PlatformView}!PlatformView@{PlatformView}}
+\doxysubsubsection{\texorpdfstring{PlatformView()}{PlatformView()}}
+{\footnotesize\ttfamily Platform\+View\+::\+Platform\+View (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}}}]{type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructor for the \doxylink{classPlatformView}{Platform\+View}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & The type of the platform \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlatformView_aac6ceb57a3b0408b0eadb2165aaaef29}\label{classPlatformView_aac6ceb57a3b0408b0eadb2165aaaef29} 
+\index{PlatformView@{PlatformView}!getType@{getType}}
+\index{getType@{getType}!PlatformView@{PlatformView}}
+\doxysubsubsection{\texorpdfstring{getType()}{getType()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{Platform\+Type}} Platform\+View\+::get\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the type of the platform. 
+
+\begin{DoxyReturn}{Returns}
+The type of the platform 
+\end{DoxyReturn}
+\Hypertarget{classPlatformView_ae3fa2fad6d1cdc2851c9bed4eb857bce}\label{classPlatformView_ae3fa2fad6d1cdc2851c9bed4eb857bce} 
+\index{PlatformView@{PlatformView}!update@{update}}
+\index{update@{update}!PlatformView@{PlatformView}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void Platform\+View\+::update (\begin{DoxyParamCaption}\item[{std\+::pair$<$ float, float $>$}]{position }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the platform view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em position} & The position of the platform \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classEntityView_a58679fda42a0e40eaf327f23b5dd4ddb}{Entity\+View}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Views/\mbox{\hyperlink{PlatformView_8h}{Platform\+View.\+h}}\item 
+src/\+Views/Platform\+View.\+cpp\end{DoxyCompactItemize}

@@ -1,0 +1,91 @@
+\doxysection{World.\+h}
+\hypertarget{World_8h_source}{}\label{World_8h_source}\index{src/World/World.h@{src/World/World.h}}
+\mbox{\hyperlink{World_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ cain\ on\ 24/11/24.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOODLEJUMP\_WORLD\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOODLEJUMP\_WORLD\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}../Enums/Enums.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}../Factories/ConcreteEntityFactory.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Camera_8h}{Camera.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Forward\ declarations}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayer}{Player}};}
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlatform}{Platform}};}
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBonus}{Bonus}};}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBGTile}{BGTile}};}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classScore}{Score}};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classWorld}{World}}\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ std::shared\_ptr<Player>\ player;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00042\ \ \ std::vector<std::shared\_ptr<Platform>>\ platforms;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00047\ \ \ std::vector<std::shared\_ptr<Bonus>>\ bonuses;}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00052\ \ \ std::vector<std::shared\_ptr<BGTile>>\ bgTiles;}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00057\ \ \ std::unique\_ptr<Camera>\ camera;}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00062\ \ \ std::unique\_ptr<ConcreteEntityFactory>\ factory;}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00067\ \ \ std::shared\_ptr<Score>\ score;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keywordtype}{double}\ height\ =\ 0;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00077\ \ \ \textcolor{keywordtype}{int}\ platformCount\ =\ 0;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00082\ \ \ \textcolor{keywordtype}{int}\ startPlatformCount\ =\ 0;}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{int}\ minPlatformCount\ =\ 0;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ \ \ \textcolor{keywordtype}{int}\ bonusChance\ =\ 0;}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00098\ \ \ std::unordered\_map<PlatformType,\ int>\ platformTypeChances\ =\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \{PlatformType::STATIC,\ 100\},}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \{PlatformType::HORIZONTAL,\ 0\},}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \{PlatformType::VERTICAL,\ 0\},}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \{PlatformType::TEMPORARY,\ 0\}\};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00108\ \ \ std::unordered\_map<PlatformType,\ int>\ originalChances\ =\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \{PlatformType::STATIC,\ 100\},}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \{PlatformType::HORIZONTAL,\ 0\},}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \{PlatformType::VERTICAL,\ 0\},}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \{PlatformType::TEMPORARY,\ 0\}\};}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00118\ \ \ \mbox{\hyperlink{classWorld_afa39d4e6f714a7a3691ac0c656f5e8a8}{World}}();}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00123\ \ \ \mbox{\hyperlink{classWorld_a3d07ed2f713c3946fbbaa3a1b7b7f8c0}{\string~World}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00128\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_a7f790475fc1492b7a418d3a2d4436516}{createWorld}}();}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00134\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_a778abf590cbba4f217c8cbc323504430}{update}}(\textcolor{keywordtype}{double}\ elapsedTime);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00139\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_ac39addb5a11cad188db6a4984ad89717}{movePlayerLeft}}();}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00144\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_adf30ef99253bcc3f4212c59f1859c12f}{movePlayerRight}}();}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00149\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_afa6747ac03bb1f353229e0d53564b350}{stopHorizontalMovement}}();}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00156\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_a12f7ef13f14c9e96087560d58001305a}{makePlatforms}}(\textcolor{keywordtype}{int}\ amount);}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00161\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_a231521659296732f470d7051166c7a05}{attachScore}}(\textcolor{keyword}{const}\ std::shared\_ptr<Score>\ \&scoreObject);}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00166\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_a9ea86b3faa211bac0cc1f8beec534672}{reset}}();}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00172\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classWorld_ae1a13fd00a0d31369564fcd9719706bf}{setDifficulty}}(\textcolor{keywordtype}{int}\ score);}
+\DoxyCodeLine{00173\ \};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOODLEJUMP\_WORLD\_H}}
+
+\end{DoxyCode}

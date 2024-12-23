@@ -1,0 +1,259 @@
+\doxysection{Entity\+Model Class Reference}
+\hypertarget{classEntityModel}{}\label{classEntityModel}\index{EntityModel@{EntityModel}}
+
+
+Represents the abstract model of an entity in the game. Inherited from the \doxylink{classSubject}{Subject} class.  
+
+
+
+
+{\ttfamily \#include $<$Entity\+Model.\+h$>$}
+
+
+
+Inheritance diagram for Entity\+Model\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classEntityModel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Entity\+Model\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=155pt]{classEntityModel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classEntityModel_a0a4d00afcab17c659c3b391e5a0f7247}{Entity\+Model}} (double width, double height, double x, double y)
+\begin{DoxyCompactList}\small\item\em The constructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_af310f0ef063da8e6d0dd5ea2f610603c}{get\+Width}} () const
+\begin{DoxyCompactList}\small\item\em Get the width of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a15aa5afa7a1b8ac8dec57473883ac2e0}{get\+Height}} () const
+\begin{DoxyCompactList}\small\item\em Get the height of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a328e889b7c67bc625391ad56a196db91}{set\+Coordinates}} (double x, double y)
+\begin{DoxyCompactList}\small\item\em Set the coordinates of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_a2b1024e5e326e98f4dd524e95ca5a91b}{getX}} () const
+\begin{DoxyCompactList}\small\item\em Get the x coordinate of the entity. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classEntityModel_ae9cdc884db4d9db2f22b4680e6f80384}{getY}} () const
+\begin{DoxyCompactList}\small\item\em Get the y coordinate of the entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_a57c8ebf8ef43ed9b1d2d4b9a7f4cb9d4}{add\+View}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEntityView}{Entity\+View}} $>$ \&view)
+\begin{DoxyCompactList}\small\item\em Add a view to the entity. \end{DoxyCompactList}\item 
+\Hypertarget{classEntityModel_a9dab1bd9e37e996bc0faf1ec581bcd7a}\label{classEntityModel_a9dab1bd9e37e996bc0faf1ec581bcd7a} 
+void {\bfseries remove\+Views} ()
+\begin{DoxyCompactList}\small\item\em Remove all views from the entity. \end{DoxyCompactList}\item 
+\Hypertarget{classEntityModel_af219e296ce32519a6561e50a4198d757}\label{classEntityModel_af219e296ce32519a6561e50a4198d757} 
+void {\bfseries update\+Views} ()
+\begin{DoxyCompactList}\small\item\em Update the views of the entity. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classEntityModel_afdf175eddadf34e56814d17e9ec09f90}{update}} (double elapsed\+Time)=0
+\begin{DoxyCompactList}\small\item\em Update the entity (Pure virtual) \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classEntityModel_af891aee0a0f16a87435c754b5f2d939a}{update\+Hit\+Box}} ()=0
+\begin{DoxyCompactList}\small\item\em Update the hitbox of the entity (Pure virtual) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classEntityModel_aec9bda44807bcba283536a0a14070115}{set\+Hit\+Box}} (double top, double bottom, double left, double right)
+\begin{DoxyCompactList}\small\item\em Set the hitbox of the entity. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structEntityHitBox}{Entity\+Hit\+Box}} \& \mbox{\hyperlink{classEntityModel_a6ee604291b151901bba2547865a4070b}{get\+Hit\+Box}} () const
+\begin{DoxyCompactList}\small\item\em Get the hitbox of the entity. \end{DoxyCompactList}\item 
+\Hypertarget{classEntityModel_a4936388a0e783826fee0a80421b88671}\label{classEntityModel_a4936388a0e783826fee0a80421b88671} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Entity\+Model} ()=default
+\begin{DoxyCompactList}\small\item\em The destructor for the \doxylink{classEntityModel}{Entity\+Model}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSubject}{Subject}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSubject_a62a415ccc278f93b40f386a10a669d50}{attach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Attach an observer to the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_a867eae02dd2392c01ee949a5fdb8099d}{detach}} (const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classObserver}{Observer}} $>$ \&observer)
+\begin{DoxyCompactList}\small\item\em Detach an observer from the subject. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSubject_ae6fc9623f1e739b06c7b863f395651a2}{notify}} (double score\+Change)
+\begin{DoxyCompactList}\small\item\em Notify the observers of a change. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the abstract model of an entity in the game. Inherited from the \doxylink{classSubject}{Subject} class. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classEntityModel_a0a4d00afcab17c659c3b391e5a0f7247}\label{classEntityModel_a0a4d00afcab17c659c3b391e5a0f7247} 
+\index{EntityModel@{EntityModel}!EntityModel@{EntityModel}}
+\index{EntityModel@{EntityModel}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{EntityModel()}{EntityModel()}}
+{\footnotesize\ttfamily Entity\+Model\+::\+Entity\+Model (\begin{DoxyParamCaption}\item[{double}]{width,  }\item[{double}]{height,  }\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})}
+
+
+
+The constructor for the \doxylink{classEntityModel}{Entity\+Model}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em width} & The width of the entity \\
+\hline
+{\em height} & The height of the entity \\
+\hline
+{\em x} & The x coordinate of the entity \\
+\hline
+{\em y} & The y coordinate of the entity \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classEntityModel_a57c8ebf8ef43ed9b1d2d4b9a7f4cb9d4}\label{classEntityModel_a57c8ebf8ef43ed9b1d2d4b9a7f4cb9d4} 
+\index{EntityModel@{EntityModel}!addView@{addView}}
+\index{addView@{addView}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{addView()}{addView()}}
+{\footnotesize\ttfamily void Entity\+Model\+::add\+View (\begin{DoxyParamCaption}\item[{const std\+::shared\+\_\+ptr$<$ \mbox{\hyperlink{classEntityView}{Entity\+View}} $>$ \&}]{view }\end{DoxyParamCaption})}
+
+
+
+Add a view to the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em view} & The view to add \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEntityModel_a15aa5afa7a1b8ac8dec57473883ac2e0}\label{classEntityModel_a15aa5afa7a1b8ac8dec57473883ac2e0} 
+\index{EntityModel@{EntityModel}!getHeight@{getHeight}}
+\index{getHeight@{getHeight}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{getHeight()}{getHeight()}}
+{\footnotesize\ttfamily double Entity\+Model\+::get\+Height (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the height of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The height of the entity 
+\end{DoxyReturn}
+\Hypertarget{classEntityModel_a6ee604291b151901bba2547865a4070b}\label{classEntityModel_a6ee604291b151901bba2547865a4070b} 
+\index{EntityModel@{EntityModel}!getHitBox@{getHitBox}}
+\index{getHitBox@{getHitBox}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{getHitBox()}{getHitBox()}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structEntityHitBox}{Entity\+Hit\+Box}} \& Entity\+Model\+::get\+Hit\+Box (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the hitbox of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The hitbox of the entity 
+\end{DoxyReturn}
+\Hypertarget{classEntityModel_af310f0ef063da8e6d0dd5ea2f610603c}\label{classEntityModel_af310f0ef063da8e6d0dd5ea2f610603c} 
+\index{EntityModel@{EntityModel}!getWidth@{getWidth}}
+\index{getWidth@{getWidth}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{getWidth()}{getWidth()}}
+{\footnotesize\ttfamily double Entity\+Model\+::get\+Width (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the width of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The width of the entity 
+\end{DoxyReturn}
+\Hypertarget{classEntityModel_a2b1024e5e326e98f4dd524e95ca5a91b}\label{classEntityModel_a2b1024e5e326e98f4dd524e95ca5a91b} 
+\index{EntityModel@{EntityModel}!getX@{getX}}
+\index{getX@{getX}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{getX()}{getX()}}
+{\footnotesize\ttfamily double Entity\+Model\+::getX (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the x coordinate of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The x coordinate of the entity 
+\end{DoxyReturn}
+\Hypertarget{classEntityModel_ae9cdc884db4d9db2f22b4680e6f80384}\label{classEntityModel_ae9cdc884db4d9db2f22b4680e6f80384} 
+\index{EntityModel@{EntityModel}!getY@{getY}}
+\index{getY@{getY}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{getY()}{getY()}}
+{\footnotesize\ttfamily double Entity\+Model\+::getY (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Get the y coordinate of the entity. 
+
+\begin{DoxyReturn}{Returns}
+The y coordinate of the entity 
+\end{DoxyReturn}
+\Hypertarget{classEntityModel_a328e889b7c67bc625391ad56a196db91}\label{classEntityModel_a328e889b7c67bc625391ad56a196db91} 
+\index{EntityModel@{EntityModel}!setCoordinates@{setCoordinates}}
+\index{setCoordinates@{setCoordinates}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{setCoordinates()}{setCoordinates()}}
+{\footnotesize\ttfamily void Entity\+Model\+::set\+Coordinates (\begin{DoxyParamCaption}\item[{double}]{x,  }\item[{double}]{y }\end{DoxyParamCaption})}
+
+
+
+Set the coordinates of the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x coordinate \\
+\hline
+{\em y} & The y coordinate \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEntityModel_aec9bda44807bcba283536a0a14070115}\label{classEntityModel_aec9bda44807bcba283536a0a14070115} 
+\index{EntityModel@{EntityModel}!setHitBox@{setHitBox}}
+\index{setHitBox@{setHitBox}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{setHitBox()}{setHitBox()}}
+{\footnotesize\ttfamily void Entity\+Model\+::set\+Hit\+Box (\begin{DoxyParamCaption}\item[{double}]{top,  }\item[{double}]{bottom,  }\item[{double}]{left,  }\item[{double}]{right }\end{DoxyParamCaption})}
+
+
+
+Set the hitbox of the entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em top} & The top of the hitbox \\
+\hline
+{\em bottom} & The bottom of the hitbox \\
+\hline
+{\em left} & The left of the hitbox \\
+\hline
+{\em right} & The right of the hitbox \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classEntityModel_afdf175eddadf34e56814d17e9ec09f90}\label{classEntityModel_afdf175eddadf34e56814d17e9ec09f90} 
+\index{EntityModel@{EntityModel}!update@{update}}
+\index{update@{update}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily virtual void Entity\+Model\+::update (\begin{DoxyParamCaption}\item[{double}]{elapsed\+Time }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Update the entity (Pure virtual) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+Time} & The time elapsed since the last update \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classBGTile_a0643f0b2dd7af78e28f65c36cc1b5f45}{BGTile}}, \mbox{\hyperlink{classBonus_acfe968fd24c809968da49af7d4ad6fc9}{Bonus}}, \mbox{\hyperlink{classPlatform_a39b85a251b3b8081b91f089892007e6b}{Platform}}, \mbox{\hyperlink{classhorizontalPlatform_a831aa558ea014fd89916dfa444839c80}{horizontal\+Platform}}, \mbox{\hyperlink{classverticalPlatform_a06dfdbea3056c761d20e8ce93e9e8f60}{vertical\+Platform}}, and \mbox{\hyperlink{classPlayer_a4721e7802d85102d57cd5b8a100f0484}{Player}}.
+
+\Hypertarget{classEntityModel_af891aee0a0f16a87435c754b5f2d939a}\label{classEntityModel_af891aee0a0f16a87435c754b5f2d939a} 
+\index{EntityModel@{EntityModel}!updateHitBox@{updateHitBox}}
+\index{updateHitBox@{updateHitBox}!EntityModel@{EntityModel}}
+\doxysubsubsection{\texorpdfstring{updateHitBox()}{updateHitBox()}}
+{\footnotesize\ttfamily virtual void Entity\+Model\+::update\+Hit\+Box (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Update the hitbox of the entity (Pure virtual) 
+
+
+
+Implemented in \mbox{\hyperlink{classBGTile_a325f5503ac237ccf4335d81a24cc11f6}{BGTile}}, \mbox{\hyperlink{classBonus_a80ab0423080b1b6e7d6eaa0a41c7a3a3}{Bonus}}, \mbox{\hyperlink{classPlatform_a938743c62a118c05b9a693b3e694cac7}{Platform}}, and \mbox{\hyperlink{classPlayer_a0875213c092c0a2ec5f77b9b070014bf}{Player}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\+Entities/\mbox{\hyperlink{EntityModel_8h}{Entity\+Model.\+h}}\item 
+src/\+Entities/Entity\+Model.\+cpp\end{DoxyCompactItemize}

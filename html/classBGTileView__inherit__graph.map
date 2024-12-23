@@ -1,0 +1,5 @@
+<map id="BGTileView" name="BGTileView">
+<area shape="rect" id="Node000001" title="Class that represents the view of the background tiles. Inherits from EntityView." alt="" coords="5,79,103,104"/>
+<area shape="rect" id="Node000002" href="$classEntityView.html" title="The class that represents the view of an entity." alt="" coords="8,5,100,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,44,57,79,51,79,51,44"/>
+</map>

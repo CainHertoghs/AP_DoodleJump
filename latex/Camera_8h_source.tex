@@ -1,0 +1,30 @@
+\doxysection{Camera.\+h}
+\hypertarget{Camera_8h_source}{}\label{Camera_8h_source}\index{src/World/Camera.h@{src/World/Camera.h}}
+\mbox{\hyperlink{Camera_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ cain\ on\ 24/11/24.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOODLEJUMP\_CAMERA\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOODLEJUMP\_CAMERA\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}../Entities/Subject.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}../utils.h"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classCamera}{Camera}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classSubject}{Subject}}\ \{}
+\DoxyCodeLine{00022\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{float}\ height\ =\ Utils::windowHeight\ /\ 2.0;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00032\ \ \ \mbox{\hyperlink{classCamera_ae23af4d7cab430c77d537621cdd16b3f}{Camera}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{classCamera_adcb96efefa7af58e3ee6534b15d4979b}{\string~Camera}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00045\ \ \ [[nodiscard]]\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classCamera_a1caaebbf04ae702c562c7db8fbf5811e}{getDeltaY}}(\textcolor{keywordtype}{double}\ playerY);}
+\DoxyCodeLine{00046\ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOODLEJUMP\_CAMERA\_H}}
+
+\end{DoxyCode}

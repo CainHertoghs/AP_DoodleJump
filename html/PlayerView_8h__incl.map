@@ -1,0 +1,11 @@
+<map id="src/Views/PlayerView.h" name="src/Views/PlayerView.h">
+<area shape="rect" id="Node000001" title="The header file for the PlayerView class." alt="" coords="121,5,293,31"/>
+<area shape="rect" id="Node000002" href="$EntityView_8h.html" title="The header file for the EntityView class." alt="" coords="155,79,258,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,31,209,65,204,65,204,31"/>
+<area shape="rect" id="Node000003" href="$Observer_8h.html" title="The header file for the Observer class." alt="" coords="5,152,149,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,106,112,147,110,143,185,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="173,152,240,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="209,104,209,138,204,138,204,104"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="265,152,325,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="222,102,271,141,268,145,219,106"/>
+</map>

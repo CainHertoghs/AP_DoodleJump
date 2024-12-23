@@ -1,0 +1,40 @@
+\doxysection{Stopwatch.\+h}
+\hypertarget{Stopwatch_8h_source}{}\label{Stopwatch_8h_source}\index{src/Toolbox/Stopwatch.h@{src/Toolbox/Stopwatch.h}}
+\mbox{\hyperlink{Stopwatch_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ cain\ on\ 24/11/24.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOODLEJUMP\_STOPWATCH\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOODLEJUMP\_STOPWATCH\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ }TimePoint\ =\ std::chrono::time\_point<std::chrono::high\_resolution\_clock>;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classStopwatch}{Stopwatch}}\ \{}
+\DoxyCodeLine{00022\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00026\ \ \ TimePoint\ start;}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00032\ \ \ \textcolor{keyword}{static}\ TimePoint\ getCurrentTime();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{classStopwatch}{Stopwatch}}();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00044\ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classStopwatch}{Stopwatch}}\ \&\mbox{\hyperlink{classStopwatch_ae8cfd6ad5161541a7dc62fe3b3e1ca6b}{getInstance}}();}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{classStopwatch_a2b5f9e517a005b1afb8293c0eeea7ae2}{Stopwatch}}(\mbox{\hyperlink{classStopwatch}{Stopwatch}}\ \textcolor{keyword}{const}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00054\ \ \ \mbox{\hyperlink{classStopwatch}{Stopwatch}}\ \&\mbox{\hyperlink{classStopwatch_aad7bacbbcb09734cd0eb8dad0d903f3c}{operator=}}(\mbox{\hyperlink{classStopwatch}{Stopwatch}}\ \textcolor{keyword}{const}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00061\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Time>\ Time\ \mbox{\hyperlink{classStopwatch_a5ec91626239c9cdaa6d0d34ff243d4d5}{getDuration}}()\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{return}\ std::chrono::duration\_cast<Time>(getCurrentTime()\ -\/\ start);}
+\DoxyCodeLine{00063\ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classStopwatch_a42c7014e7fffcf4c56ca6fb07f8eb31c}{reset}}();}
+\DoxyCodeLine{00069\ \};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOODLEJUMP\_STOPWATCH\_H}}
+
+\end{DoxyCode}

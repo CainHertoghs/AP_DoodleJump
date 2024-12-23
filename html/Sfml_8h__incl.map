@@ -1,0 +1,18 @@
+<map id="src/Sfml/Sfml.h" name="src/Sfml/Sfml.h">
+<area shape="rect" id="Node000001" title="The header file for the Sfml class." alt="" coords="238,5,359,31"/>
+<area shape="rect" id="Node000002" href="$Enums_8h.html" title="Enums for the game." alt="" coords="5,152,144,177"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="282,33,106,147,103,142,279,29"/>
+<area shape="rect" id="Node000003" href="$Draw_8h.html" title="The header file for the Draw class." alt="" coords="345,79,412,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="313,29,357,68,354,72,310,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="168,152,315,177"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="296,32,253,140,248,138,291,30"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="571,152,648,177"/>
+<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="325,28,574,144,571,149,322,33"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="346,103,137,151,136,146,344,98"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="358,106,277,148,275,143,355,102"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="413,100,560,145,558,151,411,105"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="488,152,547,177"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="402,102,484,143,481,148,400,106"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="339,152,463,177"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="385,104,396,138,391,140,380,105"/>
+</map>

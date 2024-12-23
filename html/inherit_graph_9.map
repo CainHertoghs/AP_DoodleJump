@@ -1,0 +1,27 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$classSubject.html" title="The class that serves as the subject in the observer pattern." alt="" coords="5,81,76,107"/>
+<area shape="rect" id="Node000001" href="$classCamera.html" title="Class that represents the camera." alt="" coords="137,56,211,81"/>
+<area shape="poly" id="edge7_Node000000_Node000001" title=" " alt="" coords="89,82,137,73,138,78,90,87"/>
+<area shape="rect" id="Node000002" href="$classEntityModel.html" title="Represents the abstract model of an entity in the game. Inherited from the Subject class." alt="" coords="124,105,224,131"/>
+<area shape="poly" id="edge8_Node000000_Node000002" title=" " alt="" coords="90,100,124,106,123,112,89,105"/>
+<area shape="rect" id="Node000003" href="$classBGTile.html" title="Class that represents the background tiles, inherits from EntityModel." alt="" coords="279,19,344,44"/>
+<area shape="poly" id="edge9_Node000002_Node000003" title=" " alt="" coords="213,96,222,90,270,53,287,42,290,46,274,57,226,95,215,101"/>
+<area shape="rect" id="Node000004" href="$classBonus.html" title="The abstract class that represents a bonus in the game. Inherits from EntityModel." alt="" coords="280,68,343,93"/>
+<area shape="poly" id="edge10_Node000002_Node000004" title=" " alt="" coords="234,99,279,86,281,92,235,104"/>
+<area shape="rect" id="Node000007" href="$classPlatform.html" title="The abstract class that represents the platforms in the game. Inherits from EntityModel." alt="" coords="272,129,351,155"/>
+<area shape="poly" id="edge13_Node000002_Node000007" title=" " alt="" coords="238,127,272,133,271,138,237,132"/>
+<area shape="rect" id="Node000012" href="$classPlayer.html" title="The class that represents the player in the game." alt="" coords="280,179,343,204"/>
+<area shape="poly" id="edge18_Node000002_Node000012" title=" " alt="" coords="212,135,288,176,285,181,209,140"/>
+<area shape="rect" id="Node000005" href="$classJetpack.html" title="The class that represents the Jetpack bonus. Inherits from Bonus." alt="" coords="437,5,507,31"/>
+<area shape="poly" id="edge11_Node000004_Node000005" title=" " alt="" coords="350,60,398,40,435,26,437,31,400,44,352,65"/>
+<area shape="rect" id="Node000006" href="$classSpring.html" title="The class that represents the Spring bonus. Inherits from Bonus." alt="" coords="441,55,503,80"/>
+<area shape="poly" id="edge12_Node000004_Node000006" title=" " alt="" coords="356,74,440,67,440,73,357,80"/>
+<area shape="rect" id="Node000008" href="$classhorizontalPlatform.html" title="The class that represents the horizontal moving platforms in the game. Inherits from Platform." alt="" coords="401,104,543,129"/>
+<area shape="poly" id="edge14_Node000007_Node000008" title=" " alt="" coords="364,131,400,125,401,131,365,136"/>
+<area shape="rect" id="Node000009" href="$classstaticPlatform.html" title="The class that represents the static platforms in the game. Inherits from Platform." alt="" coords="415,153,529,179"/>
+<area shape="poly" id="edge15_Node000007_Node000009" title=" " alt="" coords="365,147,415,155,414,160,364,152"/>
+<area shape="rect" id="Node000010" href="$classtemporaryPlatform.html" title="The class that represents the temporary platforms in the game. Inherits from Platform." alt="" coords="399,203,545,228"/>
+<area shape="poly" id="edge16_Node000007_Node000010" title=" " alt="" coords="346,160,400,188,432,200,430,205,398,192,344,164"/>
+<area shape="rect" id="Node000011" href="$classverticalPlatform.html" title="The class that represents the vertical moving platforms in the game. Inherits from Platform." alt="" coords="409,252,535,277"/>
+<area shape="poly" id="edge17_Node000007_Node000011" title=" " alt="" coords="349,161,353,164,368,184,376,203,384,220,400,237,422,250,419,254,397,241,380,223,371,205,363,187,349,168,346,165"/>
+</map>
