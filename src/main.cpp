@@ -19,6 +19,6 @@ int main(int argc, char *argv[]) {
  *
  * @section intro_sec Introduction
  *
- * This project is a C++ implementation of the classic game Doodle Jump, developed for the
- * University of Antwerp's advanced programming course.
+ * This project is a C++ implementation of the classic game Doodle Jump,
+ * developed for the University of Antwerp's advanced programming course.
  */
