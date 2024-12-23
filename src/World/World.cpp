@@ -171,7 +171,7 @@ void World::stopHorizontalMovement() { player->stopHorizontalMovement(); }
 void World::makePlatforms(int amount) {
   // Calculate the average distance between platforms
   double averageDistance = (Utils::playerJumpHeight + height) / amount;
-  if (averageDistance < Utils::platformheight) {
+  if (averageDistance < Utils::platformHeight) {
     // Platforms are too close to each other, don't create any new platforms
     return;
   }
@@ -191,7 +191,7 @@ void World::makePlatforms(int amount) {
     double nextPlatformYDelta = Random::getInstance().randNumber(
         averageDistance - margin, averageDistance + margin);
     double nextPlatformX = Random::getInstance().randNumber(
-        0.0f, Utils::windowWidth - Utils::platformwidth);
+        0.0f, Utils::windowWidth - Utils::platformWidth);
     auto type = Random::getInstance().selectWithChance<PlatformType>(
         platformTypeChances);
 
@@ -215,15 +215,15 @@ void World::makePlatforms(int amount) {
       case BonusType::SPRING:
         bonusX = Random::getInstance().randNumber(platforms.back()->getX(),
                                                   platforms.back()->getX() +
-                                                      Utils::platformwidth -
-                                                      Utils::springWidth);
+                                                  Utils::platformWidth -
+                                                  Utils::springWidth);
         bonusY = platforms.back()->getY() - Utils::springHeight;
         break;
       case BonusType::JETPACK:
         bonusX = Random::getInstance().randNumber(platforms.back()->getX(),
                                                   platforms.back()->getX() +
-                                                      Utils::platformwidth -
-                                                      Utils::jetpackWidth);
+                                                  Utils::platformWidth -
+                                                  Utils::jetpackWidth);
         bonusY = platforms.back()->getY() - Utils::jetpackHeight;
         break;
       }

@@ -50,26 +50,26 @@ ConcreteEntityFactory::createPlatform(double x, double y,
   // Create a platform based on the platform type
   switch (platformType) {
   case PlatformType::STATIC:
-    platform = std::make_shared<staticPlatform>(Utils::platformwidth,
-                                                Utils::platformheight, x, y);
+    platform = std::make_shared<staticPlatform>(Utils::platformWidth,
+                                                Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
   case PlatformType::HORIZONTAL:
     platform = std::make_shared<horizontalPlatform>(
-        Utils::platformwidth, Utils::platformheight, x, y);
+            Utils::platformWidth, Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
   case PlatformType::VERTICAL:
-    platform = std::make_shared<verticalPlatform>(Utils::platformwidth,
-                                                  Utils::platformheight, x, y);
+    platform = std::make_shared<verticalPlatform>(Utils::platformWidth,
+                                                  Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
   case PlatformType::TEMPORARY:
-    platform = std::make_shared<temporaryPlatform>(Utils::platformwidth,
-                                                   Utils::platformheight, x, y);
+    platform = std::make_shared<temporaryPlatform>(Utils::platformWidth,
+                                                   Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
     return platform;
@@ -112,14 +112,14 @@ std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(double x, double y,
   // Create a bonus based on the bonus type
   switch (bonusType) {
   case SPRING:
-    bonus = std::make_shared<Spring>(Utils::platformwidth,
-                                     Utils::platformheight, x, y);
+    bonus = std::make_shared<Spring>(Utils::platformWidth,
+                                     Utils::platformHeight, x, y);
     bonus->addView(bonusView);
     bonus->updateViews();
     return bonus;
   case JETPACK:
-    bonus = std::make_shared<Jetpack>(Utils::platformwidth,
-                                      Utils::platformheight, x, y);
+    bonus = std::make_shared<Jetpack>(Utils::platformWidth,
+                                      Utils::platformHeight, x, y);
     bonus->addView(bonusView);
     bonus->updateViews();
     return bonus;

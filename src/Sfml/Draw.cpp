@@ -89,8 +89,8 @@ void Draw::drawPlatform(float x, float y, PlatformType type,
   sf::Vector2u textureSize = platformSprite->getTexture()->getSize();
 
   // Calculate scale factors
-  float scaleX = Utils::platformwidth / textureSize.x;
-  float scaleY = Utils::platformheight / textureSize.y;
+  float scaleX = Utils::platformWidth / textureSize.x;
+  float scaleY = Utils::platformHeight / textureSize.y;
 
   // Apply the scale
   platformSprite->setScale(scaleX, scaleY);

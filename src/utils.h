@@ -11,25 +11,25 @@ namespace Utils {
 // Window settings
 const int windowHeight = 800;
 const int windowWidth = 450;
-const float score_y = 10;
-const float score_x = 10;
-const float highScore_x = 10;
-const float highScore_y = 40;
-const float fps_x = 330;
-const float fps_y = 10;
+const double score_y = 10;
+const double score_x = 10;
+const double highScore_x = 10;
+const double highScore_y = 40;
+const double fps_x = 330;
+const double fps_y = 10;
 const int fps = 144;
 
 // Bg tile settings
 const std::string bgTileImage = "bgTile.png";
-const float bgTileHeight = 800;
+const double bgTileHeight = 800;
 
 // Platform settings
-const float platformSpeed = 50;
-const float platformMoveDistance = windowWidth / 2.0;
-const float platformwidth = 50;
-const float platformheight = 17;
-const float platformStartY = windowHeight - platformheight;
-const float platformStartX = windowWidth / 2.0 - platformwidth / 2.0;
+const double platformSpeed = 50;
+const double platformMoveDistance = windowWidth / 2.0;
+const double platformWidth = 50;
+const double platformHeight = 17;
+const double platformStartY = windowHeight - platformHeight;
+const double platformStartX = windowWidth / 2.0 - platformWidth / 2.0;
 const std::string greenPlatformImage = "green-tile.png";
 const int minStaticPlatformChance = 10;
 const std::string bluePlatformImage = "blue-tile.png";
@@ -41,14 +41,14 @@ const int maxTemporaryPlatformChance = 30;
 const int startPlatformCount = 20;
 
 // Player settings
-const float playerAcceleration = 500;
-const float playerJumpSpeed = 400;
-const float playerHorizontalSpeed = 200;
-const float playerWidth = 60;
-const float playerHeight = 60;
-const float playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
-const float playerStartY = 700;
-const float playerJumpHeight =
+const double playerAcceleration = 500;
+const double playerJumpSpeed = 400;
+const double playerHorizontalSpeed = 200;
+const double playerWidth = 60;
+const double playerHeight = 60;
+const double playerStartX = windowWidth / 2.0 - playerWidth / 2.0;
+const double playerStartY = 700;
+const double playerJumpHeight =
     playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) * 0.95;
 const std::string playerImageLeft = "blue-lik-left.png";
 const std::string playerImageRight = "blue-lik-right.png";
@@ -56,15 +56,15 @@ const std::string playerJumpLeft = "blue-lik-left-odskok.png";
 const std::string playerJumpRight = "blue-lik-right-odskok.png";
 
 // Bonus settings
-const float jetpackTime = 5;
-const float jetpackBoost = 1.5;
-const float springBoost = 5;
+const double jetpackTime = 5;
+const double jetpackBoost = 1.5;
+const double springBoost = 5;
 const std::string jetpackImage = "jetpack.png";
 const std::string springImage = "spring.png";
-const float springWidth = 17;
-const float springHeight = 12;
-const float jetpackWidth = 26;
-const float jetpackHeight = 36;
+const double springWidth = 17;
+const double springHeight = 12;
+const double jetpackWidth = 26;
+const double jetpackHeight = 36;
 const int maxBonusChance = 4;
 
 // Score settings
