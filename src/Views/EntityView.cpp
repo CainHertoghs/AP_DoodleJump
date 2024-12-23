@@ -4,9 +4,9 @@
 
 #include "EntityView.h"
 
-float EntityView::getX() const { return x; }
+double EntityView::getX() const { return x; }
 
-float EntityView::getY() const { return y; }
+double EntityView::getY() const { return y; }
 
 void EntityView::remove() { noPurpose = true; }
 

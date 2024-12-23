@@ -35,7 +35,7 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
 }
 
 std::shared_ptr<Platform>
-ConcreteEntityFactory::createPlatform(float x, float y,
+ConcreteEntityFactory::createPlatform(double x, double y,
                                       PlatformType platformType) {
   // Create a platform
   std::shared_ptr<Platform> platform = nullptr;
@@ -79,7 +79,7 @@ ConcreteEntityFactory::createPlatform(float x, float y,
   }
 }
 
-std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
+std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x, double y) {
   // Create a background tile
   std::shared_ptr<BGTile> bgTile =
       std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);
@@ -97,7 +97,7 @@ std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(float x, float y) {
   return bgTile;
 }
 
-std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(float x, float y,
+std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(double x, double y,
                                                           BonusType bonusType) {
   // Create a bonus
   std::shared_ptr<Bonus> bonus;

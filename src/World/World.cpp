@@ -13,10 +13,13 @@
 #include <thread>
 
 void World::createWorld() {
+    // Create the first platform so the player can start the game
   platforms.push_back(factory->createPlatform(
       Utils::platformStartX, Utils::platformStartY, PlatformType::STATIC));
   platforms.front()->attach(score);
   height = Utils::platformStartY;
+
+  // Calculate the number of platforms that should be created and create them
   int offscreenPlatformCount = static_cast<int>(
       std::round(Utils::startPlatformCount *
                  (Utils::playerJumpHeight /
@@ -24,27 +27,31 @@ void World::createWorld() {
   startPlatformCount = Utils::startPlatformCount + offscreenPlatformCount;
   platformCount = startPlatformCount;
   minPlatformCount = static_cast<int>(std::round(
-      ((height + Utils::playerJumpHeight) / Utils::playerJumpHeight)));
+      ((height + Utils::playerJumpHeight) / Utils::playerJumpHeight))) + 1;
   if (platformCount < minPlatformCount) {
     platformCount = minPlatformCount;
   }
   makePlatforms(platformCount);
 
+  // Create the background tiles
   bgTiles.push_back(factory->createBGTile(0, 0));
   bgTiles.push_back(factory->createBGTile(0, -Utils::windowHeight));
 }
 
 World::World() {
+    // Create the factory, player and camera
   factory = std::make_unique<ConcreteEntityFactory>();
   player = factory->createPlayer();
   camera = std::make_unique<Camera>();
 }
 
 void World::update(double elapsedTime) {
+    // Check if the player is colliding with a platform and if so, jump
   for (const auto &platform : platforms) {
     if (player->getHitBox().isColliding(platform->getHitBox()) &&
         player->isFalling() &&
         player->getHitBox().bottom < platform->getHitBox().bottom) {
+        // Check if the platform has a bonus and if so, use it if the player is colliding with the bonus
       if (platform->hasBonusOnPlatform()) {
         if (player->getHitBox().isColliding(
                 platform->getBonus()->getHitBox()) &&
@@ -54,7 +61,7 @@ void World::update(double elapsedTime) {
             player->useBoost(BonusType::SPRING);
             player->jump();
             player->setCoordinates(player->getX(), platform->getHitBox().top -
-                                                       player->getHeight());
+                                                       player->getHeight()); // Set player on top of the platform
             platform->JumpedOn();
             break;
           case BonusType::JETPACK:
@@ -66,15 +73,18 @@ void World::update(double elapsedTime) {
           platform->getBonus()->setObsolete();
         }
       } else {
+          // If the platform has no bonus, just jump
         player->jump();
         player->setCoordinates(player->getX(),
                                platform->getHitBox().top - player->getHeight());
         platform->JumpedOn();
       }
     }
+    // update the platform even if the player is not colliding with it
     platform->update(elapsedTime);
   }
 
+  // Remove platforms that are offscreen or obsolete
   for (size_t i = 0; i < platforms.size();) {
     if (platforms[i]->isObsoletePlatform()) {
       platforms[i]->removeViews();
@@ -85,6 +95,7 @@ void World::update(double elapsedTime) {
     }
   }
 
+  // If background tiles are offscreen, move them up
   for (auto &bgTile : bgTiles) {
     if (bgTile->isUnderScreen()) {
       bgTile->setCoordinates(bgTile->getX(), bgTile->getY() -
@@ -93,6 +104,7 @@ void World::update(double elapsedTime) {
     }
   }
 
+  // If bonuses are offscreen or obsolete, remove them
   for (size_t i = 0; i < bonuses.size();) {
     if (bonuses[i]->isUnderScreen() || bonuses[i]->isObsolete()) {
       bonuses[i]->removeViews();
@@ -103,23 +115,28 @@ void World::update(double elapsedTime) {
     }
   }
 
+  // Update the background tiles and bonuses
   for (const auto &bgTile : bgTiles) {
     bgTile->update(elapsedTime);
   }
 
+  // Update the bonuses
   for (const auto &bonus : bonuses) {
     bonus->update(elapsedTime);
   }
 
+  // Update the player
   player->update(elapsedTime);
   if (player->isUnderScreen()) {
+      // If the player is offscreen, reset the game
     reset();
   } else {
-    float deltaY = camera->getDeltaY(player->getY());
+      // Check if the player moved above the camera, move objects down so the camera seems to move up
+    double deltaY = camera->getDeltaY(player->getY()); // The amount the player moved above the camera, if it moved above camera
     if (deltaY > 0) {
       if (platforms.size() < platformCount &&
           height > -Utils::playerJumpHeight) {
-        makePlatforms(platformCount - (int)platforms.size());
+        makePlatforms(platformCount - static_cast<int>(platforms.size()));
       }
       height += deltaY;
       for (auto &platform : platforms) {
@@ -134,7 +151,7 @@ void World::update(double elapsedTime) {
       }
     }
   }
-  setDifficulty(score->getScore());
+  setDifficulty(static_cast<int>(score->getScore()));
 }
 
 void World::movePlayerLeft() { player->moveLeft(); }
@@ -144,63 +161,78 @@ void World::movePlayerRight() { player->moveRight(); }
 void World::stopHorizontalMovement() { player->stopHorizontalMovement(); }
 
 void World::makePlatforms(int amount) {
-  float averageDistance = (Utils::playerJumpHeight + height) / amount;
+    // Calculate the average distance between platforms
+  double averageDistance = (Utils::playerJumpHeight + height) / amount;
   if (averageDistance < Utils::platformheight) {
+      // Platforms are too close to each other, don't create any new platforms
     return;
   }
-  float margin = averageDistance * 0.1;
+
+  // Calculate the margin for the average distance
+  double margin = averageDistance * 0.1;
   if (averageDistance + margin > Utils::playerJumpHeight) {
+      // Margin could make jumps impossible, set margin to 0 and average distance to player jump height
     averageDistance = Utils::playerJumpHeight;
     margin = 0;
   }
+
+  // Create the platforms
   for (int i = 0; i < amount; i++) {
-    float nextPlatformYDelta = Random::getInstance().randNumber(
+      // Calculate the position and type of the next platform
+    double nextPlatformYDelta = Random::getInstance().randNumber(
         averageDistance - margin, averageDistance + margin);
-    float nextPlatformX = Random::getInstance().randNumber(
+    double nextPlatformX = Random::getInstance().randNumber(
         0.0f, Utils::windowWidth - Utils::platformwidth);
     auto type = Random::getInstance().selectWithChance<PlatformType>(
         platformTypeChances);
+
+    // Create the platform
     platforms.push_back(factory->createPlatform(
         nextPlatformX, height - nextPlatformYDelta, type));
     platforms.back()->attach(score);
-    height -= nextPlatformYDelta;
+    height -= nextPlatformYDelta; // Update the height, because the platform is created above the current height
 
     // Add bonus if chance is met
     if (Random::getInstance().randNumber(0, 100) < bonusChance) {
+        // Select a random bonus type
       auto bonusType = Random::getInstance().selectWithChance<BonusType>(
           {{BonusType::SPRING, 50}, {BonusType::JETPACK, 50}});
-      float bonusX;
-      float bonusY;
+
+      // Get the position for the bonus
+      double bonusX;
+      double bonusY;
       switch (bonusType) {
       case BonusType::SPRING:
         bonusX = Random::getInstance().randNumber(
-            platforms[platforms.size() - 1]->getX(),
-            platforms[platforms.size() - 1]->getX() + Utils::platformwidth -
+            platforms.back()->getX(),
+            platforms.back()->getX() + Utils::platformwidth -
                 Utils::springWidth);
-        bonusY = platforms[platforms.size() - 1]->getY() - Utils::springHeight;
+        bonusY = platforms.back()->getY() - Utils::springHeight;
         break;
       case BonusType::JETPACK:
         bonusX = Random::getInstance().randNumber(
-            platforms[platforms.size() - 1]->getX(),
-            platforms[platforms.size() - 1]->getX() + Utils::platformwidth -
+            platforms.back()->getX(),
+            platforms.back()->getX() + Utils::platformwidth -
                 Utils::jetpackWidth);
-        bonusY = platforms[platforms.size() - 1]->getY() - Utils::jetpackHeight;
+        bonusY = platforms.back()->getY() - Utils::jetpackHeight;
         break;
       }
+      // Create the bonus
       bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
       bonuses.back()->attach(score);
       platforms[platforms.size() - 1]->setBonus(bonuses[bonuses.size() - 1]);
-      height -= bonuses[bonuses.size() - 1]->getHeight();
+      height -= bonuses[bonuses.size() - 1]->getHeight(); // Update the height, because the bonus is created above the current height
     }
   }
 }
 
-void World::attachScore(const std::shared_ptr<Score> &score) {
-  this->score = score;
+void World::attachScore(const std::shared_ptr<Score> &scoreObject) {
+  this->score = scoreObject;
   camera->attach(score);
 }
 
 void World::reset() {
+    // Remove all platforms, bonuses and background tiles and make them notify their views and detach observers
   while (!platforms.empty()) {
     platforms[0]->removeViews();
     platforms[0]->detach(score);
@@ -215,9 +247,10 @@ void World::reset() {
     bgTiles[0]->removeViews();
     bgTiles.erase(bgTiles.begin());
   }
+
+    // Reset the player and score, set the height to 0 and create the world again
   height = 0;
   player->reset();
-  camera->reset();
   score->reset();
   platformTypeChances = {{PlatformType::STATIC, 100},
                          {PlatformType::HORIZONTAL, 0},
@@ -227,17 +260,18 @@ void World::reset() {
   createWorld();
 }
 
-void World::setDifficulty(int score) {
-  if (platformCount <= minPlatformCount) {
+void World::setDifficulty(int currentScore) {
+    // Platform count update
+    platformCount = startPlatformCount - (int)(currentScore / 500);
+  if (platformCount < minPlatformCount) {
     platformCount = minPlatformCount;
-    return;
   }
-  platformCount = startPlatformCount - (int)(score / 500);
 
+  // Platform type chances update
   if (platformTypeChances[PlatformType::STATIC] !=
       Utils::minStaticPlatformChance) {
     platformTypeChances[PlatformType::STATIC] =
-        originalChances[PlatformType::STATIC] - (int)(score / 200);
+        originalChances[PlatformType::STATIC] - (int)(currentScore / 200);
     if (platformTypeChances[PlatformType::STATIC] <
         Utils::minStaticPlatformChance) {
       platformTypeChances[PlatformType::STATIC] =
@@ -247,7 +281,7 @@ void World::setDifficulty(int score) {
   if (platformTypeChances[PlatformType::HORIZONTAL] !=
       Utils::maxHorizontalPlatformChance) {
     platformTypeChances[PlatformType::HORIZONTAL] =
-        originalChances[PlatformType::HORIZONTAL] + (int)(score / 200);
+        originalChances[PlatformType::HORIZONTAL] + (int)(currentScore / 200);
     if (platformTypeChances[PlatformType::HORIZONTAL] >
         Utils::maxHorizontalPlatformChance) {
       platformTypeChances[PlatformType::HORIZONTAL] =
@@ -257,7 +291,7 @@ void World::setDifficulty(int score) {
   if (platformTypeChances[PlatformType::VERTICAL] !=
       Utils::maxVerticalPlatformChance) {
     platformTypeChances[PlatformType::VERTICAL] =
-        originalChances[PlatformType::VERTICAL] + (int)(score / 500);
+        originalChances[PlatformType::VERTICAL] + (int)(currentScore / 500);
     if (platformTypeChances[PlatformType::VERTICAL] >
         Utils::maxVerticalPlatformChance) {
       platformTypeChances[PlatformType::VERTICAL] =
@@ -267,7 +301,7 @@ void World::setDifficulty(int score) {
   if (platformTypeChances[PlatformType::TEMPORARY] !=
       Utils::maxTemporaryPlatformChance) {
     platformTypeChances[PlatformType::TEMPORARY] =
-        originalChances[PlatformType::TEMPORARY] + (int)(score / 750);
+        originalChances[PlatformType::TEMPORARY] + (int)(currentScore / 750);
     if (platformTypeChances[PlatformType::TEMPORARY] >
         Utils::maxTemporaryPlatformChance) {
       platformTypeChances[PlatformType::TEMPORARY] =
@@ -275,7 +309,8 @@ void World::setDifficulty(int score) {
     }
   }
 
+  // Bonus chance update
   if (bonusChance < Utils::maxBonusChance) {
-    bonusChance = (int)(score / 100);
+    bonusChance = (int)(currentScore / 100);
   }
 }

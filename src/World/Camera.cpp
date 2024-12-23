@@ -3,15 +3,13 @@
 //
 
 #include "Camera.h"
-#include "../Views/PlayerView.h"
 
-float Camera::getDeltaY(float playerY) {
-  float delta = height - playerY;
+double Camera::getDeltaY(double playerY) {
+  double delta = height - playerY;
   if (delta > 0) {
+      // Notify the score observer
     notify(delta);
     return delta;
   }
   return 0;
 }
-
-void Camera::reset() { height = Utils::windowHeight / 2.0; }

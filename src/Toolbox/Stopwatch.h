@@ -7,7 +7,7 @@
 
 /**
  * @file Stopwatch.h
- * @brief Stopwatch for the game
+ * @brief The header file for the Stopwatch class
  */
 
 #include <chrono>
@@ -20,10 +20,20 @@ using TimePoint = std::chrono::time_point<std::chrono::high_resolution_clock>;
  */
 class Stopwatch {
 private:
+    /**
+     * The start time of the stopwatch
+     */
   TimePoint start;
 
+    /**
+     * @brief Get the current time
+     * @return The current time
+     */
   static TimePoint getCurrentTime();
 
+    /**
+     * @brief Private constructor for the Stopwatch
+     */
   Stopwatch();
 
 public:
@@ -33,8 +43,14 @@ public:
    */
   static Stopwatch &getInstance();
 
+  /**
+   * @brief Delete the copy constructor
+   */
   Stopwatch(Stopwatch const &) = delete;
 
+  /**
+   * @brief Delete the assignment operator
+   */
   Stopwatch &operator=(Stopwatch const &) = delete;
 
   /**

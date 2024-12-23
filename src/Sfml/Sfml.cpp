@@ -10,30 +10,31 @@ void Sfml::createWindow(int width, int height) {
                 sf::Style::Titlebar | sf::Style::Close);
 }
 
-void Sfml::renderScore(const std::string &score, float score_x, float score_y) {
+void Sfml::renderText(const std::string &strToRender, float text_x, float text_y) {
+    // Check if the font is loaded
   if (!fontLoaded) {
     if (!font.loadFromFile("../assets/arial.ttf")) {
+        // Without a font, we can't give error on the screen, so crash the program
       throw std::runtime_error("Could not load font");
     }
     fontLoaded = true;
   }
 
+  // Render the score
   sf::Text text;
   text.setFont(font);
-  text.setString(score);
+  text.setString(strToRender);
   text.setCharacterSize(24);
   text.setFillColor(sf::Color::Yellow);
   text.setOutlineColor(sf::Color::Black);
   text.setOutlineThickness(1);
-  text.setPosition(score_x, score_y);
+  text.setPosition(text_x, text_y);
 
   window.draw(text);
 }
 
-// TODO: Move to different class
 void Sfml::renderPlayer(float x, float y) { draw->drawPlayer(x, y, window); }
 
-// TODO: Move to different class
 void Sfml::renderPlatform(float x, float y, PlatformType type) {
   draw->drawPlatform(x, y, type, window);
 }
@@ -46,33 +47,14 @@ void Sfml::renderBonus(float x, float y, BonusType type) {
   draw->drawBonus(x, y, type, window);
 }
 
-void Sfml::renderFps(const std::string &fps) {
-  if (!fontLoaded) {
-    if (!font.loadFromFile("../assets/arial.ttf")) {
-      throw std::runtime_error("Could not load font");
-    }
-    fontLoaded = true;
-  }
-
-  sf::Text text;
-  text.setFont(font);
-  text.setString(fps);
-  text.setCharacterSize(24);
-  text.setFillColor(sf::Color::Yellow);
-  text.setOutlineColor(sf::Color::Black);
-  text.setOutlineThickness(1);
-  text.setPosition(330, 20);
-
-  window.draw(text);
-}
-
 void Sfml::loadTextures() { draw->loadTextures(); }
 
 void Sfml::displayError(const std::string &errorMessage) {
-  errorWindow.create(sf::VideoMode(errorMessage.size() * 12, 200), "Error",
+    // create an error window
+  errorWindow.create(sf::VideoMode(errorMessage.size() * 14, 200), "Error",
                      sf::Style::Titlebar | sf::Style::Close);
-  errorWindow.setFramerateLimit(60);
 
+  // Check if the font is loaded
   if (!fontLoaded) {
     if (!font.loadFromFile("../assets/arial.ttf")) {
       throw std::runtime_error("Could not load font, when displaying error");
@@ -80,6 +62,7 @@ void Sfml::displayError(const std::string &errorMessage) {
     fontLoaded = true;
   }
 
+    // Render the error message
   sf::Text text;
   text.setFont(font);
   text.setString(errorMessage);
@@ -94,10 +77,11 @@ void Sfml::displayError(const std::string &errorMessage) {
 }
 
 void Sfml::displayWarning(const std::string &warningMessage) {
-  warningWindow.create(sf::VideoMode(warningMessage.size() * 12, 200),
+    // create a warning window
+  warningWindow.create(sf::VideoMode(warningMessage.size() * 14, 200),
                        "Warning", sf::Style::Titlebar | sf::Style::Close);
-  warningWindow.setFramerateLimit(60);
 
+    // Check if the font is loaded
   if (!fontLoaded) {
     if (!font.loadFromFile("../assets/arial.ttf")) {
       throw std::runtime_error("Could not load font, when displaying warning");
@@ -105,6 +89,7 @@ void Sfml::displayWarning(const std::string &warningMessage) {
     fontLoaded = true;
   }
 
+    // Render the warning message
   sf::Text text;
   text.setFont(font);
   text.setString(warningMessage);

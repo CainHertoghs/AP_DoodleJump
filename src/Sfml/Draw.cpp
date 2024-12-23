@@ -4,7 +4,6 @@
 
 #include "Draw.h"
 #include "../utils.h"
-#include <iostream>
 
 void Draw::loadTextures() {
   // Load player textures
@@ -51,11 +50,14 @@ void Draw::loadTextures() {
 
 void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
   if (playerSprite == nullptr) {
+      // Make the player sprite and set the texture
     playerSprite = std::make_unique<sf::Sprite>();
     playerSprite->setTexture(*playerTextures[Utils::playerImageLeft]);
     playerSprite->setTextureRect(
         sf::IntRect(0, 0, Utils::playerWidth, Utils::playerHeight));
   }
+
+  // draw the player
   playerSprite->setPosition(x, y);
   window.draw(*playerSprite);
 }
@@ -63,8 +65,11 @@ void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
 void Draw::drawPlatform(float x, float y, PlatformType type,
                         sf::RenderWindow &window) {
   if (platformSprite == nullptr) {
+      // Make the platform sprite
     platformSprite = std::make_unique<sf::Sprite>();
   }
+
+  // Set the texture based on the platform type
   switch (type) {
   case PlatformType::STATIC:
     platformSprite->setTexture(*platformTextures[Utils::greenPlatformImage]);
@@ -79,6 +84,7 @@ void Draw::drawPlatform(float x, float y, PlatformType type,
     platformSprite->setTexture(*platformTextures[Utils::whitePlatformImage]);
     break;
   }
+
   // Get the original texture size
   sf::Vector2u textureSize = platformSprite->getTexture()->getSize();
 

@@ -31,7 +31,7 @@ public:
    * @param platformType The type of the platform
    * @return The platform
    */
-  std::shared_ptr<Platform> createPlatform(float x, float y,
+  std::shared_ptr<Platform> createPlatform(double x, double y,
                                            PlatformType platformType) override;
 
   /**
@@ -40,7 +40,7 @@ public:
    * @param y The y position of the background tile
    * @return The background tile
    */
-  std::shared_ptr<BGTile> createBGTile(float x, float y) override;
+  std::shared_ptr<BGTile> createBGTile(double x, double y) override;
 
   /**
    * @brief Create a bonus
@@ -49,7 +49,7 @@ public:
    * @param bonusType The type of the bonus
    * @return The bonus
    */
-  std::shared_ptr<Bonus> createBonus(float x, float y,
+  std::shared_ptr<Bonus> createBonus(double x, double y,
                                      BonusType bonusType) override;
 };
 

@@ -7,7 +7,7 @@
 
 /**
  * @file Random.h
- * @brief Random generator for the game
+ * @brief The header file for the Random class
  */
 
 #include <random>
@@ -20,10 +20,24 @@
  */
 class Random {
 private:
+    /**
+     * The random device
+     */
   std::random_device rd;
+
+    /**
+     * The random generator
+     */
   std::mt19937 gen{rd()};
+
+    /**
+     * The random distribution
+     */
   std::uniform_real_distribution<double> dis;
 
+  /**
+   * @brief Private constructor for the Random class
+   */
   Random() = default;
 
 public:
@@ -33,8 +47,14 @@ public:
    */
   static Random &getInstance();
 
+  /**
+   * @brief Delete the copy constructor
+   */
   Random(Random const &) = delete;
 
+    /**
+     * @brief Delete the assignment operator
+     */
   Random &operator=(Random const &) = delete;
 
   /**
@@ -74,6 +94,7 @@ public:
         return pair.first;
       }
     }
+    // Should not be able to reach here. Just in case
     throw std::invalid_argument("No variable selected");
   }
 };

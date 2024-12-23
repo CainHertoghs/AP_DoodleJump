@@ -44,7 +44,7 @@ public:
    * @return The platform
    */
   virtual std::shared_ptr<Platform>
-  createPlatform(float x, float y, PlatformType platformType) = 0;
+  createPlatform(double x, double y, PlatformType platformType) = 0;
 
   /**
    * @brief Create a background tile
@@ -52,7 +52,7 @@ public:
    * @param y The y position of the background tile
    * @return The background tile
    */
-  virtual std::shared_ptr<BGTile> createBGTile(float x, float y) = 0;
+  virtual std::shared_ptr<BGTile> createBGTile(double x, double y) = 0;
 
   /**
    * @brief Create a bonus
@@ -61,7 +61,7 @@ public:
    * @param bonusType The type of the bonus
    * @return The bonus
    */
-  virtual std::shared_ptr<Bonus> createBonus(float x, float y,
+  virtual std::shared_ptr<Bonus> createBonus(double x, double y,
                                              BonusType bonusType) = 0;
 };
 
