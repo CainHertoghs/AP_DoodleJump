@@ -19,27 +19,27 @@
  */
 class PlatformView : public EntityView {
 private:
-    /**
-     * @brief The type of the platform
-     */
+  /**
+   * @brief The type of the platform
+   */
   PlatformType type;
 
 public:
-    /**
-     * @brief Constructor for the PlatformView
-     * @param type The type of the platform
-     */
+  /**
+   * @brief Constructor for the PlatformView
+   * @param type The type of the platform
+   */
   explicit PlatformView(PlatformType type);
 
-    /**
-     * @brief Update the platform view
-     * @param position The position of the platform
-     */
+  /**
+   * @brief Update the platform view
+   * @param position The position of the platform
+   */
   void update(std::pair<float, float> position) override;
 
-    /**
-     * @brief Destructor for the PlatformView
-     */
+  /**
+   * @brief Destructor for the PlatformView
+   */
   ~PlatformView() override = default;
 
   /**

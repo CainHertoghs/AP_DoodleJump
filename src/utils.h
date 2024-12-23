@@ -8,7 +8,7 @@
 #include <string>
 
 namespace Utils {
-    // Window settings
+// Window settings
 const int windowHeight = 800;
 const int windowWidth = 450;
 const float score_y = 10;

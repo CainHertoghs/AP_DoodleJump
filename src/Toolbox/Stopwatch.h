@@ -20,20 +20,20 @@ using TimePoint = std::chrono::time_point<std::chrono::high_resolution_clock>;
  */
 class Stopwatch {
 private:
-    /**
-     * The start time of the stopwatch
-     */
+  /**
+   * The start time of the stopwatch
+   */
   TimePoint start;
 
-    /**
-     * @brief Get the current time
-     * @return The current time
-     */
+  /**
+   * @brief Get the current time
+   * @return The current time
+   */
   static TimePoint getCurrentTime();
 
-    /**
-     * @brief Private constructor for the Stopwatch
-     */
+  /**
+   * @brief Private constructor for the Stopwatch
+   */
   Stopwatch();
 
 public:

@@ -18,25 +18,25 @@
  */
 class Score : public Observer {
 private:
-    /**
-     * @brief The current score
-     */
+  /**
+   * @brief The current score
+   */
   double score;
 
-    /**
-     * @brief The high score
-     */
+  /**
+   * @brief The high score
+   */
   double highScore;
 
 public:
-    /**
-     * @brief Constructor for the Score class
-     */
+  /**
+   * @brief Constructor for the Score class
+   */
   Score();
 
-    /**
-     * @brief Destructor for the Score class
-     */
+  /**
+   * @brief Destructor for the Score class
+   */
   ~Score() override = default;
 
   /**
@@ -67,20 +67,20 @@ public:
    */
   void resetHighScore();
 
-    /**
-     * @brief Update the score
-     * @param scoreChange The amount to change the score by
-     */
+  /**
+   * @brief Update the score
+   * @param scoreChange The amount to change the score by
+   */
   void update(double scoreChange) override;
 
-    /**
-     * @brief Load the high score from the file
-     */
+  /**
+   * @brief Load the high score from the file
+   */
   void loadHighScore();
 
-    /**
-     * @brief Save the high score to the file
-     */
+  /**
+   * @brief Save the high score to the file
+   */
   void saveHighScore();
 };
 

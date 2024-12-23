@@ -31,9 +31,9 @@ class Score;
  */
 class World {
 private:
-    /**
-     * @brief The player object
-     */
+  /**
+   * @brief The player object
+   */
   std::shared_ptr<Player> player;
 
   /**
@@ -41,29 +41,29 @@ private:
    */
   std::vector<std::shared_ptr<Platform>> platforms;
 
-    /**
-     * @brief The bonuses in the world
-     */
+  /**
+   * @brief The bonuses in the world
+   */
   std::vector<std::shared_ptr<Bonus>> bonuses;
 
-    /**
-     * @brief The background tiles in the world
-     */
+  /**
+   * @brief The background tiles in the world
+   */
   std::vector<std::shared_ptr<BGTile>> bgTiles;
 
-    /**
-     * @brief The camera object
-     */
+  /**
+   * @brief The camera object
+   */
   std::unique_ptr<Camera> camera;
 
-    /**
-     * @brief The factory object
-     */
+  /**
+   * @brief The factory object
+   */
   std::unique_ptr<ConcreteEntityFactory> factory;
 
-    /**
-     * @brief The score object
-     */
+  /**
+   * @brief The score object
+   */
   std::shared_ptr<Score> score;
 
   /**
@@ -71,9 +71,9 @@ private:
    */
   double height = 0;
 
-    /**
-     * @brief The amount of platforms that should be in the world
-     */
+  /**
+   * @brief The amount of platforms that should be in the world
+   */
   int platformCount = 0;
 
   /**
@@ -82,7 +82,8 @@ private:
   int startPlatformCount = 0;
 
   /**
-   * @brief The amount of platforms that should be in the world, platformCount should not go below this value
+   * @brief The amount of platforms that should be in the world, platformCount
+   * should not go below this value
    */
   int minPlatformCount = 0;
 
@@ -101,7 +102,8 @@ private:
       {PlatformType::TEMPORARY, 0}};
 
   /**
-   * @brief The original chances for every platform type to spawn. Used to update chance based on score
+   * @brief The original chances for every platform type to spawn. Used to
+   * update chance based on score
    */
   std::unordered_map<PlatformType, int> originalChances = {
       {PlatformType::STATIC, 100},
@@ -110,19 +112,19 @@ private:
       {PlatformType::TEMPORARY, 0}};
 
 public:
-    /**
-     * @brief The constructor for the World class
-     */
+  /**
+   * @brief The constructor for the World class
+   */
   World();
 
-    /**
-     * @brief The destructor for the World class
-     */
+  /**
+   * @brief The destructor for the World class
+   */
   ~World() = default;
 
-    /**
-     * @brief Sets everything up for the world
-     */
+  /**
+   * @brief Sets everything up for the world
+   */
   void createWorld();
 
   /**
@@ -131,30 +133,31 @@ public:
    */
   void update(double elapsedTime);
 
-    /**
-     * @brief Makes the player move left
-     */
+  /**
+   * @brief Makes the player move left
+   */
   void movePlayerLeft();
 
-    /**
-     * @brief Makes the player move right
-     */
+  /**
+   * @brief Makes the player move right
+   */
   void movePlayerRight();
 
-    /**
-     * @brief Makes the player stop moving horizontally
-     */
+  /**
+   * @brief Makes the player stop moving horizontally
+   */
   void stopHorizontalMovement();
 
-    /**
-     * @brief Makes platforms from height to jumpHeight above screen for smooth transition
-     * @param amount The amount of platforms to make
-     */
+  /**
+   * @brief Makes platforms from height to jumpHeight above screen for smooth
+   * transition
+   * @param amount The amount of platforms to make
+   */
   void makePlatforms(int amount);
 
-    /**
-     * @brief Attaches score object to the world
-     */
+  /**
+   * @brief Attaches score object to the world
+   */
   void attachScore(const std::shared_ptr<Score> &scoreObject);
 
   /**
@@ -162,10 +165,10 @@ public:
    */
   void reset();
 
-    /**
-     * @brief Sets the difficulty of the game
-     * @param score The score on which the difficulty should be based
-     */
+  /**
+   * @brief Sets the difficulty of the game
+   * @param score The score on which the difficulty should be based
+   */
   void setDifficulty(int score);
 };
 

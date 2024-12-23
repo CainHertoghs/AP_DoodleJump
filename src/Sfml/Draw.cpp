@@ -50,7 +50,7 @@ void Draw::loadTextures() {
 
 void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
   if (playerSprite == nullptr) {
-      // Make the player sprite and set the texture
+    // Make the player sprite and set the texture
     playerSprite = std::make_unique<sf::Sprite>();
     playerSprite->setTexture(*playerTextures[Utils::playerImageLeft]);
     playerSprite->setTextureRect(
@@ -65,7 +65,7 @@ void Draw::drawPlayer(float x, float y, sf::RenderWindow &window) {
 void Draw::drawPlatform(float x, float y, PlatformType type,
                         sf::RenderWindow &window) {
   if (platformSprite == nullptr) {
-      // Make the platform sprite
+    // Make the platform sprite
     platformSprite = std::make_unique<sf::Sprite>();
   }
 

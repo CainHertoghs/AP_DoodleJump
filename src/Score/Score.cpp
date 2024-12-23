@@ -52,13 +52,13 @@ void Score::loadHighScore() {
 }
 
 void Score::saveHighScore() {
-    // Write the new high score to the file
+  // Write the new high score to the file
   std::ofstream file{"../saveFiles/highscore.txt"};
   file.clear();
   if (file.is_open()) {
     file << highScore;
   } else {
-      // If the file could not be opened, throw an exception
+    // If the file could not be opened, throw an exception
     throw std::runtime_error("Could not save high score");
   }
 }

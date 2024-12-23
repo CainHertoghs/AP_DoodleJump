@@ -7,7 +7,7 @@
 double Camera::getDeltaY(double playerY) {
   double delta = height - playerY;
   if (delta > 0) {
-      // Notify the score observer
+    // Notify the score observer
     notify(delta);
     return delta;
   }

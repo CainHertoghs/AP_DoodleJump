@@ -14,13 +14,14 @@
 
 /**
  * @class BGTileView
- * @brief Class that represents the view of the background tiles. Inherits from EntityView
+ * @brief Class that represents the view of the background tiles. Inherits from
+ * EntityView
  */
 class BGTileView : public EntityView {
 public:
-    /**
-     * @brief Update the view of the background tile
-     */
+  /**
+   * @brief Update the view of the background tile
+   */
   void update(std::pair<float, float> position) override;
 };
 

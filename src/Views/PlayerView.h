@@ -14,18 +14,19 @@
 
 /**
  * @class PlayerView
- * @brief The class that represents the view of the player. Inherits from EntityView
+ * @brief The class that represents the view of the player. Inherits from
+ * EntityView
  */
 class PlayerView : public EntityView {
 public:
-    /**
-     * @brief Construct a new PlayerView object
-     */
+  /**
+   * @brief Construct a new PlayerView object
+   */
   void update(std::pair<float, float> position) override;
 
-    /**
-     * @brief Destroy the PlayerView object
-     */
+  /**
+   * @brief Destroy the PlayerView object
+   */
   ~PlayerView() override = default;
 };
 

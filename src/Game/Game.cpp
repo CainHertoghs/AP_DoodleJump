@@ -110,22 +110,25 @@ void Game::run() {
     sfml->window.clear();
 
     for (const auto &bgTile : bgTiles) {
-      sfml->renderBGTile(static_cast<float>(bgTile->getX()), static_cast<float>(bgTile->getY()));
+      sfml->renderBGTile(static_cast<float>(bgTile->getX()),
+                         static_cast<float>(bgTile->getY()));
     }
 
     for (const auto &platform : platforms) {
-      sfml->renderPlatform(static_cast<float>(platform->getX()), static_cast<float>(platform->getY()),
+      sfml->renderPlatform(static_cast<float>(platform->getX()),
+                           static_cast<float>(platform->getY()),
                            platform->getType());
     }
 
     for (const auto &bonus : bonuses) {
-      sfml->renderBonus(static_cast<float>(bonus->getX()), static_cast<float>(bonus->getY()), bonus->getType());
+      sfml->renderBonus(static_cast<float>(bonus->getX()),
+                        static_cast<float>(bonus->getY()), bonus->getType());
     }
 
     // Render the score
     sfml->renderText("Score: " +
-                          std::to_string(static_cast<int>(score->getScore())),
-                      Utils::score_x, Utils::score_y);
+                         std::to_string(static_cast<int>(score->getScore())),
+                     Utils::score_x, Utils::score_y);
 
     // Render the high score
     sfml->renderText(
@@ -135,12 +138,16 @@ void Game::run() {
     // Render the FPS
     sfml->renderText(
         "FPS: " +
-        std::to_string(
-            static_cast<int>(1.0 / (static_cast<double>(elapsedTime.count()) / 1000000000.0)) + 1),330, 10);
+            std::to_string(static_cast<int>(
+                               1.0 / (static_cast<double>(elapsedTime.count()) /
+                                      1000000000.0)) +
+                           1),
+        330, 10);
 
     // Render the player as last to make sure it's on top
     if (player) {
-      sfml->renderPlayer(static_cast<float>(player->getX()), static_cast<float>(player->getY()));
+      sfml->renderPlayer(static_cast<float>(player->getX()),
+                         static_cast<float>(player->getY()));
     } else {
       std::cout << "Player is not set" << std::endl;
     }
@@ -195,19 +202,19 @@ void Game::removeObsoleteViews() {
 
 void Game::handleEvent(sf::Event event) {
   if (event.type == sf::Event::Closed) {
-      score->saveHighScore();
+    score->saveHighScore();
     sfml->window.close(); // Close the window if the close button is pressed
   }
   if (event.type == sf::Event::KeyPressed) {
     if (event.key.code == sf::Keyboard::Left ||
         event.key.code == sf::Keyboard::A) {
-        // Go to the left
+      // Go to the left
       leftReleased = false;
       left = true;
       right = false;
     } else if (event.key.code == sf::Keyboard::Right ||
                event.key.code == sf::Keyboard::D) {
-        // Go to the right
+      // Go to the right
       rightReleased = false;
       right = true;
       left = false;
@@ -217,7 +224,7 @@ void Game::handleEvent(sf::Event event) {
   if (event.type == sf::Event::KeyReleased) {
     if (event.key.code == sf::Keyboard::Left ||
         event.key.code == sf::Keyboard::A) {
-        // Stop going to the left
+      // Stop going to the left
       leftReleased = true;
       left = false;
       if (rightReleased) {

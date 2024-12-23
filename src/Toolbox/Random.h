@@ -20,19 +20,19 @@
  */
 class Random {
 private:
-    /**
-     * The random device
-     */
+  /**
+   * The random device
+   */
   std::random_device rd;
 
-    /**
-     * The random generator
-     */
+  /**
+   * The random generator
+   */
   std::mt19937 gen{rd()};
 
-    /**
-     * The random distribution
-     */
+  /**
+   * The random distribution
+   */
   std::uniform_real_distribution<double> dis;
 
   /**
@@ -52,9 +52,9 @@ public:
    */
   Random(Random const &) = delete;
 
-    /**
-     * @brief Delete the assignment operator
-     */
+  /**
+   * @brief Delete the assignment operator
+   */
   Random &operator=(Random const &) = delete;
 
   /**

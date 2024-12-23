@@ -79,7 +79,8 @@ ConcreteEntityFactory::createPlatform(double x, double y,
   }
 }
 
-std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x, double y) {
+std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x,
+                                                            double y) {
   // Create a background tile
   std::shared_ptr<BGTile> bgTile =
       std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);

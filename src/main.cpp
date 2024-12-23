@@ -7,7 +7,7 @@
 #include <iostream>
 
 int main(int argc, char *argv[]) {
-    // Run the game
+  // Run the game
   Game::getInstance().run();
 
   // Game finished

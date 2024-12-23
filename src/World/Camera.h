@@ -20,15 +20,15 @@
  */
 class Camera : public Subject {
 private:
-    /**
-     * @brief The height of the camera
-     */
+  /**
+   * @brief The height of the camera
+   */
   float height = Utils::windowHeight / 2.0;
 
 public:
-    /**
-     * @brief The constructor of the camera
-     */
+  /**
+   * @brief The constructor of the camera
+   */
   Camera() = default;
 
   /**
@@ -39,7 +39,8 @@ public:
   /**
    * @brief Get how much higher the player is than the camera
    * @param playerY The y coordinate of the player
-   * @return 0 if the player is below the camera, the difference between the player and the camera otherwise
+   * @return 0 if the player is below the camera, the difference between the
+   * player and the camera otherwise
    */
   [[nodiscard]] double getDeltaY(double playerY);
 };

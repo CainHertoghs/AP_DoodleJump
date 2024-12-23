@@ -20,20 +20,20 @@
  */
 class EntityView {
 private:
-    /**
-     * @brief Boolean that indicates if the entity has no purpose
-     */
+  /**
+   * @brief Boolean that indicates if the entity has no purpose
+   */
   bool noPurpose = false;
 
 protected:
-    /**
-     * @brief The x coordinate of the entity
-     */
+  /**
+   * @brief The x coordinate of the entity
+   */
   double x = 0;
 
-    /**
-     * @brief The y coordinate of the entity
-     */
+  /**
+   * @brief The y coordinate of the entity
+   */
   double y = 0;
 
 public:
@@ -48,16 +48,16 @@ public:
    */
   virtual ~EntityView() = default;
 
-    /**
-     * @brief Get the x coordinate of the entity
-     * @return The x coordinate of the entity
-     */
+  /**
+   * @brief Get the x coordinate of the entity
+   * @return The x coordinate of the entity
+   */
   [[nodiscard]] double getX() const;
 
-    /**
-     * @brief Get the y coordinate of the entity
-     * @return The y coordinate of the entity
-     */
+  /**
+   * @brief Get the y coordinate of the entity
+   * @return The y coordinate of the entity
+   */
   [[nodiscard]] double getY() const;
 
   /**
@@ -65,10 +65,10 @@ public:
    */
   void remove();
 
-    /**
-     * Check if the entity view has no purpose
-     * @return True if the entity view has no purpose, false otherwise
-     */
+  /**
+   * Check if the entity view has no purpose
+   * @return True if the entity view has no purpose, false otherwise
+   */
   [[nodiscard]] bool hasNoPurpose() const;
 };
 

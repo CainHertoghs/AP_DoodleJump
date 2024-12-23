@@ -22,91 +22,92 @@
  */
 class Draw {
 private:
-    /**
-     * @brief The textures of the player (Without animation this is just one texture)
-     */
+  /**
+   * @brief The textures of the player (Without animation this is just one
+   * texture)
+   */
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>> playerTextures;
 
-    /**
-     * @brief The textures of the platforms
-     */
+  /**
+   * @brief The textures of the platforms
+   */
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>>
       platformTextures;
 
-    /**
-     * @brief The textures of the background tiles
-     */
+  /**
+   * @brief The textures of the background tiles
+   */
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>> bgTileTextures;
 
-    /**
-     * @brief The textures of the bonuses
-     */
+  /**
+   * @brief The textures of the bonuses
+   */
   std::unordered_map<std::string, std::unique_ptr<sf::Texture>> bonusTextures;
 
-    /**
-     * @brief The sprite of the player
-     */
+  /**
+   * @brief The sprite of the player
+   */
   std::unique_ptr<sf::Sprite> playerSprite;
 
-    /**
-     * @brief The sprite for platforms
-     */
+  /**
+   * @brief The sprite for platforms
+   */
   std::unique_ptr<sf::Sprite> platformSprite;
 
-    /**
-     * @brief The sprite for background tiles
-     */
+  /**
+   * @brief The sprite for background tiles
+   */
   std::unique_ptr<sf::Sprite> bgTileSprite;
 
-    /**
-     * @brief The sprite for jetpacks
-     */
+  /**
+   * @brief The sprite for jetpacks
+   */
   std::unique_ptr<sf::Sprite> jetpackSprite;
 
-    /**
-     * @brief The sprite for springs
-     */
+  /**
+   * @brief The sprite for springs
+   */
   std::unique_ptr<sf::Sprite> springSprite;
 
 public:
-    /**
-     * @brief Load the textures for the entities
-     */
+  /**
+   * @brief Load the textures for the entities
+   */
   void loadTextures();
 
-    /**
-     * @brief Draw the player
-     * @param x The x coordinate of the player
-     * @param y The y coordinate of the player
-     * @param window The window to draw the player on
-     */
+  /**
+   * @brief Draw the player
+   * @param x The x coordinate of the player
+   * @param y The y coordinate of the player
+   * @param window The window to draw the player on
+   */
   void drawPlayer(float x, float y, sf::RenderWindow &window);
 
-    /**
-     * @brief Draw a platform
-     * @param x The x coordinate of the platform
-     * @param y The y coordinate of the platform
-     * @param type The type of the platform
-     * @param window The window to draw the platform on
-     */
+  /**
+   * @brief Draw a platform
+   * @param x The x coordinate of the platform
+   * @param y The y coordinate of the platform
+   * @param type The type of the platform
+   * @param window The window to draw the platform on
+   */
   void drawPlatform(float x, float y, PlatformType type,
                     sf::RenderWindow &window);
 
-    /**
-     * @brief Draw a background tile
-     * @param x
-     * @param y
-     * @param window
-     */
+  /**
+   * @brief Draw a background tile
+   * @param x
+   * @param y
+   * @param window
+   */
   void drawBGTile(float x, float y, sf::RenderWindow &window);
 
-    /**
-     * @brief Draw a bonus
-     * @param x The x coordinate of the bonus
-     * @param y The y coordinate of the bonus
-     * @param type The type of the bonus
-     * @param window The window to draw the bonus on
-     */
+  /**
+   * @brief Draw a bonus
+   * @param x The x coordinate of the bonus
+   * @param y The y coordinate of the bonus
+   * @param type The type of the bonus
+   * @param window The window to draw the bonus on
+   */
   void drawBonus(float x, float y, BonusType type, sf::RenderWindow &window);
 };
 

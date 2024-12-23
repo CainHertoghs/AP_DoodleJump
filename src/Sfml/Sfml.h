@@ -43,87 +43,87 @@ public:
    */
   sf::RenderWindow window;
 
-    /**
-     * @brief The window to render errors
-     */
+  /**
+   * @brief The window to render errors
+   */
   sf::RenderWindow errorWindow;
 
-    /**
-     * @brief The window to render warnings
-     */
+  /**
+   * @brief The window to render warnings
+   */
   sf::RenderWindow warningWindow;
 
-    /**
-     * @brief Display the error window
-     * @param errorMessage The error message to display
-     */
+  /**
+   * @brief Display the error window
+   * @param errorMessage The error message to display
+   */
   void displayError(const std::string &errorMessage);
 
-    /**
-     * @brief Display the warning window
-     * @param warningMessage The warning message to display
-     */
+  /**
+   * @brief Display the warning window
+   * @param warningMessage The warning message to display
+   */
   void displayWarning(const std::string &warningMessage);
 
-    /**
-     * @brief Render the player
-     * @param x The x position of the player
-     * @param y The y position of the player
-     */
+  /**
+   * @brief Render the player
+   * @param x The x position of the player
+   * @param y The y position of the player
+   */
   void renderPlayer(float x, float y);
 
-    /**
-     * @brief Render the platform
-     * @param x The x position of the platform
-     * @param y The y position of the platform
-     * @param type The type of the platform
-     */
+  /**
+   * @brief Render the platform
+   * @param x The x position of the platform
+   * @param y The y position of the platform
+   * @param type The type of the platform
+   */
   void renderPlatform(float x, float y, PlatformType type);
 
-    /**
-     * @brief Render the background tile
-     * @param x The x position of the background tile
-     * @param y The y position of the background tile
-     */
+  /**
+   * @brief Render the background tile
+   * @param x The x position of the background tile
+   * @param y The y position of the background tile
+   */
   void renderBGTile(float x, float y);
 
-    /**
-     * @brief Render the bonus
-     * @param x The x position of the bonus
-     * @param y The y position of the bonus
-     * @param type The type of the bonus
-     */
+  /**
+   * @brief Render the bonus
+   * @param x The x position of the bonus
+   * @param y The y position of the bonus
+   * @param type The type of the bonus
+   */
   void renderBonus(float x, float y, BonusType type);
 
-    /**
-     * @brief Make the draw class load the textures
-     */
+  /**
+   * @brief Make the draw class load the textures
+   */
   void loadTextures();
 
-    /**
-     * @brief The constructor for the Sfml class. Makes the draw object
-     */
+  /**
+   * @brief The constructor for the Sfml class. Makes the draw object
+   */
   Sfml();
 
-    /**
-     * @brief The destructor for the Sfml class
-     */
+  /**
+   * @brief The destructor for the Sfml class
+   */
   ~Sfml() = default;
 
 private:
-    /**
-     * @brief The font to render text
-     */
+  /**
+   * @brief The font to render text
+   */
   sf::Font font;
 
-    /**
-     * @brief Boolean to check if the font is loaded
-     */
+  /**
+   * @brief Boolean to check if the font is loaded
+   */
   bool fontLoaded = false;
 
-    /**
-     * @brief The draw object to draw the entities
-     */
+  /**
+   * @brief The draw object to draw the entities
+   */
   std::unique_ptr<Draw> draw;
 };
 

@@ -10,11 +10,12 @@ void Sfml::createWindow(int width, int height) {
                 sf::Style::Titlebar | sf::Style::Close);
 }
 
-void Sfml::renderText(const std::string &strToRender, float text_x, float text_y) {
-    // Check if the font is loaded
+void Sfml::renderText(const std::string &strToRender, float text_x,
+                      float text_y) {
+  // Check if the font is loaded
   if (!fontLoaded) {
     if (!font.loadFromFile("../assets/arial.ttf")) {
-        // Without a font, we can't give error on the screen, so crash the program
+      // Without a font, we can't give error on the screen, so crash the program
       throw std::runtime_error("Could not load font");
     }
     fontLoaded = true;
@@ -50,7 +51,7 @@ void Sfml::renderBonus(float x, float y, BonusType type) {
 void Sfml::loadTextures() { draw->loadTextures(); }
 
 void Sfml::displayError(const std::string &errorMessage) {
-    // create an error window
+  // create an error window
   errorWindow.create(sf::VideoMode(errorMessage.size() * 14, 200), "Error",
                      sf::Style::Titlebar | sf::Style::Close);
 
@@ -62,7 +63,7 @@ void Sfml::displayError(const std::string &errorMessage) {
     fontLoaded = true;
   }
 
-    // Render the error message
+  // Render the error message
   sf::Text text;
   text.setFont(font);
   text.setString(errorMessage);
@@ -77,11 +78,11 @@ void Sfml::displayError(const std::string &errorMessage) {
 }
 
 void Sfml::displayWarning(const std::string &warningMessage) {
-    // create a warning window
+  // create a warning window
   warningWindow.create(sf::VideoMode(warningMessage.size() * 14, 200),
                        "Warning", sf::Style::Titlebar | sf::Style::Close);
 
-    // Check if the font is loaded
+  // Check if the font is loaded
   if (!fontLoaded) {
     if (!font.loadFromFile("../assets/arial.ttf")) {
       throw std::runtime_error("Could not load font, when displaying warning");
@@ -89,7 +90,7 @@ void Sfml::displayWarning(const std::string &warningMessage) {
     fontLoaded = true;
   }
 
-    // Render the warning message
+  // Render the warning message
   sf::Text text;
   text.setFont(font);
   text.setString(warningMessage);
