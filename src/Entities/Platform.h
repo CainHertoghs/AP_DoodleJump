@@ -97,7 +97,7 @@ public:
   /**
    * @brief The action to be taken when the player jumps on the platform
    */
-  virtual void JumpedOn();
+  virtual void jumpedOn();
 
   /**
    * @brief Get the number of times the player has jumped on the platform
@@ -141,7 +141,7 @@ public:
   /**
    * @brief The action to be taken when the player jumps on the platform
    */
-  void JumpedOn() override;
+  void jumpedOn() override;
 };
 
 /**
@@ -190,7 +190,7 @@ public:
   /**
    * @brief The action to be taken when the player jumps on the platform
    */
-  void JumpedOn() override;
+  void jumpedOn() override;
 };
 
 /**
@@ -239,7 +239,7 @@ public:
   /**
    * @brief The action to be taken when the player jumps on the platform
    */
-  void JumpedOn() override;
+  void jumpedOn() override;
 };
 
 /**
@@ -266,7 +266,7 @@ public:
   /**
    * @brief The action to be taken when the player jumps on the platform
    */
-  void JumpedOn() override;
+  void jumpedOn() override;
 };
 
 #endif // DOODLEJUMP_PLATFORM_H

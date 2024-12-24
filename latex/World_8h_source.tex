@@ -16,23 +16,23 @@
 \DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <memory>}}
 \DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
 \DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <vector>}}
-\DoxyCodeLine{00020\ }
-\DoxyCodeLine{00021\ \textcolor{comment}{//\ Forward\ declarations}}
-\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayer}{Player}};}
-\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlatform}{Platform}};}
-\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBonus}{Bonus}};}
-\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBGTile}{BGTile}};}
-\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classScore}{Score}};}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}../Entities/BGTile.h"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}../Entities/Platform.h"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}../Entities/Player.h"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ Forward\ declarations}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classScore}{Score}};}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBonus}{Bonus}};}
 \DoxyCodeLine{00027\ }
 \DoxyCodeLine{00032\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classWorld}{World}}\ \{}
 \DoxyCodeLine{00033\ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00037\ \ \ std::shared\_ptr<Player>\ player;}
+\DoxyCodeLine{00037\ \ \ std::unique\_ptr<Player>\ player;}
 \DoxyCodeLine{00038\ }
-\DoxyCodeLine{00042\ \ \ std::vector<std::shared\_ptr<Platform>>\ platforms;}
+\DoxyCodeLine{00042\ \ \ std::vector<std::unique\_ptr<Platform>>\ platforms;}
 \DoxyCodeLine{00043\ }
 \DoxyCodeLine{00047\ \ \ std::vector<std::shared\_ptr<Bonus>>\ bonuses;}
 \DoxyCodeLine{00048\ }
-\DoxyCodeLine{00052\ \ \ std::vector<std::shared\_ptr<BGTile>>\ bgTiles;}
+\DoxyCodeLine{00052\ \ \ std::vector<std::unique\_ptr<BGTile>>\ bgTiles;}
 \DoxyCodeLine{00053\ }
 \DoxyCodeLine{00057\ \ \ std::unique\_ptr<Camera>\ camera;}
 \DoxyCodeLine{00058\ }

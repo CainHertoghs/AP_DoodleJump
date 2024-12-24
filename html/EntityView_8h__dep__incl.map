@@ -2,20 +2,26 @@
 <area shape="rect" id="Node000001" title="The header file for the EntityView class." alt="" coords="667,5,836,31"/>
 <area shape="rect" id="Node000002" href="$EntityModel_8h.html" title="The header file for the EntityModel class." alt="" coords="255,79,443,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="674,36,414,81,413,76,673,30"/>
-<area shape="rect" id="Node000007" href="$BGTileView_8h.html" title="The header file for the BGTileView class." alt="" coords="467,79,641,104"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="708,38,587,81,585,76,706,33"/>
-<area shape="rect" id="Node000008" href="$BonusView_8h.html" title="The header file for the BonusView class." alt="" coords="666,79,837,104"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="754,44,754,79,749,79,749,44"/>
-<area shape="rect" id="Node000009" href="$PlatformView_8h.html" title="The header file for the PlatformView class." alt="" coords="861,79,1047,104"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="797,33,922,76,920,81,796,38"/>
-<area shape="rect" id="Node000010" href="$PlayerView_8h.html" title="The header file for the PlayerView class." alt="" coords="1072,79,1244,104"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="830,30,1093,76,1092,81,830,36"/>
+<area shape="rect" id="Node000009" href="$BGTileView_8h.html" title="The header file for the BGTileView class." alt="" coords="467,79,641,104"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="708,38,587,81,585,76,706,33"/>
+<area shape="rect" id="Node000010" href="$BonusView_8h.html" title="The header file for the BonusView class." alt="" coords="666,79,837,104"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="754,44,754,79,749,79,749,44"/>
+<area shape="rect" id="Node000011" href="$PlatformView_8h.html" title="The header file for the PlatformView class." alt="" coords="861,79,1047,104"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="797,33,922,76,920,81,796,38"/>
+<area shape="rect" id="Node000012" href="$PlayerView_8h.html" title="The header file for the PlayerView class." alt="" coords="1072,79,1244,104"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="830,30,1093,76,1092,81,830,36"/>
 <area shape="rect" id="Node000003" href="$BGTile_8h.html" title="This is the header file for the BGTile class." alt="" coords="5,152,159,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,110,126,154,124,149,292,105"/>
-<area shape="rect" id="Node000004" href="$Bonus_8h.html" title="The header file for the Bonus class." alt="" coords="183,152,333,177"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="325,115,274,154,271,150,322,110"/>
-<area shape="rect" id="Node000005" href="$Platform_8h.html" title="The header file for the Platform class." alt="" coords="357,152,524,177"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="376,110,427,150,424,154,372,114"/>
-<area shape="rect" id="Node000006" href="$Player_8h.html" title="The header file for the Player class." alt="" coords="548,152,699,177"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="407,105,580,149,578,154,405,110"/>
+<area shape="rect" id="Node000006" href="$Bonus_8h.html" title="The header file for the Bonus class." alt="" coords="183,152,333,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="325,115,274,154,271,150,322,110"/>
+<area shape="rect" id="Node000007" href="$Platform_8h.html" title="The header file for the Platform class." alt="" coords="357,152,524,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="376,110,427,150,424,154,372,114"/>
+<area shape="rect" id="Node000008" href="$Player_8h.html" title="The header file for the Player class." alt="" coords="548,152,699,177"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="407,105,580,149,578,154,405,110"/>
+<area shape="rect" id="Node000004" href="$World_8h.html" title="The header file for the World class." alt="" coords="373,225,508,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="154,177,383,223,382,228,153,183"/>
+<area shape="rect" id="Node000005" href="$Game_8h.html" title="The header file for the Game class." alt="" coords="371,299,510,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="443,264,443,299,438,299,438,264"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="443,191,443,225,438,225,438,191"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="582,185,472,228,470,223,580,180"/>
 </map>

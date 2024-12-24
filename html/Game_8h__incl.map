@@ -1,50 +1,75 @@
 <map id="src/Game/Game.h" name="src/Game/Game.h">
-<area shape="rect" id="Node000001" title="The header file for the Game class." alt="" coords="471,5,609,31"/>
-<area shape="rect" id="Node000002" href="$Sfml_8h.html" title="The header file for the Sfml class." alt="" coords="167,159,278,185"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,33,260,156,258,151,515,28"/>
+<area shape="rect" id="Node000001" title="The header file for the Game class." alt="" coords="171,5,309,31"/>
+<area shape="rect" id="Node000002" href="$Sfml_8h.html" title="The header file for the Sfml class." alt="" coords="91,159,202,185"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,32,163,149,159,146,231,29"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,313,152,339"/>
-<area shape="poly" id="edge29_Node000001_Node000005" title=" " alt="" coords="471,26,394,38,306,60,260,77,217,98,176,123,139,154,114,188,97,228,88,267,83,300,78,299,82,266,92,226,109,186,135,150,173,119,214,93,258,72,304,55,393,32,470,21"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="693,313,771,339"/>
-<area shape="poly" id="edge30_Node000001_Node000006" title=" " alt="" coords="592,28,641,44,695,69,746,104,768,126,786,151,800,181,803,207,798,235,786,266,774,288,759,306,755,302,770,285,782,264,793,233,798,207,795,182,782,153,764,129,743,108,693,74,639,49,591,33"/>
-<area shape="rect" id="Node000009" href="$World_8h.html" title="The header file for the World class." alt="" coords="478,79,602,104"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="543,31,543,65,537,65,537,31"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="1031,313,1094,339"/>
-<area shape="poly" id="edge31_Node000001_Node000015" title=" " alt="" coords="589,28,663,48,744,76,795,94,842,107,922,130,958,145,993,166,1026,196,1058,239,1069,269,1069,300,1064,300,1064,270,1054,241,1022,200,989,170,956,149,920,135,840,113,794,99,742,81,661,53,588,33"/>
-<area shape="rect" id="Node000003" href="$Enums_8h.html" title="Enums for the game." alt="" coords="325,313,464,339"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,183,310,238,376,302,372,305,306,242,237,187"/>
-<area shape="rect" id="Node000004" href="$Draw_8h.html" title="The header file for the Draw class." alt="" coords="229,240,296,265"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="231,184,253,227,248,229,226,186"/>
-<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="214,187,101,305,97,301,210,183"/>
-<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="262,182,291,189,366,203,426,209,485,218,558,237,584,249,609,263,697,305,694,310,607,268,582,254,556,243,483,223,425,214,365,208,290,195,261,187"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="285,263,362,304,360,309,283,268"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="234,268,123,311,121,306,232,263"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="296,256,680,314,679,319,296,262"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="549,313,608,339"/>
-<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="297,259,537,313,536,318,296,264"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="177,313,301,339"/>
-<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="261,267,249,301,244,299,256,265"/>
-<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="504,107,466,125,449,138,434,154,415,190,403,230,398,268,397,300,391,300,393,268,398,228,410,188,430,150,445,134,463,121,501,102"/>
-<area shape="poly" id="edge26_Node000009_Node000006" title=" " alt="" coords="603,99,695,118,734,133,759,150,770,169,775,189,773,230,762,270,748,302,743,300,757,268,768,229,770,189,765,171,755,154,732,137,694,123,602,104"/>
-<area shape="poly" id="edge27_Node000009_Node000008" title=" " alt="" coords="478,96,392,99,295,108,209,125,178,138,157,154,147,171,144,191,149,211,158,231,186,270,216,302,213,306,182,274,153,234,143,213,139,191,142,170,153,150,175,134,208,120,294,103,391,93,478,90"/>
-<area shape="rect" id="Node000010" href="$ConcreteEntityFactory_8h.html" title="Header file for ConcreteEntityFactory." alt="" coords="444,152,636,192"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="543,104,543,138,537,138,537,104"/>
-<area shape="rect" id="Node000012" href="$Camera_8h.html" title="The header file for the camera class." alt="" coords="660,159,745,185"/>
-<area shape="poly" id="edge17_Node000009_Node000012" title=" " alt="" coords="565,102,668,151,666,156,563,106"/>
-<area shape="poly" id="edge28_Node000009_Node000015" title=" " alt="" coords="603,91,696,100,752,109,811,123,870,142,928,167,983,199,1031,238,1051,268,1061,299,1056,301,1046,270,1027,242,980,203,926,172,868,147,809,128,751,115,695,105,602,97"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="303,159,369,185"/>
-<area shape="poly" id="edge25_Node000009_Node000017" title=" " alt="" coords="511,106,379,157,377,152,509,102"/>
-<area shape="rect" id="Node000011" href="$EntityFactory_8h.html" title="Header file for EntityFactory." alt="" coords="428,240,545,265"/>
-<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="529,194,505,230,500,227,525,191"/>
-<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="474,267,422,307,419,303,470,263"/>
-<area shape="poly" id="edge16_Node000011_Node000006" title=" " alt="" coords="527,263,681,307,679,312,525,268"/>
-<area shape="poly" id="edge24_Node000012_Node000006" title=" " alt="" coords="707,184,730,299,725,300,702,185"/>
-<area shape="rect" id="Node000013" href="$Subject_8h.html" title="The header file for the Subject class." alt="" coords="871,240,1017,265"/>
-<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="739,182,897,233,895,238,737,187"/>
-<area shape="rect" id="Node000016" href="$utils_8h_source.html" title=" " alt="" coords="620,240,695,265"/>
-<area shape="poly" id="edge22_Node000012_Node000016" title=" " alt="" coords="698,186,673,229,669,227,694,184"/>
-<area shape="poly" id="edge20_Node000013_Node000006" title=" " alt="" coords="911,268,780,311,778,306,909,263"/>
-<area shape="rect" id="Node000014" href="$Observer_8h.html" title="The header file for the Observer class." alt="" coords="863,313,1007,339"/>
-<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="945,266,941,300,935,299,940,265"/>
-<area shape="poly" id="edge21_Node000013_Node000015" title=" " alt="" coords="964,263,1033,304,1030,308,962,268"/>
-<area shape="poly" id="edge23_Node000016_Node000007" title=" " alt="" coords="646,267,603,306,600,302,643,263"/>
+<area shape="poly" id="edge47_Node000001_Node000005" title=" " alt="" coords="216,33,183,52,145,78,109,112,81,153,70,191,67,231,70,268,75,299,70,300,64,269,61,231,64,190,76,151,105,109,142,74,180,47,214,29"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="665,387,743,412"/>
+<area shape="poly" id="edge48_Node000001_Node000006" title=" " alt="" coords="243,31,243,171,243,254,248,284,261,304,283,320,312,336,339,348,376,358,468,374,652,392,651,397,467,379,374,363,337,353,309,341,280,324,257,308,243,286,237,254,237,171,237,31"/>
+<area shape="rect" id="Node000009" href="$World_8h.html" title="The header file for the World class." alt="" coords="767,79,891,104"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="310,25,754,78,753,84,309,30"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1557,387,1619,412"/>
+<area shape="poly" id="edge49_Node000001_Node000015" title=" " alt="" coords="310,17,639,22,859,29,1087,42,1301,60,1482,87,1552,104,1606,123,1641,145,1650,157,1653,170,1653,254,1649,289,1637,323,1607,377,1602,374,1632,321,1644,288,1648,254,1648,171,1645,159,1637,148,1604,127,1550,109,1481,92,1301,66,1086,47,858,34,639,27,309,22"/>
+<area shape="rect" id="Node000003" href="$Enums_8h.html" title="Enums for the game." alt="" coords="528,313,667,339"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,182,299,205,408,237,493,271,564,305,562,310,490,276,406,243,298,210,202,187"/>
+<area shape="rect" id="Node000004" href="$Draw_8h.html" title="The header file for the Draw class." alt="" coords="328,240,395,265"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="179,182,318,233,316,238,177,187"/>
+<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="144,186,92,302,87,300,139,184"/>
+<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="151,184,157,216,169,258,191,301,205,320,223,336,256,353,302,366,421,384,547,392,652,395,652,401,547,398,420,389,301,371,254,358,220,341,201,324,186,304,164,260,151,217,145,185"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="396,262,547,307,546,312,394,267"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="328,265,138,313,137,307,327,260"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="361,266,357,301,360,320,369,337,387,351,416,362,491,379,576,389,651,394,651,399,576,394,490,384,414,367,385,355,365,340,355,322,351,301,355,265"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="741,313,800,339"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="395,257,728,315,728,320,394,262"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="379,313,503,339"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="376,263,420,302,416,306,372,267"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="767,100,708,107,646,118,593,134,573,143,561,154,551,171,547,189,551,229,566,269,584,301,579,303,561,271,546,231,541,189,546,169,557,150,571,139,591,129,645,113,707,102,767,95"/>
+<area shape="poly" id="edge26_Node000009_Node000006" title=" " alt="" coords="768,103,651,121,513,150,448,169,390,190,346,215,330,228,318,241,308,263,306,282,310,300,320,315,336,329,357,341,409,361,471,375,537,385,652,394,651,399,536,390,470,380,408,366,354,346,333,333,316,318,305,302,300,283,303,262,314,239,326,224,343,210,388,185,446,164,512,145,650,116,767,98"/>
+<area shape="poly" id="edge27_Node000009_Node000008" title=" " alt="" coords="768,102,638,122,579,136,539,154,506,187,480,227,462,267,450,301,445,299,457,265,475,224,501,184,536,150,577,131,637,116,767,97"/>
+<area shape="rect" id="Node000010" href="$ConcreteEntityFactory_8h.html" title="Header file for ConcreteEntityFactory." alt="" coords="733,152,925,192"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="832,104,832,138,827,138,827,104"/>
+<area shape="rect" id="Node000012" href="$Camera_8h.html" title="The header file for the camera class." alt="" coords="949,159,1035,185"/>
+<area shape="poly" id="edge17_Node000009_Node000012" title=" " alt="" coords="854,102,957,151,955,156,852,106"/>
+<area shape="poly" id="edge28_Node000009_Node000015" title=" " alt="" coords="891,89,1020,91,1177,99,1255,107,1326,117,1386,131,1429,150,1460,172,1488,200,1532,262,1563,324,1583,373,1578,375,1559,326,1527,265,1484,203,1457,176,1427,154,1384,136,1325,122,1254,112,1177,104,1019,97,891,95"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="1443,387,1509,412"/>
+<area shape="poly" id="edge25_Node000009_Node000017" title=" " alt="" coords="892,93,1180,112,1319,128,1367,138,1395,150,1419,174,1437,201,1452,232,1462,263,1475,324,1479,372,1473,373,1469,325,1457,265,1447,234,1433,204,1415,177,1392,154,1366,144,1318,134,1180,117,891,98"/>
+<area shape="rect" id="Node000018" href="$BGTile_8h.html" title="This is the header file for the BGTile class." alt="" coords="1238,159,1381,185"/>
+<area shape="poly" id="edge29_Node000009_Node000018" title=" " alt="" coords="892,98,1044,119,1226,149,1248,154,1247,159,1225,155,1043,125,891,103"/>
+<area shape="rect" id="Node000023" href="$Platform_8h.html" title="The header file for the Platform class." alt="" coords="1059,159,1213,185"/>
+<area shape="poly" id="edge41_Node000009_Node000023" title=" " alt="" coords="875,101,1079,153,1077,159,873,107"/>
+<area shape="rect" id="Node000024" href="$Player_8h.html" title="The header file for the Player class." alt="" coords="571,159,709,185"/>
+<area shape="poly" id="edge44_Node000009_Node000024" title=" " alt="" coords="803,106,681,157,679,152,801,102"/>
+<area shape="rect" id="Node000011" href="$EntityFactory_8h.html" title="Header file for EntityFactory." alt="" coords="621,240,739,265"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="795,194,716,236,713,231,792,190"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="668,267,623,306,620,302,665,263"/>
+<area shape="poly" id="edge16_Node000011_Node000006" title=" " alt="" coords="685,265,702,373,697,373,679,266"/>
+<area shape="poly" id="edge24_Node000012_Node000006" title=" " alt="" coords="983,187,915,255,866,299,814,341,742,383,740,378,810,336,863,295,911,252,980,183"/>
+<area shape="rect" id="Node000013" href="$Subject_8h.html" title="The header file for the Subject class." alt="" coords="976,313,1123,339"/>
+<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="999,184,1043,299,1038,301,994,186"/>
+<area shape="rect" id="Node000016" href="$utils_8h_source.html" title=" " alt="" coords="763,240,837,265"/>
+<area shape="poly" id="edge22_Node000012_Node000016" title=" " alt="" coords="965,187,841,237,839,232,963,182"/>
+<area shape="poly" id="edge20_Node000013_Node000006" title=" " alt="" coords="994,341,757,390,756,385,993,336"/>
+<area shape="rect" id="Node000014" href="$Observer_8h.html" title="The header file for the Observer class." alt="" coords="1067,387,1211,412"/>
+<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="1065,337,1115,376,1112,380,1062,341"/>
+<area shape="poly" id="edge21_Node000013_Node000015" title=" " alt="" coords="1123,334,1135,336,1328,359,1522,384,1543,387,1543,393,1521,389,1328,364,1134,341,1123,340"/>
+<area shape="poly" id="edge23_Node000016_Node000007" title=" " alt="" coords="798,267,783,302,778,300,793,265"/>
+<area shape="rect" id="Node000019" href="$EntityModel_8h.html" title="The header file for the EntityModel class." alt="" coords="1105,240,1217,265"/>
+<area shape="poly" id="edge30_Node000018_Node000019" title=" " alt="" coords="1289,187,1197,236,1194,231,1286,182"/>
+<area shape="poly" id="edge37_Node000019_Node000006" title=" " alt="" coords="1119,268,1046,289,965,316,908,341,829,367,757,387,756,382,827,362,906,336,963,311,1045,284,1117,263"/>
+<area shape="poly" id="edge38_Node000019_Node000007" title=" " alt="" coords="1105,267,814,320,813,314,1104,262"/>
+<area shape="poly" id="edge35_Node000019_Node000013" title=" " alt="" coords="1145,268,1081,308,1078,303,1142,263"/>
+<area shape="poly" id="edge40_Node000019_Node000015" title=" " alt="" coords="1218,258,1325,276,1386,291,1445,311,1510,343,1563,376,1560,381,1507,347,1443,316,1384,296,1324,281,1217,263"/>
+<area shape="rect" id="Node000020" href="$EntityView_8h.html" title="The header file for the EntityView class." alt="" coords="1251,313,1410,339"/>
+<area shape="poly" id="edge31_Node000019_Node000020" title=" " alt="" coords="1190,263,1291,305,1289,310,1188,268"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="1313,387,1373,412"/>
+<area shape="poly" id="edge39_Node000019_Node000021" title=" " alt="" coords="1218,256,1275,263,1337,274,1391,290,1411,300,1425,312,1430,322,1431,332,1422,351,1403,368,1381,382,1378,378,1400,364,1417,348,1426,331,1425,323,1421,315,1408,304,1389,295,1336,279,1275,268,1217,261"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="1147,313,1227,339"/>
+<area shape="poly" id="edge36_Node000019_Node000022" title=" " alt="" coords="1168,265,1181,300,1176,301,1163,267"/>
+<area shape="poly" id="edge32_Node000020_Node000014" title=" " alt="" coords="1301,341,1184,384,1182,379,1299,336"/>
+<area shape="poly" id="edge33_Node000020_Node000017" title=" " alt="" coords="1355,336,1441,378,1439,383,1353,341"/>
+<area shape="poly" id="edge34_Node000020_Node000021" title=" " alt="" coords="1335,339,1341,373,1336,374,1330,339"/>
+<area shape="poly" id="edge43_Node000023_Node000006" title=" " alt="" coords="1119,187,1006,255,847,341,748,384,746,379,844,336,1003,250,1116,182"/>
+<area shape="poly" id="edge42_Node000023_Node000019" title=" " alt="" coords="1142,184,1156,226,1151,228,1137,186"/>
+<area shape="poly" id="edge45_Node000024_Node000003" title=" " alt="" coords="636,186,612,241,602,300,596,299,607,239,631,184"/>
+<area shape="poly" id="edge46_Node000024_Node000019" title=" " alt="" coords="687,182,722,189,923,221,1092,241,1091,247,922,226,721,195,686,187"/>
 </map>

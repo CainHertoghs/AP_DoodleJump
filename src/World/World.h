@@ -17,13 +17,13 @@
 #include <memory>
 #include <unordered_map>
 #include <vector>
+#include "../Entities/BGTile.h"
+#include "../Entities/Platform.h"
+#include "../Entities/Player.h"
 
 // Forward declarations
-class Player;
-class Platform;
-class Bonus;
-class BGTile;
 class Score;
+class Bonus;
 
 /**
  * @class World
@@ -34,12 +34,12 @@ private:
   /**
    * @brief The player object
    */
-  std::shared_ptr<Player> player;
+  std::unique_ptr<Player> player;
 
   /**
    * @brief The platforms in the world
    */
-  std::vector<std::shared_ptr<Platform>> platforms;
+  std::vector<std::unique_ptr<Platform>> platforms;
 
   /**
    * @brief The bonuses in the world
@@ -49,7 +49,7 @@ private:
   /**
    * @brief The background tiles in the world
    */
-  std::vector<std::shared_ptr<BGTile>> bgTiles;
+  std::vector<std::unique_ptr<BGTile>> bgTiles;
 
   /**
    * @brief The camera object

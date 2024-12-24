@@ -35,7 +35,7 @@ void Platform::updateHitBox() {
   setHitBox(getY(), getY() + getHeight(), getX(), getX() + getWidth());
 }
 
-void Platform::JumpedOn() { jumpCount++; }
+void Platform::jumpedOn() { jumpCount++; }
 
 int Platform::getJumpCount() const { return jumpCount; }
 
@@ -53,8 +53,8 @@ void Platform::setObsolete() {
 staticPlatform::staticPlatform(double width, double height, double x, double y)
     : Platform(width, height, x, y) {}
 
-void staticPlatform::JumpedOn() {
-  Platform::JumpedOn();
+void staticPlatform::jumpedOn() {
+    Platform::jumpedOn();
   if (getJumpCount() > 1) {
     // Notify the observers of the score change, because the player jumped on
     // the platform more than once
@@ -92,8 +92,8 @@ void horizontalPlatform::update(double elapsedTime) {
   }
 }
 
-void horizontalPlatform::JumpedOn() {
-  Platform::JumpedOn();
+void horizontalPlatform::jumpedOn() {
+    Platform::jumpedOn();
   if (getJumpCount() > 1) {
     // Notify the observers of the score change, because the player jumped on
     // the platform more than once
@@ -131,8 +131,8 @@ void verticalPlatform::update(double elapsedTime) {
   }
 }
 
-void verticalPlatform::JumpedOn() {
-  Platform::JumpedOn();
+void verticalPlatform::jumpedOn() {
+    Platform::jumpedOn();
   if (getJumpCount() > 1) {
     // Notify the observers of the score change, because the player jumped on
     // the platform more than once
@@ -144,8 +144,8 @@ temporaryPlatform::temporaryPlatform(double width, double height, double x,
                                      double y)
     : Platform(width, height, x, y) {}
 
-void temporaryPlatform::JumpedOn() {
-  Platform::JumpedOn();
+void temporaryPlatform::jumpedOn() {
+    Platform::jumpedOn();
 
   // Set the platform to obsolete so that it will be removed from the game
   setObsolete();

@@ -103,15 +103,15 @@ Collaboration diagram for ConcreteEntityFactory:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a26ce78a12b3cbd9fac87cd606c99744c" id="r_a26ce78a12b3cbd9fac87cd606c99744c"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classPlayer.html">Player</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a26ce78a12b3cbd9fac87cd606c99744c">createPlayer</a> () override</td></tr>
-<tr class="memdesc:a26ce78a12b3cbd9fac87cd606c99744c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a player.  <br /></td></tr>
-<tr class="separator:a26ce78a12b3cbd9fac87cd606c99744c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b3839b669470cecb19ad36a889a96fc" id="r_a2b3839b669470cecb19ad36a889a96fc"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classPlatform.html">Platform</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a2b3839b669470cecb19ad36a889a96fc">createPlatform</a> (double x, double y, <a class="el" href="Enums_8h.html#a527bfd1a86584280ea4bb3f8a1f8d523">PlatformType</a> platformType) override</td></tr>
-<tr class="memdesc:a2b3839b669470cecb19ad36a889a96fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a platform.  <br /></td></tr>
-<tr class="separator:a2b3839b669470cecb19ad36a889a96fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a36650c2f14378df96e22606e4e74331d" id="r_a36650c2f14378df96e22606e4e74331d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classBGTile.html">BGTile</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a36650c2f14378df96e22606e4e74331d">createBGTile</a> (double x, double y) override</td></tr>
-<tr class="memdesc:a36650c2f14378df96e22606e4e74331d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a background tile.  <br /></td></tr>
-<tr class="separator:a36650c2f14378df96e22606e4e74331d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1feab3b3d88ec864114869aabfebe109" id="r_a1feab3b3d88ec864114869aabfebe109"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classPlayer.html">Player</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a1feab3b3d88ec864114869aabfebe109">createPlayer</a> () override</td></tr>
+<tr class="memdesc:a1feab3b3d88ec864114869aabfebe109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a player.  <br /></td></tr>
+<tr class="separator:a1feab3b3d88ec864114869aabfebe109"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d2dfe222d80cc732a07e542a9900570" id="r_a2d2dfe222d80cc732a07e542a9900570"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classPlatform.html">Platform</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a2d2dfe222d80cc732a07e542a9900570">createPlatform</a> (double x, double y, <a class="el" href="Enums_8h.html#a527bfd1a86584280ea4bb3f8a1f8d523">PlatformType</a> platformType) override</td></tr>
+<tr class="memdesc:a2d2dfe222d80cc732a07e542a9900570"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a platform.  <br /></td></tr>
+<tr class="separator:a2d2dfe222d80cc732a07e542a9900570"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeb0faeaf2881bbb22e1d51fa273394b" id="r_adeb0faeaf2881bbb22e1d51fa273394b"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classBGTile.html">BGTile</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#adeb0faeaf2881bbb22e1d51fa273394b">createBGTile</a> (double x, double y) override</td></tr>
+<tr class="memdesc:adeb0faeaf2881bbb22e1d51fa273394b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a background tile.  <br /></td></tr>
+<tr class="separator:adeb0faeaf2881bbb22e1d51fa273394b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34cac6b7d324281d8d67f20d3757f70d" id="r_a34cac6b7d324281d8d67f20d3757f70d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classBonus.html">Bonus</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConcreteEntityFactory.html#a34cac6b7d324281d8d67f20d3757f70d">createBonus</a> (double x, double y, <a class="el" href="Enums_8h.html#ad6d58ebabfbf9aa4181bfe97a5d8d984">BonusType</a> bonusType) override</td></tr>
 <tr class="memdesc:a34cac6b7d324281d8d67f20d3757f70d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a bonus.  <br /></td></tr>
 <tr class="separator:a34cac6b7d324281d8d67f20d3757f70d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -124,8 +124,8 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Concrete class for <a class="el" href="classEntityFactory.html" title="Abstract class for EntityFactory.">EntityFactory</a>. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a36650c2f14378df96e22606e4e74331d" name="a36650c2f14378df96e22606e4e74331d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a36650c2f14378df96e22606e4e74331d">&#9670;&#160;</a></span>createBGTile()</h2>
+<a id="adeb0faeaf2881bbb22e1d51fa273394b" name="adeb0faeaf2881bbb22e1d51fa273394b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adeb0faeaf2881bbb22e1d51fa273394b">&#9670;&#160;</a></span>createBGTile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -134,7 +134,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::shared_ptr&lt; <a class="el" href="classBGTile.html">BGTile</a> &gt; ConcreteEntityFactory::createBGTile </td>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classBGTile.html">BGTile</a> &gt; ConcreteEntityFactory::createBGTile </td>
           <td>(</td>
           <td class="paramtype">double&#160;</td>
           <td class="paramname"><em>x</em>, </td>
@@ -168,7 +168,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The background tile </dd></dl>
 
-<p>Implements <a class="el" href="classEntityFactory.html#a996832f045f346abb5c912555cdd8f06">EntityFactory</a>.</p>
+<p>Implements <a class="el" href="classEntityFactory.html#ae5b7474057401bb72d1cf9b5d642290c">EntityFactory</a>.</p>
 
 </div>
 </div>
@@ -227,8 +227,8 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
 
 </div>
 </div>
-<a id="a2b3839b669470cecb19ad36a889a96fc" name="a2b3839b669470cecb19ad36a889a96fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b3839b669470cecb19ad36a889a96fc">&#9670;&#160;</a></span>createPlatform()</h2>
+<a id="a2d2dfe222d80cc732a07e542a9900570" name="a2d2dfe222d80cc732a07e542a9900570"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d2dfe222d80cc732a07e542a9900570">&#9670;&#160;</a></span>createPlatform()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -237,7 +237,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::shared_ptr&lt; <a class="el" href="classPlatform.html">Platform</a> &gt; ConcreteEntityFactory::createPlatform </td>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classPlatform.html">Platform</a> &gt; ConcreteEntityFactory::createPlatform </td>
           <td>(</td>
           <td class="paramtype">double&#160;</td>
           <td class="paramname"><em>x</em>, </td>
@@ -278,12 +278,12 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The platform </dd></dl>
 
-<p>Implements <a class="el" href="classEntityFactory.html#aeee0672ffb252d564b7c92c38dd6b26e">EntityFactory</a>.</p>
+<p>Implements <a class="el" href="classEntityFactory.html#ac4015c8cc17e8747481a3a8bf11cd3a2">EntityFactory</a>.</p>
 
 </div>
 </div>
-<a id="a26ce78a12b3cbd9fac87cd606c99744c" name="a26ce78a12b3cbd9fac87cd606c99744c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a26ce78a12b3cbd9fac87cd606c99744c">&#9670;&#160;</a></span>createPlayer()</h2>
+<a id="a1feab3b3d88ec864114869aabfebe109" name="a1feab3b3d88ec864114869aabfebe109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1feab3b3d88ec864114869aabfebe109">&#9670;&#160;</a></span>createPlayer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -292,7 +292,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::shared_ptr&lt; <a class="el" href="classPlayer.html">Player</a> &gt; ConcreteEntityFactory::createPlayer </td>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classPlayer.html">Player</a> &gt; ConcreteEntityFactory::createPlayer </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -308,7 +308,7 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~EntityFactory</b>
 <p>Create a player. </p>
 <dl class="section return"><dt>Returns</dt><dd>The player </dd></dl>
 
-<p>Implements <a class="el" href="classEntityFactory.html#a2278e401cc5311820b84fd4465dbe8dc">EntityFactory</a>.</p>
+<p>Implements <a class="el" href="classEntityFactory.html#a5a958863260eda3391a7aea36ab06510">EntityFactory</a>.</p>
 
 </div>
 </div>

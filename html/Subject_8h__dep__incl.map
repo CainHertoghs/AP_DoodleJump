@@ -2,18 +2,21 @@
 <area shape="rect" id="Node000001" title="The header file for the Subject class." alt="" coords="457,5,616,31"/>
 <area shape="rect" id="Node000002" href="$EntityModel_8h.html" title="The header file for the EntityModel class." alt="" coords="347,79,535,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="512,41,458,81,455,76,509,37"/>
-<area shape="rect" id="Node000007" href="$Camera_8h.html" title="The header file for the camera class." alt="" coords="637,79,786,104"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="578,33,684,76,682,81,576,38"/>
+<area shape="rect" id="Node000009" href="$Camera_8h.html" title="The header file for the camera class." alt="" coords="610,79,759,104"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="574,34,662,76,659,81,571,39"/>
 <area shape="rect" id="Node000003" href="$BGTile_8h.html" title="This is the header file for the BGTile class." alt="" coords="5,152,159,177"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,109,141,155,140,149,369,104"/>
-<area shape="rect" id="Node000004" href="$Bonus_8h.html" title="The header file for the Bonus class." alt="" coords="183,152,333,177"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="400,111,289,154,287,149,398,106"/>
-<area shape="rect" id="Node000005" href="$Platform_8h.html" title="The header file for the Platform class." alt="" coords="357,152,524,177"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="443,118,443,152,438,152,438,118"/>
-<area shape="rect" id="Node000006" href="$Player_8h.html" title="The header file for the Player class." alt="" coords="548,152,699,177"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="484,106,594,149,592,154,482,111"/>
-<area shape="rect" id="Node000008" href="$World_8h.html" title="The header file for the World class." alt="" coords="723,152,857,177"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="736,111,779,150,775,154,732,115"/>
-<area shape="rect" id="Node000009" href="$Game_8h.html" title="The header file for the Game class." alt="" coords="721,225,859,251"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="793,191,793,225,787,225,787,191"/>
+<area shape="rect" id="Node000006" href="$Bonus_8h.html" title="The header file for the Bonus class." alt="" coords="183,152,333,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="400,111,289,154,287,149,398,106"/>
+<area shape="rect" id="Node000007" href="$Platform_8h.html" title="The header file for the Platform class." alt="" coords="357,152,524,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="443,118,443,152,438,152,438,118"/>
+<area shape="rect" id="Node000008" href="$Player_8h.html" title="The header file for the Player class." alt="" coords="548,152,699,177"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="484,106,594,149,592,154,482,111"/>
+<area shape="rect" id="Node000004" href="$World_8h.html" title="The header file for the World class." alt="" coords="464,225,599,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="168,177,464,223,463,229,167,182"/>
+<area shape="rect" id="Node000005" href="$Game_8h.html" title="The header file for the Game class." alt="" coords="462,299,601,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="534,264,534,299,529,299,529,264"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="468,184,518,223,515,227,465,188"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="600,188,548,227,545,223,596,183"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="704,114,719,146,720,163,714,179,690,202,661,219,630,230,599,236,598,231,629,224,659,214,687,198,709,176,715,162,713,147,700,116"/>
 </map>

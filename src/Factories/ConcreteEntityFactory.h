@@ -22,7 +22,7 @@ public:
    * @brief Create a player
    * @return The player
    */
-  std::shared_ptr<Player> createPlayer() override;
+  std::unique_ptr<Player> createPlayer() override;
 
   /**
    * @brief Create a platform
@@ -31,7 +31,7 @@ public:
    * @param platformType The type of the platform
    * @return The platform
    */
-  std::shared_ptr<Platform> createPlatform(double x, double y,
+  std::unique_ptr<Platform> createPlatform(double x, double y,
                                            PlatformType platformType) override;
 
   /**
@@ -40,7 +40,7 @@ public:
    * @param y The y position of the background tile
    * @return The background tile
    */
-  std::shared_ptr<BGTile> createBGTile(double x, double y) override;
+  std::unique_ptr<BGTile> createBGTile(double x, double y) override;
 
   /**
    * @brief Create a bonus

@@ -3,12 +3,9 @@
 //
 
 #include "World.h"
-#include "../Entities/BGTile.h"
-#include "../Entities/Bonus.h"
-#include "../Entities/Platform.h"
-#include "../Entities/Player.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Random.h"
+#include "../Entities/Bonus.h"
 #include <algorithm>
 #include <thread>
 
@@ -67,7 +64,7 @@ void World::update(double elapsedTime) {
                 player->getX(),
                 platform->getHitBox().top -
                     player->getHeight()); // Set player on top of the platform
-            platform->JumpedOn();
+                  platform->jumpedOn();
             break;
           case BonusType::JETPACK:
             player->setNotJumping();
@@ -76,13 +73,14 @@ void World::update(double elapsedTime) {
           }
           platform->getBonus()->bonusUsed();
           platform->getBonus()->setObsolete();
+          platform->jumpedOn();
         }
       } else {
         // If the platform has no bonus, just jump
         player->jump();
         player->setCoordinates(player->getX(),
                                platform->getHitBox().top - player->getHeight());
-        platform->JumpedOn();
+          platform->jumpedOn();
       }
     }
     // update the platform even if the player is not colliding with it
@@ -191,7 +189,7 @@ void World::makePlatforms(int amount) {
     double nextPlatformYDelta = Random::getInstance().randNumber(
         averageDistance - margin, averageDistance + margin);
     double nextPlatformX = Random::getInstance().randNumber(
-        0.0f, Utils::windowWidth - Utils::platformWidth);
+        0.0, Utils::windowWidth - Utils::platformWidth);
     auto type = Random::getInstance().selectWithChance<PlatformType>(
         platformTypeChances);
 
@@ -230,7 +228,7 @@ void World::makePlatforms(int amount) {
       // Create the bonus
       bonuses.push_back(factory->createBonus(bonusX, bonusY, bonusType));
       bonuses.back()->attach(score);
-      platforms[platforms.size() - 1]->setBonus(bonuses[bonuses.size() - 1]);
+      platforms[platforms.size() - 1]->setBonus(bonuses.back());
       height -= bonuses[bonuses.size() - 1]
                     ->getHeight(); // Update the height, because the bonus is
                                    // created above the current height

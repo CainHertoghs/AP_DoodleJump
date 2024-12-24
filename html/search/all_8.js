@@ -3,5 +3,5 @@ var searchData=
   ['jetpack_0',['jetpack',['../classJetpack.html',1,'Jetpack'],['../classJetpack.html#ade22783a49c1e9d67e9701d8c3b56209',1,'Jetpack::Jetpack()']]],
   ['jump_1',['jump',['../classPlayer.html#a70e21ca98281b7d72f105f2693113d7e',1,'Player']]],
   ['jump_20project_2',['Doodle Jump Project',['../index.html',1,'']]],
-  ['jumpedon_3',['jumpedon',['../classPlatform.html#a3e41ce9521630711d864cf6ba4cca064',1,'Platform::JumpedOn()'],['../classstaticPlatform.html#a8de3f33863e47a7fe39abb050fb0ecf9',1,'staticPlatform::JumpedOn()'],['../classhorizontalPlatform.html#a99e141125511476f3dc86559d4ff1a9a',1,'horizontalPlatform::JumpedOn()'],['../classverticalPlatform.html#ab5df0a8d02eba8fb8ed789a498f49288',1,'verticalPlatform::JumpedOn()'],['../classtemporaryPlatform.html#a56370c3651c3876df5a929f27b2e1060',1,'temporaryPlatform::JumpedOn()']]]
+  ['jumpedon_3',['jumpedon',['../classPlatform.html#a811accdfd7db3a2b95bc00183a4e8433',1,'Platform::jumpedOn()'],['../classstaticPlatform.html#af6095a5c3f05a2ec9e39f1f97033ec99',1,'staticPlatform::jumpedOn()'],['../classhorizontalPlatform.html#a4711da9e049babfcd2d42125e4ee9876',1,'horizontalPlatform::jumpedOn()'],['../classverticalPlatform.html#a2262f780fbf168075b185468349ba5c2',1,'verticalPlatform::jumpedOn()'],['../classtemporaryPlatform.html#a4c480ae5395753f6e84c354b2e4a647d',1,'temporaryPlatform::jumpedOn()']]]
 ];

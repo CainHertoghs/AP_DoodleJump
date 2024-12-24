@@ -14,10 +14,10 @@
 #include "../Views/PlayerView.h"
 #include "../utils.h"
 
-std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
+std::unique_ptr<Player> ConcreteEntityFactory::createPlayer() {
   // Create a player
-  std::shared_ptr<Player> player =
-      std::make_shared<Player>(Utils::playerWidth, Utils::playerHeight,
+  std::unique_ptr<Player> player =
+      std::make_unique<Player>(Utils::playerWidth, Utils::playerHeight,
                                Utils::playerStartX, Utils::playerStartY);
 
   // Create a player view
@@ -31,14 +31,14 @@ std::shared_ptr<Player> ConcreteEntityFactory::createPlayer() {
   player->updateViews();
   player->updateHitBox();
 
-  return player;
+  return std::move(player);
 }
 
-std::shared_ptr<Platform>
+std::unique_ptr<Platform>
 ConcreteEntityFactory::createPlatform(double x, double y,
                                       PlatformType platformType) {
   // Create a platform
-  std::shared_ptr<Platform> platform = nullptr;
+  std::unique_ptr<Platform> platform = nullptr;
 
   // Create a platform view
   std::shared_ptr<PlatformView> platformView =
@@ -50,40 +50,40 @@ ConcreteEntityFactory::createPlatform(double x, double y,
   // Create a platform based on the platform type
   switch (platformType) {
   case PlatformType::STATIC:
-    platform = std::make_shared<staticPlatform>(Utils::platformWidth,
+    platform = std::make_unique<staticPlatform>(Utils::platformWidth,
                                                 Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
-    return platform;
+    return std::move(platform);
   case PlatformType::HORIZONTAL:
-    platform = std::make_shared<horizontalPlatform>(
+    platform = std::make_unique<horizontalPlatform>(
         Utils::platformWidth, Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
-    return platform;
+    return std::move(platform);
   case PlatformType::VERTICAL:
-    platform = std::make_shared<verticalPlatform>(Utils::platformWidth,
+    platform = std::make_unique<verticalPlatform>(Utils::platformWidth,
                                                   Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
-    return platform;
+    return std::move(platform);
   case PlatformType::TEMPORARY:
-    platform = std::make_shared<temporaryPlatform>(Utils::platformWidth,
+    platform = std::make_unique<temporaryPlatform>(Utils::platformWidth,
                                                    Utils::platformHeight, x, y);
     platform->addView(platformView);
     platform->updateViews();
-    return platform;
+    return std::move(platform);
   default:
     // Should never reach here
     return nullptr;
   }
 }
 
-std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x,
+std::unique_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x,
                                                             double y) {
   // Create a background tile
-  std::shared_ptr<BGTile> bgTile =
-      std::make_shared<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);
+  std::unique_ptr<BGTile> bgTile =
+      std::make_unique<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);
 
   // Create a background tile view
   std::shared_ptr<BGTileView> bgTileView = std::make_shared<BGTileView>();
@@ -95,7 +95,7 @@ std::shared_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x,
   bgTile->addView(bgTileView);
   bgTile->updateViews();
 
-  return bgTile;
+  return std::move(bgTile);
 }
 
 std::shared_ptr<Bonus> ConcreteEntityFactory::createBonus(double x, double y,

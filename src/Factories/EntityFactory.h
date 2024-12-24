@@ -34,7 +34,7 @@ public:
    * @brief Create a player
    * @return The player
    */
-  virtual std::shared_ptr<Player> createPlayer() = 0;
+  virtual std::unique_ptr<Player> createPlayer() = 0;
 
   /**
    * @brief Create a platform
@@ -43,7 +43,7 @@ public:
    * @param platformType The type of the platform
    * @return The platform
    */
-  virtual std::shared_ptr<Platform>
+  virtual std::unique_ptr<Platform>
   createPlatform(double x, double y, PlatformType platformType) = 0;
 
   /**
@@ -52,7 +52,7 @@ public:
    * @param y The y position of the background tile
    * @return The background tile
    */
-  virtual std::shared_ptr<BGTile> createBGTile(double x, double y) = 0;
+  virtual std::unique_ptr<BGTile> createBGTile(double x, double y) = 0;
 
   /**
    * @brief Create a bonus

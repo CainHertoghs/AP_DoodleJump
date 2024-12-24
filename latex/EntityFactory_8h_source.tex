@@ -22,12 +22,12 @@
 \DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
 \DoxyCodeLine{00031\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classEntityFactory_ae3246f06fa101178803f76582323d4ad}{\string~EntityFactory}}()\ =\ \textcolor{keywordflow}{default};}
 \DoxyCodeLine{00032\ }
-\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{virtual}\ std::shared\_ptr<Player>\ \mbox{\hyperlink{classEntityFactory_a2278e401cc5311820b84fd4465dbe8dc}{createPlayer}}()\ =\ 0;}
+\DoxyCodeLine{00037\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<Player>\ \mbox{\hyperlink{classEntityFactory_a5a958863260eda3391a7aea36ab06510}{createPlayer}}()\ =\ 0;}
 \DoxyCodeLine{00038\ }
-\DoxyCodeLine{00046\ \ \ \textcolor{keyword}{virtual}\ std::shared\_ptr<Platform>}
-\DoxyCodeLine{00047\ \ \ \mbox{\hyperlink{classEntityFactory_aeee0672ffb252d564b7c92c38dd6b26e}{createPlatform}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,\ \mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{PlatformType}}\ platformType)\ =\ 0;}
+\DoxyCodeLine{00046\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<Platform>}
+\DoxyCodeLine{00047\ \ \ \mbox{\hyperlink{classEntityFactory_ac4015c8cc17e8747481a3a8bf11cd3a2}{createPlatform}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,\ \mbox{\hyperlink{Enums_8h_a527bfd1a86584280ea4bb3f8a1f8d523}{PlatformType}}\ platformType)\ =\ 0;}
 \DoxyCodeLine{00048\ }
-\DoxyCodeLine{00055\ \ \ \textcolor{keyword}{virtual}\ std::shared\_ptr<BGTile>\ \mbox{\hyperlink{classEntityFactory_a996832f045f346abb5c912555cdd8f06}{createBGTile}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y)\ =\ 0;}
+\DoxyCodeLine{00055\ \ \ \textcolor{keyword}{virtual}\ std::unique\_ptr<BGTile>\ \mbox{\hyperlink{classEntityFactory_ae5b7474057401bb72d1cf9b5d642290c}{createBGTile}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y)\ =\ 0;}
 \DoxyCodeLine{00056\ }
 \DoxyCodeLine{00064\ \ \ \textcolor{keyword}{virtual}\ std::shared\_ptr<Bonus>\ \mbox{\hyperlink{classEntityFactory_acfcb067c80c8cc1978c1eea1599aeeda}{createBonus}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,}
 \DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{Enums_8h_ad6d58ebabfbf9aa4181bfe97a5d8d984}{BonusType}}\ bonusType)\ =\ 0;}
