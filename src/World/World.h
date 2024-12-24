@@ -10,6 +10,9 @@
  * @brief The header file for the World class
  */
 
+#include "../Entities/BGTile.h"
+#include "../Entities/Platform.h"
+#include "../Entities/Player.h"
 #include "../Enums/Enums.h"
 #include "../Factories/ConcreteEntityFactory.h"
 #include "Camera.h"
@@ -17,9 +20,6 @@
 #include <memory>
 #include <unordered_map>
 #include <vector>
-#include "../Entities/BGTile.h"
-#include "../Entities/Platform.h"
-#include "../Entities/Player.h"
 
 // Forward declarations
 class Score;

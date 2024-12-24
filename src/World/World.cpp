@@ -3,9 +3,9 @@
 //
 
 #include "World.h"
+#include "../Entities/Bonus.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Random.h"
-#include "../Entities/Bonus.h"
 #include <algorithm>
 #include <thread>
 
@@ -64,7 +64,7 @@ void World::update(double elapsedTime) {
                 player->getX(),
                 platform->getHitBox().top -
                     player->getHeight()); // Set player on top of the platform
-                  platform->jumpedOn();
+            platform->jumpedOn();
             break;
           case BonusType::JETPACK:
             player->setNotJumping();
@@ -80,7 +80,7 @@ void World::update(double elapsedTime) {
         player->jump();
         player->setCoordinates(player->getX(),
                                platform->getHitBox().top - player->getHeight());
-          platform->jumpedOn();
+        platform->jumpedOn();
       }
     }
     // update the platform even if the player is not colliding with it
