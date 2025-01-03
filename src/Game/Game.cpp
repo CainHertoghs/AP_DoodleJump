@@ -3,13 +3,13 @@
 //
 
 #include "Game.h"
+#include "../Factories/ConcreteEntityFactory.h"
 #include "../Score/Score.h"
 #include "../Toolbox/Stopwatch.h"
 #include "../Views/BGTileView.h"
 #include "../Views/BonusView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
-#include "../Factories/ConcreteEntityFactory.h"
 #include <iostream>
 
 Game &Game::getInstance() {

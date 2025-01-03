@@ -19,7 +19,6 @@
  */
 class PlayerView : public EntityView {
 public:
-
 };
 
 #endif // DOODLEJUMP_PLAYERVIEW_H

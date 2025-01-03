@@ -19,7 +19,6 @@
  */
 class BGTileView : public EntityView {
 public:
-
 };
 
 #endif // DOODLEJUMP_BGTILEVIEW_H
