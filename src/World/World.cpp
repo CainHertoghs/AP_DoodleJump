@@ -33,12 +33,12 @@ void World::createWorld() {
   makePlatforms(platformCount);
 
   // Create the background tiles and one row above the screen
-    for (int i = -1; i < Utils::windowHeight / Utils::bgTileHeight; i++) {
-        for (int j = 0; j < Utils::windowWidth / Utils::bgTileWidth; j++) {
-            bgTiles.push_back(factory->createBGTile(j * Utils::bgTileWidth,
-                                                    i * Utils::bgTileHeight));
-        }
+  for (int i = -1; i < Utils::windowHeight / Utils::bgTileHeight; i++) {
+    for (int j = 0; j < Utils::windowWidth / Utils::bgTileWidth; j++) {
+      bgTiles.push_back(factory->createBGTile(j * Utils::bgTileWidth,
+                                              i * Utils::bgTileHeight));
     }
+  }
 }
 
 World::World() {
