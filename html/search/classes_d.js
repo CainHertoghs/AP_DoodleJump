@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['world_0',['World',['../classWorld.html',1,'']]]
+  ['verticalplatform_0',['verticalPlatform',['../classverticalPlatform.html',1,'']]]
 ];

@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['_7ebgtile_0',['~BGTile',['../classBGTile.html#a5c901026612c3d1dd087b31b4432b636',1,'BGTile']]],
-  ['_7ebonus_1',['~Bonus',['../classBonus.html#ab14f9d424054adf6aa56d4c85a96c462',1,'Bonus']]],
-  ['_7ecamera_2',['~Camera',['../classCamera.html#adcb96efefa7af58e3ee6534b15d4979b',1,'Camera']]],
-  ['_7eentityfactory_3',['~EntityFactory',['../classEntityFactory.html#ae3246f06fa101178803f76582323d4ad',1,'EntityFactory']]],
+  ['_7eabstractentityfactory_0',['~AbstractEntityFactory',['../classAbstractEntityFactory.html#a530054aa06d1405918f4f507bad98fca',1,'AbstractEntityFactory']]],
+  ['_7ebgtile_1',['~BGTile',['../classBGTile.html#a5c901026612c3d1dd087b31b4432b636',1,'BGTile']]],
+  ['_7ebonus_2',['~Bonus',['../classBonus.html#ab14f9d424054adf6aa56d4c85a96c462',1,'Bonus']]],
+  ['_7ecamera_3',['~Camera',['../classCamera.html#adcb96efefa7af58e3ee6534b15d4979b',1,'Camera']]],
   ['_7eentitymodel_4',['~EntityModel',['../classEntityModel.html#a4936388a0e783826fee0a80421b88671',1,'EntityModel']]],
   ['_7eentityview_5',['~EntityView',['../classEntityView.html#a143ece625d93382b8d73137d1fc778d9',1,'EntityView']]],
   ['_7ehorizontalplatform_6',['~horizontalPlatform',['../classhorizontalPlatform.html#a0feb0188b57b451595efe2fca7912147',1,'horizontalPlatform']]],
@@ -12,12 +12,11 @@ var searchData=
   ['_7eplatform_9',['~Platform',['../classPlatform.html#a60449abfae1a0faaf29df176b2dee828',1,'Platform']]],
   ['_7eplatformview_10',['~PlatformView',['../classPlatformView.html#a08bd7827aa2df114c9094b95ab68f245',1,'PlatformView']]],
   ['_7eplayer_11',['~Player',['../classPlayer.html#a1228878de27edb8544145dc7964ce72a',1,'Player']]],
-  ['_7eplayerview_12',['~PlayerView',['../classPlayerView.html#a118834e02c8865b9b445b67af4b315d5',1,'PlayerView']]],
-  ['_7escore_13',['~Score',['../classScore.html#ada500d7f9c35eabb368933a1e0725249',1,'Score']]],
-  ['_7esfml_14',['~Sfml',['../classSfml.html#aca5338ae16075281355cfcfe39fa55a4',1,'Sfml']]],
-  ['_7espring_15',['~Spring',['../classSpring.html#a21e0de55b2ad98b4de72b2ee30a4534e',1,'Spring']]],
-  ['_7estaticplatform_16',['~staticPlatform',['../classstaticPlatform.html#a566f0da0ef6b1bceb30fda5999b4a84e',1,'staticPlatform']]],
-  ['_7etemporaryplatform_17',['~temporaryPlatform',['../classtemporaryPlatform.html#a8efc9b8be30143cf50c41c3439f4ba96',1,'temporaryPlatform']]],
-  ['_7everticalplatform_18',['~verticalPlatform',['../classverticalPlatform.html#a176c3bd6031eca7c81b67cced581ab31',1,'verticalPlatform']]],
-  ['_7eworld_19',['~World',['../classWorld.html#a3d07ed2f713c3946fbbaa3a1b7b7f8c0',1,'World']]]
+  ['_7escore_12',['~Score',['../classScore.html#ada500d7f9c35eabb368933a1e0725249',1,'Score']]],
+  ['_7esfml_13',['~Sfml',['../classSfml.html#aca5338ae16075281355cfcfe39fa55a4',1,'Sfml']]],
+  ['_7espring_14',['~Spring',['../classSpring.html#a21e0de55b2ad98b4de72b2ee30a4534e',1,'Spring']]],
+  ['_7estaticplatform_15',['~staticPlatform',['../classstaticPlatform.html#a566f0da0ef6b1bceb30fda5999b4a84e',1,'staticPlatform']]],
+  ['_7etemporaryplatform_16',['~temporaryPlatform',['../classtemporaryPlatform.html#a8efc9b8be30143cf50c41c3439f4ba96',1,'temporaryPlatform']]],
+  ['_7everticalplatform_17',['~verticalPlatform',['../classverticalPlatform.html#a176c3bd6031eca7c81b67cced581ab31',1,'verticalPlatform']]],
+  ['_7eworld_18',['~World',['../classWorld.html#a3d07ed2f713c3946fbbaa3a1b7b7f8c0',1,'World']]]
 ];

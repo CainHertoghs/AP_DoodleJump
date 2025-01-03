@@ -1,6 +1,6 @@
 <map id="src/Factories/ConcreteEntityFactory.h" name="src/Factories/ConcreteEntityFactory.h">
 <area shape="rect" id="Node000001" title="Header file for ConcreteEntityFactory." alt="" coords="39,5,241,45"/>
-<area shape="rect" id="Node000002" href="$EntityFactory_8h.html" title="Header file for EntityFactory." alt="" coords="81,93,199,119"/>
+<area shape="rect" id="Node000002" href="$AbstractEntityFactory_8h.html" title="Header file for AbstractEntityFactory." alt="" coords="55,93,225,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,46,143,79,137,79,137,46"/>
 <area shape="rect" id="Node000003" href="$Enums_8h.html" title="Enums for the game." alt="" coords="5,167,144,192"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="131,121,96,158,93,155,127,117"/>

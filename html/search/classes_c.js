@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['verticalplatform_0',['verticalPlatform',['../classverticalPlatform.html',1,'']]]
+  ['temporaryplatform_0',['temporaryPlatform',['../classtemporaryPlatform.html',1,'']]]
 ];

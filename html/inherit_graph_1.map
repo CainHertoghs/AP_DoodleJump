@@ -1,5 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classEntityFactory.html" title="Abstract class for EntityFactory." alt="" coords="5,5,112,31"/>
-<area shape="rect" id="Node000001" href="$classConcreteEntityFactory.html" title="Concrete class for EntityFactory." alt="" coords="160,5,325,31"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="126,15,160,15,160,21,126,21"/>
+<area shape="rect" id="Node000000" href="$classAbstractView.html" title=" " alt="" coords="5,80,113,105"/>
+<area shape="rect" id="Node000001" href="$classEntityView.html" title="The class that represents the view of an entity." alt="" coords="161,80,253,105"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="127,90,161,90,161,95,127,95"/>
+<area shape="rect" id="Node000002" href="$classBGTileView.html" title="Class that represents the view of the background tiles. Inherits from EntityView." alt="" coords="308,5,405,31"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="241,71,300,40,324,28,327,33,303,44,244,76"/>
+<area shape="rect" id="Node000003" href="$classBonusView.html" title="The class that represents the view of the bonus. Inherits from EntityView." alt="" coords="309,55,404,80"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="266,80,309,73,310,78,267,85"/>
+<area shape="rect" id="Node000004" href="$classPlatformView.html" title="Class that represents the view of a platform. Inherits from EntityView." alt="" coords="301,104,412,129"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="267,100,301,105,301,110,266,105"/>
+<area shape="rect" id="Node000005" href="$classPlayerView.html" title="The class that represents the view of the player. Inherits from EntityView." alt="" coords="309,153,404,179"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="246,109,303,138,329,151,327,156,300,143,244,114"/>
 </map>

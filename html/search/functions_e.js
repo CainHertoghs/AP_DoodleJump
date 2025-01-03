@@ -2,7 +2,7 @@ var searchData=
 [
   ['randnumber_0',['randNumber',['../classRandom.html#a75020efe683f114a9502939b315ee3dd',1,'Random']]],
   ['random_1',['Random',['../classRandom.html#a649b59f8ec026bdc1ec5aab2d8d5f98e',1,'Random']]],
-  ['remove_2',['remove',['../classEntityView.html#a7e713866c2df87e641038a14625f1f46',1,'EntityView']]],
+  ['remove_2',['remove',['../classAbstractView.html#a1113dc943256bc01f1e110527a62cc8e',1,'AbstractView::remove()'],['../classEntityView.html#ad7cc6093feb1ba1a9a8689f0ec6bd6ad',1,'EntityView::remove()']]],
   ['removeobsoleteviews_3',['removeObsoleteViews',['../classGame.html#a2f9cc0ff463531818031872d9b64e0b5',1,'Game']]],
   ['removeviews_4',['removeViews',['../classEntityModel.html#a9dab1bd9e37e996bc0faf1ec581bcd7a',1,'EntityModel']]],
   ['renderbgtile_5',['renderBGTile',['../classSfml.html#aabfdd30784845e7893b62730b08477c8',1,'Sfml']]],

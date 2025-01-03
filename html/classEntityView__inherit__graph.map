@@ -1,11 +1,13 @@
 <map id="EntityView" name="EntityView">
-<area shape="rect" id="Node000001" title="The class that represents the view of an entity." alt="" coords="191,5,283,31"/>
-<area shape="rect" id="Node000002" href="$classBGTileView.html" title="Class that represents the view of the background tiles. Inherits from EntityView." alt="" coords="5,79,103,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,38,85,81,83,76,194,33"/>
-<area shape="rect" id="Node000003" href="$classBonusView.html" title="The class that represents the view of the bonus. Inherits from EntityView." alt="" coords="127,79,221,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,43,186,80,182,77,215,39"/>
-<area shape="rect" id="Node000004" href="$classPlatformView.html" title="Class that represents the view of a platform. Inherits from EntityView." alt="" coords="245,79,356,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="258,39,292,77,288,80,254,43"/>
-<area shape="rect" id="Node000005" href="$classPlayerView.html" title="The class that represents the view of the player. Inherits from EntityView." alt="" coords="380,79,475,104"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="281,33,397,76,395,81,279,38"/>
+<area shape="rect" id="Node000001" title="The class that represents the view of an entity." alt="" coords="191,79,283,104"/>
+<area shape="rect" id="Node000003" href="$classBGTileView.html" title="Class that represents the view of the background tiles. Inherits from EntityView." alt="" coords="5,152,103,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,111,85,154,83,149,194,106"/>
+<area shape="rect" id="Node000004" href="$classBonusView.html" title="The class that represents the view of the bonus. Inherits from EntityView." alt="" coords="127,152,221,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,116,186,154,182,150,215,113"/>
+<area shape="rect" id="Node000005" href="$classPlatformView.html" title="Class that represents the view of a platform. Inherits from EntityView." alt="" coords="245,152,356,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="258,113,292,150,288,154,254,116"/>
+<area shape="rect" id="Node000006" href="$classPlayerView.html" title="The class that represents the view of the player. Inherits from EntityView." alt="" coords="380,152,475,177"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="281,106,397,149,395,154,279,111"/>
+<area shape="rect" id="Node000002" href="$classAbstractView.html" title=" " alt="" coords="183,5,291,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="239,44,239,79,234,79,234,44"/>
 </map>

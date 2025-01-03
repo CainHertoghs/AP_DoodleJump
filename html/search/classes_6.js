@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['jetpack_0',['Jetpack',['../classJetpack.html',1,'']]]
+  ['horizontalplatform_0',['horizontalPlatform',['../classhorizontalPlatform.html',1,'']]]
 ];

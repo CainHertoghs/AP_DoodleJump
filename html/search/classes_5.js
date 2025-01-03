@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['horizontalplatform_0',['horizontalPlatform',['../classhorizontalPlatform.html',1,'']]]
+  ['game_0',['Game',['../classGame.html',1,'']]]
 ];
