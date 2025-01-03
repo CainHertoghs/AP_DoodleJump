@@ -106,7 +106,7 @@ void Draw::drawBGTile(float x, float y, sf::RenderWindow &window) {
     sf::Vector2u textureSize = bgTileSprite->getTexture()->getSize();
 
     // Calculate scale factors
-    float scaleX = (float)Utils::windowWidth / textureSize.x;
+    float scaleX = (float)Utils::bgTileWidth / textureSize.x;
     float scaleY = (float)Utils::bgTileHeight / textureSize.y;
 
     // Apply the scale

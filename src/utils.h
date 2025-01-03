@@ -20,8 +20,9 @@ const double fps_y = 10;
 const int fps = 144;
 
 // Bg tile settings
-const std::string bgTileImage = "bgTile.png";
-const double bgTileHeight = 800;
+const std::string bgTileImage = "bgTile1.png";
+const double bgTileHeight = 25;
+const double bgTileWidth = 25;
 
 // Platform settings
 const double platformSpeed = 50;

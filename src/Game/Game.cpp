@@ -198,6 +198,19 @@ void Game::removeObsoleteViews() {
       ++it; // Continue to the next bonus if it's not obsolete
     }
   }
+
+  // Iterate through the bgTiles vector using an iterator
+    for (auto it = bgTiles.begin(); it != bgTiles.end();) {
+        if (*it == nullptr) {
+        it = bgTiles.erase(
+            it); // Erase the view from the vector and update the iterator
+        } else if ((*it)->hasNoPurpose()) {
+        it = bgTiles.erase(
+            it); // Erase the view from the vector and update the iterator
+        } else {
+        ++it; // Continue to the next bgTile if it's not obsolete
+        }
+    }
 }
 
 void Game::handleEvent(sf::Event event) {

@@ -83,7 +83,7 @@ std::unique_ptr<BGTile> ConcreteEntityFactory::createBGTile(double x,
                                                             double y) {
   // Create a background tile
   std::unique_ptr<BGTile> bgTile =
-      std::make_unique<BGTile>(Utils::windowWidth, Utils::windowHeight, x, y);
+      std::make_unique<BGTile>(Utils::bgTileWidth, Utils::bgTileHeight, x, y);
 
   // Create a background tile view
   std::shared_ptr<BGTileView> bgTileView = std::make_shared<BGTileView>();
