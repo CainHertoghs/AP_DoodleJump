@@ -19,15 +19,7 @@
  */
 class PlayerView : public EntityView {
 public:
-  /**
-   * @brief Construct a new PlayerView object
-   */
-  void update(std::pair<float, float> position) override;
 
-  /**
-   * @brief Destroy the PlayerView object
-   */
-  ~PlayerView() override = default;
 };
 
 #endif // DOODLEJUMP_PLAYERVIEW_H

@@ -20,7 +20,7 @@ double EntityModel::getWidth() const { return width; }
 
 double EntityModel::getHeight() const { return height; }
 
-void EntityModel::addView(const std::shared_ptr<EntityView> &view) {
+void EntityModel::addView(const std::shared_ptr<AbstractView> &view) {
   views.push_back(view);
 }
 

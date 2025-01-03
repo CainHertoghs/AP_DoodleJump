@@ -10,7 +10,7 @@
  * @brief The header file for the EntityModel class
  */
 
-#include "../Views/EntityView.h"
+#include "../Views/AbstractView.h"
 #include "Subject.h"
 #include <iostream>
 #include <memory>
@@ -80,7 +80,7 @@ private:
   /**
    * @brief The views of the entity
    */
-  std::vector<std::shared_ptr<EntityView>> views;
+  std::vector<std::shared_ptr<AbstractView>> views;
 
   /**
    * @brief The width of the entity
@@ -152,7 +152,7 @@ public:
    * @brief Add a view to the entity
    * @param view The view to add
    */
-  void addView(const std::shared_ptr<EntityView> &view);
+  void addView(const std::shared_ptr<AbstractView> &view);
 
   /**
    * @brief Remove all views from the entity

@@ -27,12 +27,6 @@ private:
 
 public:
   /**
-   * @brief Update the bonus view
-   * @param position The position of the bonus
-   */
-  void update(std::pair<float, float> position) override;
-
-  /**
    * @brief Constructor for the BonusView
    * @param type The type of the bonus
    */

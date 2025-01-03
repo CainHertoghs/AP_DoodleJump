@@ -10,13 +10,13 @@
  * @brief Header file for ConcreteEntityFactory
  */
 
-#include "EntityFactory.h"
+#include "AbstractEntityFactory.h"
 
 /**
  * @class ConcreteEntityFactory
  * @brief Concrete class for EntityFactory
  */
-class ConcreteEntityFactory : public EntityFactory {
+class ConcreteEntityFactory : public AbstractEntityFactory {
 public:
   /**
    * @brief Create a player

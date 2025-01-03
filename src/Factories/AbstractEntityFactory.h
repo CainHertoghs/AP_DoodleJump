@@ -2,12 +2,12 @@
 // Created by cain on 8/12/24.
 //
 
-#ifndef DOODLEJUMP_ENTITYFACTORY_H
-#define DOODLEJUMP_ENTITYFACTORY_H
+#ifndef DOODLEJUMP_ABSTRACTENTITYFACTORY_H
+#define DOODLEJUMP_ABSTRACTENTITYFACTORY_H
 
 /**
- * @file EntityFactory.h
- * @brief Header file for EntityFactory
+ * @file AbstractEntityFactory.h
+ * @brief Header file for AbstractEntityFactory
  */
 
 #include "../Enums/Enums.h"
@@ -20,15 +20,15 @@ class BGTile;
 class Bonus;
 
 /**
- * @class EntityFactory
- * @brief Abstract class for EntityFactory
+ * @class AbstractEntityFactory
+ * @brief Abstract class for AbstractEntityFactory
  */
-class EntityFactory {
+class AbstractEntityFactory {
 public:
   /**
-   * @brief Destructor for EntityFactory
+   * @brief Destructor for AbstractEntityFactory
    */
-  virtual ~EntityFactory() = default;
+  virtual ~AbstractEntityFactory() = default;
 
   /**
    * @brief Create a player
@@ -65,4 +65,4 @@ public:
                                              BonusType bonusType) = 0;
 };
 
-#endif // DOODLEJUMP_ENTITYFACTORY_H
+#endif // DOODLEJUMP_ABSTRACTENTITYFACTORY_H

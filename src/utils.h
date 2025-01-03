@@ -32,7 +32,7 @@ const double platformHeight = 17;
 const double platformStartY = windowHeight - platformHeight;
 const double platformStartX = windowWidth / 2.0 - platformWidth / 2.0;
 const std::string greenPlatformImage = "green-tile.png";
-const int minStaticPlatformChance = 10;
+const int minStaticPlatformChance = 30;
 const std::string bluePlatformImage = "blue-tile.png";
 const int maxHorizontalPlatformChance = 30;
 const std::string yellowPlatformImage = "yellow-tile.png";
@@ -52,9 +52,6 @@ const double playerStartY = 700;
 const double playerJumpHeight =
     playerJumpSpeed * playerJumpSpeed / (2 * playerAcceleration) * 0.95;
 const std::string playerImageLeft = "blue-lik-left.png";
-const std::string playerImageRight = "blue-lik-right.png";
-const std::string playerJumpLeft = "blue-lik-left-odskok.png";
-const std::string playerJumpRight = "blue-lik-right-odskok.png";
 
 // Bonus settings
 const double jetpackTime = 5;
@@ -66,7 +63,7 @@ const double springWidth = 17;
 const double springHeight = 12;
 const double jetpackWidth = 26;
 const double jetpackHeight = 36;
-const int maxBonusChance = 4;
+const int maxBonusChance = 3;
 
 // Score settings
 const double staticPlatformScoreChange = 50;

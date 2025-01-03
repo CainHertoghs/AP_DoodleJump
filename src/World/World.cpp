@@ -10,6 +10,9 @@
 #include <thread>
 
 void World::createWorld() {
+    // Create the player
+    player = factory->createPlayer();
+
   // Create the first platform so the player can start the game
   platforms.push_back(factory->createPlatform(
       Utils::platformStartX, Utils::platformStartY, PlatformType::STATIC));
@@ -43,9 +46,8 @@ void World::createWorld() {
 
 World::World() {
   // Create the factory, player and camera
-  factory = std::make_unique<ConcreteEntityFactory>();
-  player = factory->createPlayer();
   camera = std::make_unique<Camera>();
+  score = std::make_shared<Score>();
 }
 
 void World::update(double elapsedTime) {
@@ -328,4 +330,8 @@ void World::setDifficulty(int currentScore) {
   if (bonusChance < Utils::maxBonusChance) {
     bonusChance = (int)(currentScore / 100);
   }
+}
+
+void World::setFactory(std::unique_ptr<AbstractEntityFactory> factory) {
+  this->factory = std::move(factory);
 }

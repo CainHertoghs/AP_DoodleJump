@@ -9,6 +9,7 @@
 #include "../Views/BonusView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
+#include "../Factories/ConcreteEntityFactory.h"
 #include <iostream>
 
 Game &Game::getInstance() {
@@ -50,6 +51,7 @@ void Game::run() {
   // Set up the world
   world = std::make_unique<World>();
   world->attachScore(score);
+  world->setFactory(std::make_unique<ConcreteEntityFactory>());
   world->createWorld();
 
   // Check for errors and warnings

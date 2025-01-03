@@ -11,21 +11,20 @@
  */
 
 #include "../Score/Observer.h"
-#include <chrono>
+#include "AbstractView.h"
 #include <utility>
 
 /**
  * @class EntityView
  * @brief The class that represents the view of an entity
  */
-class EntityView {
+class EntityView : public AbstractView {
 private:
   /**
    * @brief Boolean that indicates if the entity has no purpose
    */
   bool noPurpose = false;
 
-protected:
   /**
    * @brief The x coordinate of the entity
    */
@@ -41,7 +40,7 @@ public:
    * @brief Update the entity view
    * @param Elapsed time since last update
    */
-  virtual void update(std::pair<float, float> position) = 0;
+  void update(std::pair<float, float> position) override;
 
   /**
    * @brief The destructor for the EntityView class
@@ -63,7 +62,7 @@ public:
   /**
    * Set the entity view to obsolete
    */
-  void remove();
+  void remove() override;
 
   /**
    * Check if the entity view has no purpose

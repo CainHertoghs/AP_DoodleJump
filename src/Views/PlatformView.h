@@ -32,12 +32,6 @@ public:
   explicit PlatformView(PlatformType type);
 
   /**
-   * @brief Update the platform view
-   * @param position The position of the platform
-   */
-  void update(std::pair<float, float> position) override;
-
-  /**
    * @brief Destructor for the PlatformView
    */
   ~PlatformView() override = default;

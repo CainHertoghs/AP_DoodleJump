@@ -19,10 +19,7 @@
  */
 class BGTileView : public EntityView {
 public:
-  /**
-   * @brief Update the view of the background tile
-   */
-  void update(std::pair<float, float> position) override;
+
 };
 
 #endif // DOODLEJUMP_BGTILEVIEW_H

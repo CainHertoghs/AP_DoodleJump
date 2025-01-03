@@ -14,7 +14,7 @@
 #include "../Entities/Platform.h"
 #include "../Entities/Player.h"
 #include "../Enums/Enums.h"
-#include "../Factories/ConcreteEntityFactory.h"
+#include "../Factories/AbstractEntityFactory.h"
 #include "Camera.h"
 #include <chrono>
 #include <memory>
@@ -59,7 +59,7 @@ private:
   /**
    * @brief The factory object
    */
-  std::unique_ptr<ConcreteEntityFactory> factory;
+  std::unique_ptr<AbstractEntityFactory> factory;
 
   /**
    * @brief The score object
@@ -159,6 +159,8 @@ public:
    * @brief Attaches score object to the world
    */
   void attachScore(const std::shared_ptr<Score> &scoreObject);
+
+  void setFactory(std::unique_ptr<AbstractEntityFactory> factory);
 
   /**
    * @brief Resets the world

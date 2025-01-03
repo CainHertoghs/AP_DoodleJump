@@ -3,9 +3,6 @@ project(DoodleJump)
 
 set(CMAKE_CXX_STANDARD 17)
 
-# Look for SFML >= 2.0, with the specific subcomponents listed below
-FIND_PACKAGE(SFML 2 COMPONENTS system window graphics)
-
 set(ENTITY_SOURCES
         src/Entities/EntityModel.cpp
         src/Entities/Bonus.cpp
@@ -40,7 +37,6 @@ set(SFML_SOURCES
 
 set(VIEW_SOURCES
         src/Views/EntityView.cpp
-        src/Views/PlayerView.cpp
         src/Views/PlatformView.cpp
         src/Views/BonusView.cpp
         src/Views/BGTileView.cpp
@@ -50,28 +46,35 @@ set(FACTORY_SOURCES
         src/Factories/ConcreteEntityFactory.cpp
 )
 
-set(SOURCES
-        src/main.cpp
+set (LOGIC_SOURCES
         ${ENTITY_SOURCES}
-        ${GAME_SOURCES}
-        ${TOOLBOX_SOURCES}
         ${WORLD_SOURCES}
+        ${TOOLBOX_SOURCES}
         ${SCORE_SOURCES}
+)
+
+set(REPRESENTATION_SOURCES
+        ${GAME_SOURCES}
         ${SFML_SOURCES}
         ${VIEW_SOURCES}
         ${FACTORY_SOURCES}
+        src/main.cpp
 )
 
+# Add the GameLogic library
+add_library(GameLogic STATIC ${LOGIC_SOURCES})
 
-# Add include dirs for SFML
-INCLUDE_DIRECTORIES(${SFML_INCLUDE_DIR})
+# Include headers for GameLogic
+target_include_directories(GameLogic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-add_executable(DoodleJump
-        ${SOURCES})
+# Add the main executable
+add_executable(DoodleJump ${REPRESENTATION_SOURCES})
 
-# Link target to SFML libs
-TARGET_LINK_LIBRARIES(DoodleJump sfml-system sfml-graphics sfml-window)
+# Link GameLogic and SFML to the executable
+target_link_libraries(DoodleJump PRIVATE GameLogic sfml-system sfml-graphics sfml-window)
 
-
+# Install rules for the executable and library
 install(TARGETS DoodleJump
         RUNTIME DESTINATION bin)
+install(TARGETS GameLogic
+        ARCHIVE DESTINATION lib)
