@@ -10,7 +10,7 @@
 #include <thread>
 
 void World::createWorld() {
-    // Create the player
+  // Create the player
   player = factory->createPlayer();
 
   // Create the first platform so the player can start the game
