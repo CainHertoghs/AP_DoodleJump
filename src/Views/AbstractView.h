@@ -15,10 +15,10 @@ public:
    */
   virtual void update(std::pair<float, float> position) = 0;
 
-    /**
-     * @brief Set the entity view to obsolete
-     */
+  /**
+   * @brief Set the entity view to obsolete
+   */
   virtual void remove() = 0;
 };
 
-#endif //DOODLEJUMP_ABSTRACTVIEW_H
+#endif // DOODLEJUMP_ABSTRACTVIEW_H
