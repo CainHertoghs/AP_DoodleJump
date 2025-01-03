@@ -12,7 +12,6 @@
 #include "../Views/BonusView.h"
 #include "../Views/PlatformView.h"
 #include "../Views/PlayerView.h"
-#include "../utils.h"
 
 std::unique_ptr<Player> ConcreteEntityFactory::createPlayer() {
   // Create a player

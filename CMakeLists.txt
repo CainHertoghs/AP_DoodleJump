@@ -65,7 +65,7 @@ set(REPRESENTATION_SOURCES
 add_library(GameLogic STATIC ${LOGIC_SOURCES})
 
 # Include headers for GameLogic
-target_include_directories(GameLogic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(GameLogic PUBLIC src)
 
 # Add the main executable
 add_executable(DoodleJump ${REPRESENTATION_SOURCES})
