@@ -67,6 +67,9 @@ add_library(GameLogic STATIC ${LOGIC_SOURCES})
 # Include headers for GameLogic
 target_include_directories(GameLogic PUBLIC src)
 
+# Look for SFML >= 2.0, with the specific subcomponents listed below
+find_package(SFML 2 COMPONENTS system window graphics REQUIRED)
+
 # Add the main executable
 add_executable(DoodleJump ${REPRESENTATION_SOURCES})
 
