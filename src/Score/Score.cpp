@@ -52,17 +52,17 @@ void Score::loadHighScore() {
 }
 
 void Score::saveHighScore() {
-    // Ensure the saveFiles directory exists
-    std::filesystem::path saveDir{"../saveFiles"};
-    if (!std::filesystem::exists(saveDir)) {
-        std::filesystem::create_directories(saveDir);
-    }
+  // Ensure the saveFiles directory exists
+  std::filesystem::path saveDir{"../saveFiles"};
+  if (!std::filesystem::exists(saveDir)) {
+    std::filesystem::create_directories(saveDir);
+  }
 
-    // Write the new high score to the file
-    std::ofstream file{"../saveFiles/highscore.txt"};
-    if (file.is_open()) {
-        file << highScore;
-    } else {
-        throw std::runtime_error("Could not save high score");
-    }
+  // Write the new high score to the file
+  std::ofstream file{"../saveFiles/highscore.txt"};
+  if (file.is_open()) {
+    file << highScore;
+  } else {
+    throw std::runtime_error("Could not save high score");
+  }
 }

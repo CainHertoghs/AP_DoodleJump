@@ -217,20 +217,20 @@ void Game::removeObsoleteViews() {
 
 void Game::handleEvent(sf::Event event) {
   if (event.type == sf::Event::Closed) {
-      sfml->window.close(); // Close the window if the close button is pressed
-      try {
-    score->saveHighScore();
+    sfml->window.close(); // Close the window if the close button is pressed
+    try {
+      score->saveHighScore();
     } catch (const std::runtime_error &e) {
-          sfml->displayWarning(e.what());
-          while (sfml->warningWindow.isOpen()) {
-              sf::Event event{};
-              while (sfml->warningWindow.pollEvent(event)) {
-                  if (event.type == sf::Event::Closed) {
-                      sfml->warningWindow.close();
-                  }
-              }
+      sfml->displayWarning(e.what());
+      while (sfml->warningWindow.isOpen()) {
+        sf::Event event{};
+        while (sfml->warningWindow.pollEvent(event)) {
+          if (event.type == sf::Event::Closed) {
+            sfml->warningWindow.close();
           }
+        }
       }
+    }
   }
   if (event.type == sf::Event::KeyPressed) {
     if (event.key.code == sf::Keyboard::Left ||
